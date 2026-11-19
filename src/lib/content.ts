@@ -15,6 +15,7 @@ import type {
   Site,
   Source,
   SqlTask,
+  TrackMeta,
 } from '../types';
 
 const json = import.meta.glob<unknown>(['/content/**/*.json', '!/content/schema/**'], {
@@ -28,39 +29,66 @@ function file<T>(path: string): T {
   if (v === undefined) throw new Error(`content/${path} bulunamadı`);
   return v as T;
 }
+const optional = <T>(path: string): T | null => (json[`/content/${path}`] as T | undefined) ?? null;
 
 // Base file + extra files in a same-named folder, e.g. quiz.json + quiz/*.json
-function collection<T>(name: string): T[] {
+function collection<T>(base: string, name: string): T[] {
   const extras = Object.keys(json)
-    .filter((k) => k.startsWith(`/content/${name}/`))
+    .filter((k) => k.startsWith(`/content/${base}${name}/`))
     .sort()
     .flatMap((k) => json[k] as T[]);
-  return [...file<T[]>(`${name}.json`), ...extras];
+  return [...(optional<T[]>(`${base}${name}.json`) ?? []), ...extras];
 }
 
-const moduleIndex = file<{ modules: { id: number; file: string }[] }>('modules/index.json');
+export interface TrackContent {
+  meta: TrackMeta;
+  modules: Module[];
+  sqlTasks: SqlTask[];
+  quiz: QuizQuestion[];
+  flashcards: Flashcard[];
+  mockQuestions: MockQuestion[];
+  pythonExercises: PythonExercise[];
+  diagnostics: Diagnostic[];
+  assessment: Assessment | null;
+  program: Program | null;
+}
 
-export const modules: Module[] = moduleIndex.modules.map((e) => file<Module>(`modules/${e.file}`));
-export const courses = collection<Course>('courses');
-export const sources = collection<Source>('sources');
-export const sqlTasks = collection<SqlTask>('sql-tasks');
-export const quiz = collection<QuizQuestion>('quiz');
-export const flashcards = collection<Flashcard>('flashcards');
-export const mockQuestions = collection<MockQuestion>('mock-interview');
-export const pythonExercises = collection<PythonExercise>('python-exercises');
-export const diagnostics: Diagnostic[] = Object.keys(json)
-  .filter((k) => k.startsWith('/content/diagnostics/'))
-  .sort()
-  .map((k) => json[k] as Diagnostic)
-  .sort((a, b) => a.moduleId - b.moduleId);
-export const assessment = file<Assessment>('assessment.json');
-export const program = file<Program>('program.json');
+function loadTrack(id: string): TrackContent {
+  const base = `tracks/${id}/`;
+  const index = optional<{ modules: { file: string }[] }>(`${base}modules/index.json`) ?? { modules: [] };
+  return {
+    meta: file<TrackMeta>(`${base}track.json`),
+    modules: index.modules.map((e) => file<Module>(`${base}modules/${e.file}`)),
+    sqlTasks: collection<SqlTask>(base, 'sql-tasks'),
+    quiz: collection<QuizQuestion>(base, 'quiz'),
+    flashcards: collection<Flashcard>(base, 'flashcards'),
+    mockQuestions: collection<MockQuestion>(base, 'mock-interview'),
+    pythonExercises: collection<PythonExercise>(base, 'python-exercises'),
+    diagnostics: Object.keys(json)
+      .filter((k) => k.startsWith(`/content/${base}diagnostics/`))
+      .map((k) => json[k] as Diagnostic)
+      .sort((a, b) => a.moduleId - b.moduleId),
+    assessment: optional<Assessment>(`${base}assessment.json`),
+    program: optional<Program>(`${base}program.json`),
+  };
+}
+
+export const tracks: TrackContent[] = Object.keys(json)
+  .map((k) => /^\/content\/tracks\/([^/]+)\/track\.json$/.exec(k)?.[1])
+  .filter((id): id is string => !!id)
+  .map(loadTrack)
+  .sort((a, b) => a.meta.order - b.meta.order);
+
+export const DEFAULT_TRACK = (tracks.find((t) => t.meta.status === 'active') ?? tracks[0]).meta.id;
+
+export function getTrack(id: string): TrackContent {
+  return tracks.find((t) => t.meta.id === id) ?? getTrack(DEFAULT_TRACK);
+}
+
+export const courses = collection<Course>('', 'courses');
+export const sources = collection<Source>('', 'sources');
 export const site = file<Site>('site.json');
 export const prompts = file<Prompts>('prompts.json');
-
-export function moduleById(id: number): Module | undefined {
-  return modules.find((m) => m.id === id);
-}
 
 export interface Page {
   meta: PageFrontmatter;

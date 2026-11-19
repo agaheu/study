@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
-import { moduleById, quiz } from '../lib/content';
+
 import { useProgress } from '../stores/progress';
 
 const p = useProgress();
+const quiz = p.tc.quiz;
+const moduleById = (id: number) => p.tc.modules.find((m) => m.id === id);
 const route = useRoute();
 const categories = [...new Set(quiz.map((q) => q.category))];
 const cat = ref('');
@@ -12,11 +14,11 @@ const mod = computed(() => (route.query.modul !== undefined ? Number(route.query
 const list = computed(() =>
   quiz.filter((q) => (!cat.value || q.category === cat.value) && (mod.value === null || q.moduleId === mod.value)),
 );
-const answered = computed(() => quiz.filter((q) => p.data.quiz[q.id]));
-const correct = computed(() => answered.value.filter((q) => p.data.quiz[q.id].correct).length);
+const answered = computed(() => quiz.filter((q) => p.tp.quiz[q.id]));
+const correct = computed(() => answered.value.filter((q) => p.tp.quiz[q.id].correct).length);
 
 function optClass(qid: string, j: number, answerIndex: number) {
-  const a = p.data.quiz[qid];
+  const a = p.tp.quiz[qid];
   if (!a) return '';
   return j === answerIndex ? 'right' : a.answer === j ? 'wrong' : '';
 }
@@ -52,15 +54,15 @@ function reset() {
           type="button"
           class="opt"
           :class="optClass(q.id, j, q.answerIndex)"
-          :disabled="!!p.data.quiz[q.id]"
-          :aria-pressed="p.data.quiz[q.id]?.answer === j"
+          :disabled="!!p.tp.quiz[q.id]"
+          :aria-pressed="p.tp.quiz[q.id]?.answer === j"
           @click="p.answerQuiz(q.id, j)"
         >
           {{ o }}
         </button>
       </div>
-      <div v-if="p.data.quiz[q.id]" class="exp" role="status">
-        <b :class="p.data.quiz[q.id].correct ? 'msg-ok' : 'msg-bad'">{{ p.data.quiz[q.id].correct ? 'Doğru.' : 'Yanlış.' }}</b>
+      <div v-if="p.tp.quiz[q.id]" class="exp" role="status">
+        <b :class="p.tp.quiz[q.id].correct ? 'msg-ok' : 'msg-bad'">{{ p.tp.quiz[q.id].correct ? 'Doğru.' : 'Yanlış.' }}</b>
         <b> Açıklama:</b> {{ q.explanation }}
       </div>
     </div>

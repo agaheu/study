@@ -91,6 +91,15 @@ header.top p {
     display: none;
   }
 }
+.ptext.activity {
+  font-size: 12px !important;
+  color: #aeb7c4 !important;
+  margin-top: 0 !important;
+}
+.ptext.track {
+  margin-top: 8px !important;
+  font-weight: 600;
+}
 .ptext {
   margin-top: 4px !important;
   color: #dbe1ea !important;

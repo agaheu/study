@@ -1,6 +1,6 @@
 # İçerik ekleme rehberi (kod bilmeden)
 
-Sitedeki her metin `content/` klasöründeki JSON veya Markdown dosyalarından gelir. Yeni soru, görev, teşhis veya modül eklemek için **kod değişmez**:
+Sitedeki her metin `content/` klasöründeki JSON veya Markdown dosyalarından gelir. Müfredata ait her şey bir **yol** (track) klasöründedir: `content/tracks/da-ae/` (Data/BI Analyst → Analytics Engineer, aktif) ve `content/tracks/de/` (Data Engineer, taslak). Aşağıda `<yol>` bu klasör adıdır. Kurslar, kaynaklar, sayfalar ve genel promptlar yoldan bağımsızdır (`content/` kökünde). Yeni soru, görev, teşhis veya modül eklemek için **kod değişmez**:
 
 1. Claude'dan (veya elle) şemaya uyan JSON iste.
 2. Dosyayı `content/` altına koy, commit et.
@@ -12,21 +12,23 @@ Sitedeki her metin `content/` klasöründeki JSON veya Markdown dosyalarından g
 
 | Ne | Dosya | Şema |
 |---|---|---|
-| Quiz sorusu | `content/quiz.json` **veya** yeni dosya `content/quiz/<ad>.json` | `quiz-question` |
-| Flashcard | `content/flashcards.json` veya `content/flashcards/<ad>.json` | `flashcard` |
-| Mock mülakat sorusu (İngilizce) | `content/mock-interview.json` veya `content/mock-interview/<ad>.json` | `mock-question` |
-| Python alıştırması | `content/python-exercises.json` veya `content/python-exercises/<ad>.json` | `python-exercise` |
-| SQL görevi | `content/sql-tasks.json` veya `content/sql-tasks/<ad>.json` | `sql-task` |
+| Quiz sorusu | `content/tracks/<yol>/quiz.json` **veya** yeni dosya `content/tracks/<yol>/quiz/<ad>.json` | `quiz-question` |
+| Flashcard | `content/tracks/<yol>/flashcards.json` veya `…/flashcards/<ad>.json` | `flashcard` |
+| Mock mülakat sorusu (İngilizce) | `content/tracks/<yol>/mock-interview.json` veya `…/mock-interview/<ad>.json` | `mock-question` |
+| Python alıştırması | `content/tracks/<yol>/python-exercises.json` veya `…/python-exercises/<ad>.json` | `python-exercise` |
+| SQL görevi | `content/tracks/<yol>/sql-tasks.json` veya `…/sql-tasks/<ad>.json` | `sql-task` |
 | Kurs | `content/courses.json` veya `content/courses/<ad>.json` | `course` |
 | Kaynak linki | `content/sources.json` veya `content/sources/<ad>.json` | `source` |
-| Modül teşhisi | `content/diagnostics/NN.json` (NN = modül no, 2 hane) | `diagnostic` |
-| Yeni modül | `content/modules/NN-slug.json` **+** `content/modules/index.json`'a satır | `module`, `module-index` |
-| Haftalık program | `content/program.json` | `program` |
+| Modül teşhisi | `content/tracks/<yol>/diagnostics/NN.json` (NN = modül no, 2 hane) | `diagnostic` |
+| Yeni modül | `content/tracks/<yol>/modules/NN-slug.json` **+** aynı klasördeki `index.json`'a satır | `module`, `module-index` |
+| Haftalık program | `content/tracks/<yol>/program.json` | `program` |
+| Seviye tespiti | `content/tracks/<yol>/assessment.json` | `assessment` |
+| Yol bilgisi (başlık, durum, açılma koşulu) | `content/tracks/<yol>/track.json` | `track` |
 | Özet / Piyasa sayfası | `content/pages/ozet.md`, `piyasa.md` (frontmatter + Markdown) | `page` |
 | Sayfa giriş metinleri, başlık | `content/site.json` | `site` |
 | Genel promptlar, protokol | `content/prompts.json` | `prompts` |
 
-Klasördeki ek dosyalar (`content/quiz/*.json` gibi) bir **dizi** (`[ … ]`) içermelidir ve ana dosyadan sonra, dosya adı sırasıyla eklenir.
+Klasördeki ek dosyalar (`content/tracks/da-ae/quiz/*.json` gibi) bir **dizi** (`[ … ]`) içermelidir ve ana dosyadan sonra, dosya adı sırasıyla eklenir.
 
 ## Kurallar
 
@@ -39,7 +41,7 @@ Klasördeki ek dosyalar (`content/quiz/*.json` gibi) bir **dizi** (`[ … ]`) i�
 
 ## Örnek: yeni quiz dosyası
 
-`content/quiz/modul-3-ek.json`:
+`content/tracks/da-ae/quiz/modul-3-ek.json`:
 
 ```json
 [
@@ -64,7 +66,7 @@ Klasördeki ek dosyalar (`content/quiz/*.json` gibi) bir **dizi** (`[ … ]`) i�
 
 ## Örnek: yeni teşhis
 
-`content/diagnostics/03.json`:
+`content/tracks/da-ae/diagnostics/03.json`:
 
 ```json
 {
@@ -87,11 +89,21 @@ Klasördeki ek dosyalar (`content/quiz/*.json` gibi) bir **dizi** (`[ … ]`) i�
 "evidence": { "kind": "manual", "ref": [] }
 ```
 
-`sql-tasks` / `quiz`: listedeki tüm öğeler sitede geçilince modül otomatik "kanıtlı" olur. `manual`: kullanıcı Claude'un onay cümlesini modül sayfasına kaydeder.
+`sql-tasks` / `quiz`: listedeki tüm öğeler sitede geçilince modül otomatik "kanıtlı" olur (SQL'de çözüm görülerek yapılan geçiş sayılmaz). `manual`: kullanıcı Claude'un onay cümlesini **ve çıktının https linkini** modül sayfasına kaydeder; link yoksa kanıt sayılmaz.
+
+## Yeni yol (ör. Data Engineer) içeriği
+
+`content/tracks/de/track.json` içindeki `authoringPrompt` sitede Müfredat → Öğrenme yolları altında kopyalanabilir. Süreç:
+
+1. Claude önce modül listesi + program taslağı önerir; onaylarsın.
+2. Claude modül dosyalarını üretir: her modülde `"draft": true` ve doğrulanmış kaynak linkleri (`"sources": [...]`).
+3. Dosyalar `content/tracks/de/modules/` altına, satırları `index.json`'a eklenir. `track.json` `"status": "draft"` kaldıkça taslak modüller kabul edilir.
+4. İçeriği gözden geçirip onaylayınca modüllerden `draft` alanı silinir, `track.json` `"status": "active"` yapılır. Aktif yolda `assessment.json` ve `program.json` zorunludur; taslak modül kabul edilmez (doğrulama hata verir).
+5. Yol, `track.json` → `unlock` koşulu (da-ae Modül 10 ve 11 kanıtlı) sağlanana kadar sitede kilitli görünür.
 
 ## Claude'dan içerik isterken kullanılacak prompt
 
-> `agaheu/study` reposundaki `content/schema/quiz-question.schema.json` şemasına uyan, Modül 3 (Kimball veri modelleme) için 5 quiz sorusu üret. Çıktı yalnızca bir JSON dizisi olsun; id'ler `q-m3-01`'den başlasın, `moduleId: 3`. Doğrulayamadığın bilgi yazma.
+> `agaheu/study` reposundaki `content/schema/quiz-question.schema.json` şemasına uyan, `content/tracks/da-ae/quiz/` klasörüne konacak, Modül 3 (Kimball veri modelleme) için 5 quiz sorusu üret. Çıktı yalnızca bir JSON dizisi olsun; id'ler `q-m3-01`'den başlasın, `moduleId: 3`. Doğrulayamadığın bilgi yazma.
 
 Dosya adını ve türünü değiştirerek diğer içerikler için de kullanılabilir.
 
@@ -112,6 +124,6 @@ quiz/modul-3-ek.json[0]: /answerIndex must be integer
 
 ## GitHub web arayüzünden ekleme (telefon dahil)
 
-1. Repo → `content/quiz/` (klasör yoksa `content/` içinde **Add file → Create new file**, ad alanına `quiz/modul-3-ek.json` yaz; klasör kendiliğinden oluşur).
+1. Repo → `content/tracks/da-ae/` → **Add file → Create new file**, ad alanına `quiz/modul-3-ek.json` yaz (klasör kendiliğinden oluşur).
 2. JSON'u yapıştır → **Commit changes**.
 3. Repo → **Actions** sekmesinde iş yeşile dönünce site güncellenir (~1–2 dk).

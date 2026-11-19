@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { site } from './lib/content';
+import { site, tracks } from './lib/content';
 import { useRoute } from 'vue-router';
 import { useProgress } from './stores/progress';
 
@@ -25,10 +25,11 @@ const tabs = [
   <header class="top">
     <h1>{{ site.title }}</h1>
     <p class="subtitle" :class="{ 'hide-sm': route.path !== '/' }">{{ site.subtitle }}</p>
+    <p v-if="tracks.length > 1" class="ptext track">Yol: {{ p.tc.meta.title }}</p>
     <div
       class="progress"
       role="progressbar"
-      aria-label="Genel ilerleme"
+      aria-label="Kanıtlı ilerleme"
       :aria-valuenow="p.stats.pct"
       aria-valuemin="0"
       aria-valuemax="100"
@@ -36,9 +37,12 @@ const tabs = [
       <i :style="{ width: p.stats.pct + '%' }"></i>
     </div>
     <p class="ptext">
-      İlerleme: %{{ p.stats.pct }} · Program maddeleri {{ p.stats.programDone }}/{{ p.stats.programTotal }} · Modül
-      {{ p.stats.modulesDone }}/{{ p.stats.modulesTotal }} · SQL {{ p.stats.sqlPassed }}/{{ p.stats.sqlTotal }} · Quiz
-      {{ p.stats.quizCorrect }}/{{ p.stats.quizTotal }}
+      <b>Kanıtlı ilerleme: %{{ p.stats.pct }}</b> · Kanıtlı modül {{ p.stats.modulesEvidenced }}/{{ p.stats.modulesTotal }} · SQL
+      kanıt {{ p.stats.sqlEvidenced }}/{{ p.stats.sqlTotal }}
+    </p>
+    <p class="ptext activity">
+      Aktivite (beyan, %'ye girmez): program {{ p.stats.programDone }}/{{ p.stats.programTotal }} · "bitirdim"
+      {{ p.stats.selfDone }} · quiz doğru {{ p.stats.quizCorrect }}/{{ p.stats.quizTotal }}
     </p>
   </header>
   <nav class="tabs" aria-label="Ana menü">

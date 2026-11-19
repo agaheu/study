@@ -4,31 +4,23 @@ import CopyButton from '../components/CopyButton.vue';
 import EvidencePanel from '../components/EvidencePanel.vue';
 import Md from '../components/Md.vue';
 import StatusBadge from '../components/StatusBadge.vue';
-import {
-  diagnostics,
-  flashcards,
-  mockQuestions,
-  moduleById,
-  modules,
-  program,
-  pythonExercises,
-  quiz,
-  sqlTasks,
-} from '../lib/content';
+
 import { dayLocal } from '../lib/dates';
 import { evidenceStatus, moduleStatus } from '../lib/evidence';
+import { isHttpsLink } from '../lib/progress-format';
 import type { StoredModuleStatus } from '../lib/progress-format';
 import { useProgress } from '../stores/progress';
 
 const props = defineProps<{ id: string }>();
 const p = useProgress();
-const m = computed(() => moduleById(Number(props.id)));
-const idx = computed(() => modules.findIndex((x) => x.id === m.value?.id));
-const prev = computed(() => modules[idx.value - 1]);
-const next = computed(() => modules[idx.value + 1]);
-const mp = computed(() => (m.value ? p.data.modules[m.value.id] : undefined));
-const status = computed(() => (m.value ? moduleStatus(m.value, p.data) : 'not-started'));
-const ev = computed(() => (m.value ? evidenceStatus(m.value, p.data) : null));
+const modules = computed(() => p.tc.modules);
+const m = computed(() => modules.value.find((x) => x.id === Number(props.id)));
+const idx = computed(() => modules.value.findIndex((x) => x.id === m.value?.id));
+const prev = computed(() => modules.value[idx.value - 1]);
+const next = computed(() => modules.value[idx.value + 1]);
+const mp = computed(() => (m.value ? p.tp.modules[m.value.id] : undefined));
+const status = computed(() => (m.value ? moduleStatus(m.value, p.tp) : 'not-started'));
+const ev = computed(() => (m.value ? evidenceStatus(m.value, p.tp) : null));
 const stored = computed<StoredModuleStatus>({
   get: () => mp.value?.status ?? 'not-started',
   set: (v) => m.value && p.setModuleStatus(m.value.id, v),
@@ -36,30 +28,34 @@ const stored = computed<StoredModuleStatus>({
 
 const related = computed(() => {
   const id = m.value?.id;
+  const c = p.tc;
   return {
-    diag: diagnostics.find((d) => d.moduleId === id),
-    sql: sqlTasks.filter((t) => t.moduleId === id),
-    quiz: quiz.filter((q) => q.moduleId === id),
-    fc: flashcards.filter((f) => f.moduleId === id),
-    mock: mockQuestions.filter((q) => q.moduleId === id),
-    py: pythonExercises.filter((x) => x.moduleId === id),
-    weeks: program.weeks.filter((w) => id !== undefined && w.moduleIds.includes(id)),
+    diag: c.diagnostics.find((d) => d.moduleId === id),
+    sql: c.sqlTasks.filter((t) => t.moduleId === id),
+    quiz: c.quiz.filter((q) => q.moduleId === id),
+    fc: c.flashcards.filter((f) => f.moduleId === id),
+    mock: c.mockQuestions.filter((q) => q.moduleId === id),
+    py: c.pythonExercises.filter((x) => x.moduleId === id),
+    weeks: (c.program?.weeks ?? []).filter((w) => id !== undefined && w.moduleIds.includes(id)),
   };
 });
 
 const apDate = ref(dayLocal());
 const apNote = ref('');
+const apLink = ref('');
 watch(
   () => mp.value?.manualApproval,
   (a) => {
     apDate.value = a?.date ?? dayLocal();
     apNote.value = a?.note ?? '';
+    apLink.value = a?.link ?? '';
   },
   { immediate: true },
 );
+const canSave = computed(() => !!apNote.value.trim() && isHttpsLink(apLink.value));
 function saveApproval() {
-  if (!m.value || !apNote.value.trim()) return;
-  p.setManualApproval(m.value.id, { date: apDate.value, note: apNote.value.trim() });
+  if (!m.value || !canSave.value) return;
+  p.setManualApproval(m.value.id, { date: apDate.value, note: apNote.value.trim(), link: apLink.value });
 }
 </script>
 
@@ -70,6 +66,7 @@ function saveApproval() {
       <h2 style="margin-bottom: 4px">Modül {{ m.id }}: {{ m.title }}</h2>
       <StatusBadge :status="status" />
     </div>
+    <p v-if="m.draft" class="note">Taslak modül: içerik henüz onaylanmadı, doğrulanmamış bilgi içerebilir.</p>
     <p class="small" style="margin-top: 0">
       {{ m.hours }}
       <template v-if="m.prerequisites.length">
@@ -100,6 +97,14 @@ function saveApproval() {
         </li>
       </ul>
       <p><b>"Bitirdim" kriteri:</b> {{ m.doneCriteria }}</p>
+      <template v-if="m.sources?.length">
+        <h4>Kaynaklar</h4>
+        <ul class="srcs">
+          <li v-for="u in m.sources" :key="u">
+            <a :href="u" target="_blank" rel="noopener">{{ u }}</a>
+          </li>
+        </ul>
+      </template>
     </div>
 
     <div class="card">
@@ -119,19 +124,37 @@ function saveApproval() {
       <div v-if="m.evidence.kind === 'manual'" class="q">
         <b>Manuel onay</b>
         <p class="small" style="margin: 4px 0 8px">
-          Bitirme kriterinin çıktısını Claude'a sun. Claude onaylarsa onay cümlesini buraya yapıştır ve tarihle kaydet.
+          Bitirme kriterinin çıktısını repoya koy (notebook, dashboard PDF, dbt projesi…). Linkiyle birlikte Claude'a sun. Claude
+          onaylarsa onay cümlesini ve linki buraya kaydet. Link olmadan onay kanıt sayılmaz; haftalık değerlendirmede Claude linki
+          açıp 1 kontrol sorusu sorar.
         </p>
         <div class="stack">
           <label class="small" for="apdate">Tarih</label>
           <input id="apdate" v-model="apDate" type="date" style="max-width: 200px" />
+          <label class="small" for="aplink">Çıktı linki (https://…, zorunlu)</label>
+          <input id="aplink" v-model="apLink" type="text" inputmode="url" placeholder="https://github.com/…/notebook.ipynb" />
+          <p v-if="apLink && !isHttpsLink(apLink)" class="small msg-bad" style="margin: 0">Geçerli bir https:// linki gir.</p>
           <label class="small" for="apnote">Claude'un onay cümlesi</label>
           <textarea id="apnote" v-model="apNote" rows="3" placeholder="Örn. “Modül 3 bitirme kriteri karşılandı: …”"></textarea>
           <div class="row">
-            <button type="button" class="btn sm ok" :disabled="!apNote.trim()" @click="saveApproval">Onayı kaydet</button>
+            <button type="button" class="btn sm ok" :disabled="!canSave" @click="saveApproval">Onayı kaydet</button>
             <button v-if="ev?.manual" type="button" class="btn sm sec" @click="p.setManualApproval(m.id, null)">
               Onayı kaldır
             </button>
+            <button
+              v-if="ev?.ok && ev.manual"
+              type="button"
+              class="btn sm sec"
+              :title="'Haftalık değerlendirmede Claude linki açıp kontrol sorusunu geçtiysen işaretle'"
+              @click="p.markAudited(m.id)"
+            >
+              Denetimden geçti
+            </button>
           </div>
+          <p v-if="ev?.manual" class="small" style="margin: 0">
+            Denetim: {{ ev.manual.auditedAt ? ev.manual.auditedAt.slice(0, 10) : 'henüz yok' }}. Denetimde zayıf çıkarsa “Onayı
+            kaldır”.
+          </p>
         </div>
       </div>
     </div>
@@ -158,7 +181,7 @@ function saveApproval() {
         </li>
         <li v-for="t in related.sql" :key="t.id">
           <RouterLink :to="`/lab/sql/${t.id}`">SQL: {{ t.title }}</RouterLink>
-          <span v-if="p.data.sqlTasks[t.id]?.passedAt" class="msg-ok"> ✓</span>
+          <span v-if="p.tp.sqlTasks[t.id]?.evidenceAt" class="msg-ok"> ✓</span>
         </li>
         <li v-if="related.quiz.length">
           <RouterLink :to="{ path: '/lab/quiz', query: { modul: m.id } }">Quiz: {{ related.quiz.length }} soru</RouterLink>

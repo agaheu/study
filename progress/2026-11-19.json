@@ -1,14 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "exportedAt": "2026-11-19T11:00:00+03:00",
   "updatedAt": "2026-11-19T11:00:00+03:00",
-  "assessment": null,
-  "modules": {},
-  "sqlTasks": {},
-  "quiz": {},
-  "flashcards": {},
-  "mock": {},
-  "diagnostics": {},
-  "program": {},
+  "activeTrack": "da-ae",
+  "tracks": {},
   "weeklyNotes": []
 }

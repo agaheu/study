@@ -2,8 +2,8 @@
   "protocol": [
     "**Modüle başlarken:** Lab → Teşhis → \"Cevaplarımı kopyala\" → Claude'a yapıştır. Claude değerlendirir, mini ders + 1 uygulama verir.",
     "**Modül içinde:** modülün Claude promptunu kopyala → yapıştır.",
-    "**Haftalık (Pazar):** İlerleme → Dışa aktar → `progress/` klasörüne commit → aşağıdaki \"İlerleme raporunu Claude'a gönder\" promptu (dosya içeriği otomatik eklenir veya repo linkini ver). Claude: 5 soruluk kontrol, zayıf nokta mini dersi, gelecek hafta revizyonu, Cuma sesli anlatım değerlendirmesi.",
-    "**Modül kapanışı:** kanıt (evidence) koşulu sağlanmadan modül \"kanıtlı\" olmaz. Manuel onay gereken modüllerde Claude'un onay cümlesini modül sayfasındaki \"Manuel onay\" notuna yapıştır."
+    "**Haftalık (Pazar):** İlerleme → Dışa aktar → `progress/` klasörüne commit → aşağıdaki \"İlerleme raporunu Claude'a gönder\" promptu (dosya içeriği ve denetim işaretleri otomatik eklenir). Claude önce denetler (manuel onay linkleri, uyarılar), sonra 5 soruluk kontrol, zayıf nokta mini dersi, gelecek hafta revizyonu ve Cuma sesli anlatım değerlendirmesi yapar.",
+    "**Modül kapanışı:** kanıt (evidence) koşulu sağlanmadan modül \"kanıtlı\" olmaz. SQL görevinde çözümü görürsen kanıt 24 saat sonra boş editörde yeniden çözünce sayılır. Manuel onay gereken modüllerde çıktıyı repoya koy; Claude'un onay cümlesini ve çıktı linkini modül sayfasındaki \"Manuel onay\" formuna kaydet."
   ],
   "weekly": {
     "title": "Genel: haftalık ilerleme değerlendirmesi",
@@ -11,6 +11,6 @@
   },
   "progressReview": {
     "title": "İlerleme raporunu Claude'a gönder",
-    "text": "Aşağıda Veri Kariyeri Hazırlık Merkezi ilerleme dosyam var (progress/YYYY-MM-DD.json formatı; repo'daki progress/README.md şemayı açıklar). Öğretmenim olarak değerlendir: (1) dosyadaki verilere göre 5 soruluk hızlı kontrol quiz'i yap, (2) en zayıf noktayı 10 dakikalık mini dersle kapat, (3) gelecek haftanın programını benim hızıma göre revize et, (4) bu haftanın Cuma sesli anlatımını (mock notlarım) yapı/spesifiklik açısından değerlendir. Kanıtı (evidence) olmayan modülü tamamlanmış sayma."
+    "text": "Aşağıda Veri Kariyeri Hazırlık Merkezi ilerleme dosyam ve sitenin otomatik çıkardığı denetim işaretleri var (progress/YYYY-MM-DD.json formatı; repo'daki progress/README.md şemayı açıklar). Öğretmenim ve denetçim olarak değerlendir:\n(1) Denetim: her manuel onaylı modülün linkini aç; çıktı bitirme kriterini karşılıyor mu bak ve bana o modülden 1 kontrol sorusu sor. Cevabım zayıfsa onayı geri almamı söyle; iyiyse modül sayfasında \"Denetimden geçti\" işaretlememi söyle.\n(2) Denetim işaretlerindeki her uyarı için 1 soru sor (ör. 5 dakikada art arda geçilen SQL görevlerinden birini bana sohbette yeniden yazdır).\n(3) Kanıtı (evidence) olmayan modülü tamamlanmış sayma; \"bitirdim\" beyanlarını ve program işaretlerini aktivite olarak değerlendir, ilerleme olarak değil.\n(4) Dosyadaki verilere göre 5 soruluk hızlı kontrol quiz'i yap, en zayıf noktayı 10 dakikalık mini dersle kapat.\n(5) Gelecek haftanın programını benim gerçek (kanıtlı) hızıma göre revize et.\n(6) Bu haftanın Cuma sesli anlatımını (mock notlarım) yapı ve spesifiklik açısından değerlendir."
   }
 }

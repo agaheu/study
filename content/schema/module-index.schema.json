@@ -4,21 +4,36 @@
   "title": "Modül listesi (sıra)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["modules"],
+  "required": [
+    "modules"
+  ],
   "properties": {
     "modules": {
       "type": "array",
-      "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "slug", "file"],
+        "required": [
+          "id",
+          "slug",
+          "file"
+        ],
         "properties": {
-          "id": { "type": "integer", "minimum": 0 },
-          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "file": { "type": "string", "pattern": "^[0-9]{2}-[a-z0-9-]+\\.json$" }
+          "id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^[0-9]{2}-[a-z0-9-]+\\.json$"
+          }
         }
-      }
+      },
+      "description": "Aktif yolda en az 1 modül olmalı; taslak yolda boş olabilir"
     }
   }
 }

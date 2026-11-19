@@ -1,19 +1,18 @@
 <script setup lang="ts">
 import { reactive } from 'vue';
 import Md from '../components/Md.vue';
-import { mockQuestions, site } from '../lib/content';
+import { site } from '../lib/content';
 import { shortDate } from '../lib/dates';
 import { useProgress } from '../stores/progress';
 
 const p = useProgress();
-const notes = reactive<Record<string, string>>(
-  Object.fromEntries(mockQuestions.map((q) => [q.id, p.data.mock[q.id]?.note ?? ''])),
-);
+const mockQuestions = p.tc.mockQuestions;
+const notes = reactive<Record<string, string>>(Object.fromEntries(mockQuestions.map((q) => [q.id, p.tp.mock[q.id]?.note ?? ''])));
 function toggle(id: string, on: boolean) {
   p.setMock(id, on ? (notes[id] ?? '') : null);
 }
 function saveNote(id: string) {
-  if (p.data.mock[id]) p.setMock(id, notes[id] ?? '');
+  if (p.tp.mock[id]) p.setMock(id, notes[id] ?? '');
 }
 </script>
 
@@ -22,7 +21,7 @@ function saveNote(id: string) {
     <h3>Mock mülakat</h3>
     <p class="small"><Md :src="site.intros.labMock" /></p>
     <p class="small">
-      Sesli anlatım yapıldı: {{ mockQuestions.filter((q) => p.data.mock[q.id]).length }}/{{ mockQuestions.length }}
+      Sesli anlatım yapıldı: {{ mockQuestions.filter((q) => p.tp.mock[q.id]).length }}/{{ mockQuestions.length }}
     </p>
     <div v-for="m in mockQuestions" :key="m.id" class="q">
       <p style="margin: 0 0 6px">
@@ -33,14 +32,10 @@ function saveNote(id: string) {
         <p lang="en"><b>Cevap iskeleti:</b> {{ m.answerSkeleton }}</p>
       </details>
       <label class="chk">
-        <input
-          type="checkbox"
-          :checked="!!p.data.mock[m.id]"
-          @change="toggle(m.id, ($event.target as HTMLInputElement).checked)"
-        />
+        <input type="checkbox" :checked="!!p.tp.mock[m.id]" @change="toggle(m.id, ($event.target as HTMLInputElement).checked)" />
         <span>
           Sesli anlatım yaptım
-          <span v-if="p.data.mock[m.id]" class="small">({{ shortDate(p.data.mock[m.id].spokenAt) }})</span>
+          <span v-if="p.tp.mock[m.id]" class="small">({{ shortDate(p.tp.mock[m.id].spokenAt) }})</span>
         </span>
       </label>
       <label class="hidden" :for="`mn-${m.id}`">Öz not</label>

@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue';
 import Md from '../components/Md.vue';
-import { flashcards, site } from '../lib/content';
+import { site } from '../lib/content';
 import { useProgress } from '../stores/progress';
 
 const p = useProgress();
+const flashcards = p.tc.flashcards;
 const flipped = reactive<Record<string, boolean>>({});
 // Simple spaced repetition: "tekrar" first, then unseen, then "biliyorum". Order is fixed until "Yeniden sırala".
 const rank = (id: string) =>
-  ({ again: 0, undefined: 1, know: 2 })[String(p.data.flashcards[id]?.state) as 'again' | 'know' | 'undefined'];
+  ({ again: 0, undefined: 1, know: 2 })[String(p.tp.flashcards[id]?.state) as 'again' | 'know' | 'undefined'];
 const sortCards = () =>
   flashcards
     .map((f, i) => ({ f, i }))
@@ -16,8 +17,8 @@ const sortCards = () =>
     .map((x) => x.f);
 const order = ref(sortCards());
 const counts = () => ({
-  know: flashcards.filter((f) => p.data.flashcards[f.id]?.state === 'know').length,
-  again: flashcards.filter((f) => p.data.flashcards[f.id]?.state === 'again').length,
+  know: flashcards.filter((f) => p.tp.flashcards[f.id]?.state === 'know').length,
+  again: flashcards.filter((f) => p.tp.flashcards[f.id]?.state === 'again').length,
 });
 </script>
 
@@ -49,8 +50,8 @@ const counts = () => ({
           <button
             type="button"
             class="btn sm"
-            :class="p.data.flashcards[f.id]?.state === 'know' ? 'ok' : 'sec'"
-            :aria-pressed="p.data.flashcards[f.id]?.state === 'know'"
+            :class="p.tp.flashcards[f.id]?.state === 'know' ? 'ok' : 'sec'"
+            :aria-pressed="p.tp.flashcards[f.id]?.state === 'know'"
             @click="p.setFlashcard(f.id, 'know')"
           >
             Biliyorum
@@ -58,8 +59,8 @@ const counts = () => ({
           <button
             type="button"
             class="btn sm"
-            :class="p.data.flashcards[f.id]?.state === 'again' ? 'bad' : 'sec'"
-            :aria-pressed="p.data.flashcards[f.id]?.state === 'again'"
+            :class="p.tp.flashcards[f.id]?.state === 'again' ? 'bad' : 'sec'"
+            :aria-pressed="p.tp.flashcards[f.id]?.state === 'again'"
             @click="p.setFlashcard(f.id, 'again')"
           >
             Tekrar

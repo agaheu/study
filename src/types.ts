@@ -27,6 +27,8 @@ export interface Module {
   claudePrompt: string;
   prerequisites: number[];
   evidence: { kind: EvidenceKind; ref: string[] };
+  draft?: boolean;
+  sources?: string[];
 }
 
 export interface SqlTask {
@@ -134,4 +136,14 @@ export interface PageFrontmatter {
   title: string;
   kpis?: { value: string; label: string }[];
   skillMatrix?: { title: string; variant?: 'da' | 'de'; note?: string; items: { label: string; value: number }[] }[];
+}
+
+export interface TrackMeta {
+  id: string;
+  title: string;
+  description: string;
+  status: 'active' | 'draft';
+  order: number;
+  unlock?: { track: string; evidencedModules: number[] };
+  authoringPrompt?: string;
 }

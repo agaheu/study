@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { assessment, modules } from '../src/lib/content';
+import { getTrack } from '../src/lib/content';
 import { place, type Levels } from '../src/lib/placement';
 
-const order = modules.map((m) => m.id);
+const track = getTrack('da-ae');
+const assessment = track.assessment!;
+const order = track.modules.map((m) => m.id);
 const lv = (o: Levels = {}): Levels => ({ temel: 0, py: 0, sql: 0, excel: 0, model: 0, bi: 0, stat: 0, mds: 0, ...o });
 const everything = () => true;
 const nothing = () => false;

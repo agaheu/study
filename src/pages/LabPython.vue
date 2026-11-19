@@ -2,10 +2,13 @@
 import { ref } from 'vue';
 import CopyButton from '../components/CopyButton.vue';
 import Md from '../components/Md.vue';
-import { pythonExercises, site } from '../lib/content';
+import { site } from '../lib/content';
 import { downloadText } from '../lib/clipboard';
 import { getSandboxDb } from '../lib/sandbox';
+import { useProgress } from '../stores/progress';
 
+const p = useProgress();
+const pythonExercises = p.tc.pythonExercises;
 const csv = ref('');
 const err = ref('');
 async function make(table: string, download = false) {

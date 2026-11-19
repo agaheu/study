@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import CopyButton from '../components/CopyButton.vue';
 import Md from '../components/Md.vue';
-import { modules, prompts, site } from '../lib/content';
+import { prompts, site } from '../lib/content';
+import { buildReviewText } from '../lib/review';
 import { useProgress } from '../stores/progress';
 
 const p = useProgress();
-const reviewText = () => `${prompts.progressReview.text}\n\n\`\`\`json\n${p.snapshot()}\`\`\``;
+const modules = p.tc.modules;
+const reviewText = () => buildReviewText(prompts.progressReview.text, p.audit, p.snapshot());
 </script>
 
 <template>
@@ -26,8 +28,8 @@ const reviewText = () => `${prompts.progressReview.text}\n\n\`\`\`json\n${p.snap
     <details open>
       <summary>{{ prompts.progressReview.title }}</summary>
       <p class="small">
-        Prompt + güncel ilerleme JSON'u birlikte kopyalanır. Repo linki vereceksen önce İlerleme → Dışa aktar ile dosyayı commit
-        et.
+        Prompt + denetim işaretleri + güncel ilerleme JSON'u birlikte kopyalanır. Repo linki vereceksen önce İlerleme → Dışa aktar
+        ile dosyayı commit et.
       </p>
       <div class="row"><CopyButton :text="reviewText" context label="Kopyala (prompt + ilerleme)" variant="ok" /></div>
       <pre>{{ prompts.progressReview.text }}</pre>

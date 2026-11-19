@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Database } from 'sql.js';
 import { generateSeed } from '../scripts/gen-seed.mjs';
-import { sqlTasks } from '../src/lib/content';
+import { getTrack } from '../src/lib/content';
 import { compare, createDb, listTables, norm, runSQL, tableCounts, toCSV } from '../src/lib/sql';
 
 const seed = readFileSync(new URL('../content/sql-seed.sql', import.meta.url), 'utf8');
+const sqlTasks = getTrack('da-ae').sqlTasks;
 let db: Database;
 
 beforeAll(async () => {

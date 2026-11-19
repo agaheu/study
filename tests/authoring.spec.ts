@@ -6,13 +6,13 @@ import { validateContent } from '../scripts/validate-content.mjs';
 
 // The example in CONTENT_AUTHORING.md must validate when dropped into content/quiz/.
 const guide = readFileSync(new URL('../CONTENT_AUTHORING.md', import.meta.url), 'utf8');
-const example = /`content\/quiz\/modul-3-ek\.json`:\s*```json\n([\s\S]*?)```/.exec(guide)![1];
+const example = /`content\/tracks\/da-ae\/quiz\/modul-3-ek\.json`:\s*```json\n([\s\S]*?)```/.exec(guide)![1];
 
 let dir = '';
 function contentCopy() {
   dir = mkdtempSync(join(tmpdir(), 'vkm-content-'));
   cpSync(new URL('../content', import.meta.url), dir, { recursive: true });
-  mkdirSync(join(dir, 'quiz'), { recursive: true });
+  mkdirSync(join(dir, 'tracks/da-ae/quiz'), { recursive: true });
   return dir;
 }
 afterEach(() => dir && rmSync(dir, { recursive: true, force: true }));
@@ -20,10 +20,10 @@ afterEach(() => dir && rmSync(dir, { recursive: true, force: true }));
 describe('CONTENT_AUTHORING örneği', () => {
   it('yeni quiz dosyası doğrulamadan geçer ve sayılır', () => {
     const root = contentCopy();
-    writeFileSync(join(root, 'quiz/modul-3-ek.json'), example);
+    writeFileSync(join(root, 'tracks/da-ae/quiz/modul-3-ek.json'), example);
     const r = validateContent(root);
     expect(r.errors).toEqual([]);
-    expect(r.counts.quiz).toBe(22);
+    expect(r.counts.tracks['da-ae'].quiz).toBe(22);
   });
 
   it('hatalı dosya anlaşılır hata verir', () => {
@@ -31,7 +31,7 @@ describe('CONTENT_AUTHORING örneği', () => {
     const bad = JSON.parse(example);
     bad[0].answerIndex = 9;
     bad[0].moduleId = 99;
-    writeFileSync(join(root, 'quiz/bozuk.json'), JSON.stringify([...bad, { ...bad[0] }]));
+    writeFileSync(join(root, 'tracks/da-ae/quiz/bozuk.json'), JSON.stringify([...bad, { ...bad[0] }]));
     const errors = validateContent(root).errors.join('\n');
     expect(errors).toContain('answerIndex seçenek sayısından büyük');
     expect(errors).toContain('moduleId 99 yok');

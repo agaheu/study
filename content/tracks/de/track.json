@@ -1,0 +1,9 @@
+{
+  "id": "de",
+  "title": "Data Engineer",
+  "description": "Faz 4 sonrası ayrı program (K3). İçerik henüz yok: taslak modüller Claude ile kaynaklı üretilir, onaylanınca \"taslak\" etiketi kalkar.",
+  "status": "draft",
+  "order": 2,
+  "unlock": { "track": "da-ae", "evidencedModules": [10, 11] },
+  "authoringPrompt": "Veri Kariyeri Hazırlık Merkezi'nin Data Engineer yolu için (repo: agaheu/study, klasör: content/tracks/de) taslak müfredat hazırla. Kurallar: (1) Başlangıç noktası: da-ae yolundaki Modül 10 (dbt + BigQuery) ve Modül 11 (Airflow) kanıtlı bitmiş kabul edilir; bunları tekrar etme. (2) Önce yalnızca modül listesini (başlık, hedef, tahmini saat) ve haftalık program taslağını öner; onayımı almadan JSON üretme. (3) Onaydan sonra content/schema/module.schema.json şemasına uyan modül dosyaları üret; her modülde \"draft\": true ve \"sources\" alanında gerçekten açıp doğruladığın kaynak linkleri olsun. (4) Doğrulayamadığın bilgi yazma; tek kaynaklı iddiaları metinde \"tek kaynak, doğrulanmadı\" diye işaretle, rakam uydurma. (5) Tarayıcıda kontrol edilemeyen işler için evidence.kind \"manual\" kullan ve bitirme kriterinde kanıtı somut bir repo çıktısı olarak tarif et (ör. CI'ı yeşil çalışan bir pipeline reposu, README'de mimari diyagram). (6) Mülakat soruları İngilizce, arayüz metni Türkçe; teknik terimler İngilizce kalsın."
+}

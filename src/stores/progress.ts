@@ -1,20 +1,26 @@
 import { defineStore } from 'pinia';
 import { computed, ref, watch } from 'vue';
-import { assessment, modules, program, quiz, sqlTasks } from '../lib/content';
+import { getTrack, tracks, type TrackContent } from '../lib/content';
+import { auditFlags } from '../lib/audit';
 import { dayLocal, isoLocal } from '../lib/dates';
-import { evidenceStatus, moduleStatus } from '../lib/evidence';
-import { place } from '../lib/placement';
+import { evidencedPercent, evidenceStatus, moduleStatus } from '../lib/evidence';
+import { place, type PlacementResult } from '../lib/placement';
 import {
   emptyProgress,
+  emptyTrackProgress,
   exportFileName,
   mergeProgress,
   migrate,
+  passCountsAsEvidence,
   type ProgressData,
   type StoredModuleStatus,
+  type TrackProgress,
 } from '../lib/progress-format';
+import type { TrackMeta } from '../types';
 
 const KEY = 'vkm:progress';
 const META_KEY = 'vkm:meta';
+const EMPTY: TrackProgress = Object.freeze(emptyTrackProgress()) as TrackProgress;
 
 function readStorage<T>(key: string): T | null {
   try {
@@ -52,101 +58,130 @@ export const useProgress = defineStore('progress', () => {
   const touch = () => {
     data.value.updatedAt = isoLocal();
   };
-  const mod = (id: number) => (data.value.modules[id] ??= { status: 'not-started', practiceDone: [], manualApproval: null });
+
+  // ---- tracks ----
+  const progressOf = (id: string): TrackProgress => data.value.tracks[id] ?? EMPTY;
+  const ensure = (id: string = activeTrack.value): TrackProgress => (data.value.tracks[id] ??= emptyTrackProgress());
+
+  function trackUnlocked(m: TrackMeta): boolean {
+    if (!m.unlock) return true;
+    const target = getTrack(m.unlock.track);
+    const tp = progressOf(m.unlock.track);
+    return m.unlock.evidencedModules.every((id) => {
+      const mod = target.modules.find((x) => x.id === id);
+      return !!mod && evidenceStatus(mod, tp).ok;
+    });
+  }
+  const canActivate = (m: TrackMeta) => trackUnlocked(m) && getTrack(m.id).modules.length > 0;
+
+  const activeTrack = computed(() => {
+    const t = tracks.find((x) => x.meta.id === data.value.activeTrack);
+    return t && canActivate(t.meta) ? t.meta.id : getTrack('').meta.id;
+  });
+  const tc = computed<TrackContent>(() => getTrack(activeTrack.value));
+  const tp = computed<TrackProgress>(() => progressOf(activeTrack.value));
+
+  function setActiveTrack(id: string) {
+    const t = tracks.find((x) => x.meta.id === id);
+    if (!t || !canActivate(t.meta)) return;
+    data.value.activeTrack = id;
+    touch();
+  }
+
+  const mod = (id: number) => (ensure().modules[id] ??= { status: 'not-started', practiceDone: [], manualApproval: null });
 
   // ---- derived ----
   const levels = computed(() => {
-    const a = data.value.assessment ?? {};
+    const a = tp.value.assessment ?? {};
     return Object.fromEntries(
-      assessment.skills.map((s) => [s.key, typeof a[s.key] === 'number' ? (a[s.key] as number) : undefined]),
+      (tc.value.assessment?.skills ?? []).map((s) => [s.key, typeof a[s.key] === 'number' ? (a[s.key] as number) : undefined]),
     );
   });
   const isEvidenced = (id: number) => {
-    const m = modules.find((x) => x.id === id);
-    return !!m && evidenceStatus(m, data.value).ok;
+    const m = tc.value.modules.find((x) => x.id === id);
+    return !!m && evidenceStatus(m, tp.value).ok;
   };
-  const placement = computed(() =>
-    place(
-      assessment,
-      modules.map((m) => m.id),
-      levels.value,
-      isEvidenced,
-      program.weeks.length,
-    ),
+  const placement = computed<PlacementResult | null>(() =>
+    tc.value.assessment && tc.value.modules.length
+      ? place(
+          tc.value.assessment,
+          tc.value.modules.map((m) => m.id),
+          levels.value,
+          isEvidenced,
+          tc.value.program?.weeks.length ?? 20,
+        )
+      : null,
   );
-  const startWeek = computed(() => (placement.value.complete ? placement.value.startWeek : 1));
-  const startModule = computed(() => (placement.value.complete ? placement.value.start : modules[0].id));
+  const placed = computed(() => (placement.value?.complete ? placement.value : null));
+  const startWeek = computed(() => placed.value?.startWeek ?? 1);
+  const startModule = computed(() => placed.value?.start ?? tc.value.modules[0]?.id ?? 0);
 
-  const programTotal = program.weeks.reduce((a, w) => a + w.items.length, 0);
   const stats = computed(() => {
-    const p = data.value;
-    const programDone = Object.values(p.program).filter(Boolean).length;
-    const modulesDone = modules.filter((m) => ['self-done', 'evidenced'].includes(moduleStatus(m, p))).length;
-    const modulesEvidenced = modules.filter((m) => moduleStatus(m, p) === 'evidenced').length;
-    const sqlPassed = sqlTasks.filter((t) => p.sqlTasks[t.id]?.passedAt).length;
-    const quizCorrect = quiz.filter((q) => p.quiz[q.id]?.correct).length;
-    const pct = Math.round(
-      100 *
-        (0.5 * (programDone / programTotal) +
-          0.25 * (modulesDone / modules.length) +
-          0.15 * (sqlPassed / sqlTasks.length) +
-          0.1 * (quizCorrect / quiz.length)),
-    );
+    const c = tc.value;
+    const p = tp.value;
+    const weeks = c.program?.weeks ?? [];
+    const status = c.modules.map((m) => moduleStatus(m, p));
     return {
-      pct,
-      programDone,
-      programTotal,
-      modulesDone,
-      modulesEvidenced,
-      modulesTotal: modules.length,
-      sqlPassed,
-      sqlTotal: sqlTasks.length,
-      quizCorrect,
-      quizTotal: quiz.length,
+      /** Z1: the headline number — evidenced share of module hours. */
+      pct: evidencedPercent(c.modules, p),
+      modulesEvidenced: status.filter((s) => s === 'evidenced').length,
+      modulesTotal: c.modules.length,
+      sqlEvidenced: c.sqlTasks.filter((t) => p.sqlTasks[t.id]?.evidenceAt).length,
+      sqlPassed: c.sqlTasks.filter((t) => p.sqlTasks[t.id]?.passedAt).length,
+      sqlTotal: c.sqlTasks.length,
+      // activity (self-reported, not part of pct)
+      programDone: Object.values(p.program).filter(Boolean).length,
+      programTotal: weeks.reduce((a, w) => a + w.items.length, 0),
+      selfDone: status.filter((s) => s === 'self-done').length,
+      quizCorrect: c.quiz.filter((q) => p.quiz[q.id]?.correct).length,
+      quizTotal: c.quiz.length,
     };
   });
 
   /** First week at/after the start week that still has unchecked items. */
   const currentWeek = computed(() => {
-    const w = program.weeks.find((w) => w.n >= startWeek.value && w.items.some((_, i) => !data.value.program[`${w.n}-${i}`]));
-    return w?.n ?? program.weeks[program.weeks.length - 1].n;
+    const weeks = tc.value.program?.weeks ?? [];
+    const w = weeks.find((w) => w.n >= startWeek.value && w.items.some((_, i) => !tp.value.program[`${w.n}-${i}`]));
+    return w?.n ?? weeks[weeks.length - 1]?.n ?? 1;
   });
   /** First module at/after the start module that is not done. */
   const currentModule = computed(() => {
+    const ms = tc.value.modules;
     const idx = Math.max(
       0,
-      modules.findIndex((m) => m.id === startModule.value),
+      ms.findIndex((m) => m.id === startModule.value),
     );
-    const m = modules.slice(idx).find((m) => !['self-done', 'evidenced'].includes(moduleStatus(m, data.value)));
-    return (m ?? modules[modules.length - 1]).id;
+    const m = ms.slice(idx).find((m) => !['self-done', 'evidenced'].includes(moduleStatus(m, tp.value)));
+    return (m ?? ms[ms.length - 1])?.id ?? 0;
   });
+
+  const audit = computed(() => auditFlags(tc.value, tp.value));
 
   function contextLine(moduleId: number = currentModule.value): string {
     const last = meta.value.lastExportAt ? meta.value.lastExportAt.slice(0, 10) : 'yok';
-    return `[VKM] Modül ${moduleId} · Hafta ${currentWeek.value} · İlerleme %${stats.value.pct} · Son export: ${last}`;
+    return `[VKM] Yol ${activeTrack.value} · Modül ${moduleId} · Hafta ${currentWeek.value} · Kanıtlı ilerleme %${stats.value.pct} · Son export: ${last}`;
   }
 
   // ---- actions ----
+  function syncAssessment() {
+    const a = tp.value.assessment;
+    const r = placement.value;
+    if (!a || !r?.complete) return;
+    if (a.startModule !== r.start || a.startWeek !== r.startWeek || !a.takenAt) {
+      a.startModule = r.start;
+      a.startWeek = r.startWeek;
+      a.takenAt = isoLocal();
+    }
+  }
   function setLevel(skill: string, level: number) {
-    data.value.assessment ??= {};
-    data.value.assessment[skill] = level;
+    const t = ensure();
+    t.assessment ??= {};
+    t.assessment[skill] = level;
     syncAssessment();
     touch();
   }
-  function syncAssessment() {
-    const a = data.value.assessment;
-    if (!a) return;
-    const r = placement.value;
-    if (r.complete) {
-      if (a.startModule !== r.start || a.startWeek !== r.startWeek || !a.takenAt) {
-        a.startModule = r.start;
-        a.startWeek = r.startWeek;
-        a.takenAt = isoLocal();
-      }
-    }
-  }
   function resetAssessment() {
-    data.value.assessment = null;
+    ensure().assessment = null;
     touch();
   }
 
@@ -162,48 +197,75 @@ export const useProgress = defineStore('progress', () => {
     if (done && m.status === 'not-started') m.status = 'in-progress';
     touch();
   }
-  function setManualApproval(id: number, approval: { date: string; note: string } | null) {
-    mod(id).manualApproval = approval;
-    touch();
-  }
-
-  function recordSqlCheck(taskId: string, passed: boolean) {
-    const t = (data.value.sqlTasks[taskId] ??= { passedAt: null, attempts: 0 });
-    t.attempts += 1;
-    if (passed && !t.passedAt) t.passedAt = isoLocal();
-    const m = modules.find((x) => x.evidence.kind === 'sql-tasks' && x.evidence.ref.includes(taskId));
-    if (m && mod(m.id).status === 'not-started') mod(m.id).status = 'in-progress';
+  /** Saving (or editing) an approval clears its audit mark; Claude must re-check it. */
+  function setManualApproval(id: number, approval: { date: string; note: string; link: string } | null) {
+    mod(id).manualApproval = approval ? { ...approval, link: approval.link.trim(), auditedAt: null } : null;
     syncAssessment();
     touch();
   }
+  function markAudited(id: number, now: Date = new Date()) {
+    const a = mod(id).manualApproval;
+    if (!a) return;
+    a.auditedAt = isoLocal(now);
+    touch();
+  }
+
+  const sqlTask = (taskId: string) =>
+    (ensure().sqlTasks[taskId] ??= { attempts: 0, passedAt: null, evidenceAt: null, solutionViewedAt: null });
+
+  function markSolutionViewed(taskId: string, now: Date = new Date()) {
+    sqlTask(taskId).solutionViewedAt = isoLocal(now);
+    touch();
+  }
+  /** Returns whether this check produced (or already had) evidence. */
+  function recordSqlCheck(taskId: string, passed: boolean, opts: { pasted?: boolean; now?: Date } = {}): boolean {
+    const now = opts.now ?? new Date();
+    const t = sqlTask(taskId);
+    t.attempts += 1;
+    if (passed) {
+      t.passedAt ??= isoLocal(now);
+      if (!t.evidenceAt && passCountsAsEvidence(t, now)) {
+        t.evidenceAt = isoLocal(now);
+        if (opts.pasted) t.pastedPass = true;
+      }
+    }
+    const m = tc.value.modules.find((x) => x.evidence.kind === 'sql-tasks' && x.evidence.ref.includes(taskId));
+    if (m && mod(m.id).status === 'not-started') mod(m.id).status = 'in-progress';
+    syncAssessment();
+    touch();
+    return !!t.evidenceAt;
+  }
 
   function answerQuiz(id: string, answer: number) {
-    if (data.value.quiz[id]) return;
-    const q = quiz.find((x) => x.id === id);
+    const t = ensure();
+    if (t.quiz[id]) return;
+    const q = tc.value.quiz.find((x) => x.id === id);
     if (!q) return;
-    data.value.quiz[id] = { answer, correct: answer === q.answerIndex, at: isoLocal() };
+    t.quiz[id] = { answer, correct: answer === q.answerIndex, at: isoLocal() };
     syncAssessment();
     touch();
   }
   function resetQuiz(ids?: string[]) {
-    if (!ids) data.value.quiz = {};
-    else for (const id of ids) delete data.value.quiz[id];
+    const t = ensure();
+    if (!ids) t.quiz = {};
+    else for (const id of ids) delete t.quiz[id];
     touch();
   }
 
   function setFlashcard(id: string, state: 'know' | 'again') {
-    data.value.flashcards[id] = { state };
+    ensure().flashcards[id] = { state };
     touch();
   }
 
   function setMock(id: string, note: string | null) {
-    if (note === null) delete data.value.mock[id];
-    else data.value.mock[id] = { spokenAt: data.value.mock[id]?.spokenAt ?? isoLocal(), note };
+    const t = ensure();
+    if (note === null) delete t.mock[id];
+    else t.mock[id] = { spokenAt: t.mock[id]?.spokenAt ?? isoLocal(), note };
     touch();
   }
 
   function setDiagAnswer(moduleId: number, idx: number, text: string) {
-    const d = (data.value.diagnostics[moduleId] ??= { answers: [], copiedAt: null });
+    const d = (ensure().diagnostics[moduleId] ??= { answers: [], copiedAt: null });
     const answers = [...d.answers];
     while (answers.length <= idx) answers.push('');
     answers[idx] = text;
@@ -211,23 +273,24 @@ export const useProgress = defineStore('progress', () => {
     touch();
   }
   function markDiagCopied(moduleId: number) {
-    const d = (data.value.diagnostics[moduleId] ??= { answers: [], copiedAt: null });
+    const d = (ensure().diagnostics[moduleId] ??= { answers: [], copiedAt: null });
     d.copiedAt = isoLocal();
     touch();
   }
   function clearDiag(moduleId: number) {
-    delete data.value.diagnostics[moduleId];
+    delete ensure().diagnostics[moduleId];
     touch();
   }
 
   function toggleProgram(key: string, done: boolean) {
-    if (done) data.value.program[key] = true;
-    else delete data.value.program[key];
+    const t = ensure();
+    if (done) t.program[key] = true;
+    else delete t.program[key];
     touch();
   }
 
   function addWeeklyNote(week: number, note: string) {
-    data.value.weeklyNotes.push({ week, date: dayLocal(), note });
+    data.value.weeklyNotes.push({ week, date: dayLocal(), note, track: activeTrack.value });
     touch();
   }
   function removeWeeklyNote(index: number) {
@@ -238,22 +301,15 @@ export const useProgress = defineStore('progress', () => {
   /** Serialized progress in export format, without marking it as exported. */
   function snapshot(now: Date = new Date()): string {
     syncAssessment();
-    const exportedAt = isoLocal(now);
-    const out: ProgressData = { ...data.value, exportedAt };
+    const d = data.value;
     // key order as documented in progress/README.md
     const ordered = {
-      version: out.version,
-      exportedAt,
-      updatedAt: out.updatedAt,
-      assessment: out.assessment,
-      modules: out.modules,
-      sqlTasks: out.sqlTasks,
-      quiz: out.quiz,
-      flashcards: out.flashcards,
-      mock: out.mock,
-      diagnostics: out.diagnostics,
-      program: out.program,
-      weeklyNotes: out.weeklyNotes,
+      version: d.version,
+      exportedAt: isoLocal(now),
+      updatedAt: d.updatedAt,
+      activeTrack: activeTrack.value,
+      tracks: d.tracks,
+      weeklyNotes: d.weeklyNotes,
     };
     return JSON.stringify(ordered, null, 2) + '\n';
   }
@@ -280,13 +336,22 @@ export const useProgress = defineStore('progress', () => {
   return {
     data,
     meta,
+    activeTrack,
+    tc,
+    tp,
+    progressOf,
+    trackUnlocked,
+    canActivate,
+    setActiveTrack,
     levels,
     placement,
+    placed,
     startWeek,
     startModule,
     stats,
     currentWeek,
     currentModule,
+    audit,
     contextLine,
     isEvidenced,
     setLevel,
@@ -294,6 +359,8 @@ export const useProgress = defineStore('progress', () => {
     setModuleStatus,
     togglePractice,
     setManualApproval,
+    markAudited,
+    markSolutionViewed,
     recordSqlCheck,
     answerQuiz,
     resetQuiz,

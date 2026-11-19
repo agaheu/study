@@ -8,6 +8,8 @@ import { formatDiagnosticAnswers } from '../src/lib/diagnostic-format';
 import { renderMarkdownPage } from '../src/lib/page';
 
 const readJson = (rel: string) => JSON.parse(readFileSync(new URL(`../content/${rel}`, import.meta.url), 'utf8'));
+const T = 'tracks/da-ae/';
+const da = C.getTrack('da-ae');
 
 describe('content/ şema doğrulaması', () => {
   it('tüm dosyalar şemaya uyar, çapraz referanslar tutarlı', () => {
@@ -16,17 +18,17 @@ describe('content/ şema doğrulaması', () => {
 });
 
 describe('sayılar (legacy ile eşit)', () => {
-  it('modules/index.json 13 modül (0-12)', () => {
-    expect(readJson('modules/index.json').modules.map((m: { id: number }) => m.id)).toEqual([
+  it('tracks/da-ae/modules/index.json 13 modül (0-12)', () => {
+    expect(readJson(T + 'modules/index.json').modules.map((m: { id: number }) => m.id)).toEqual([
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
     ]);
-    expect(C.modules).toHaveLength(13);
+    expect(da.modules).toHaveLength(13);
   });
-  it('sql-tasks.json 10', () => expect(readJson('sql-tasks.json')).toHaveLength(10));
-  it('quiz.json 21', () => expect(readJson('quiz.json')).toHaveLength(21));
-  it('flashcards.json 24', () => expect(readJson('flashcards.json')).toHaveLength(24));
-  it('mock-interview.json 10', () => expect(readJson('mock-interview.json')).toHaveLength(10));
-  it('python-exercises.json 6', () => expect(readJson('python-exercises.json')).toHaveLength(6));
+  it('sql-tasks.json 10', () => expect(readJson(T + 'sql-tasks.json')).toHaveLength(10));
+  it('quiz.json 21', () => expect(readJson(T + 'quiz.json')).toHaveLength(21));
+  it('flashcards.json 24', () => expect(readJson(T + 'flashcards.json')).toHaveLength(24));
+  it('mock-interview.json 10', () => expect(readJson(T + 'mock-interview.json')).toHaveLength(10));
+  it('python-exercises.json 6', () => expect(readJson(T + 'python-exercises.json')).toHaveLength(6));
   // Görev tanımı 42 diyor; legacy/index.html'de 41 kurs var (DECISIONS.md D-01).
   it('courses.json 41 (= legacy COURSES)', () => {
     const { script } = readLegacy();
@@ -34,11 +36,11 @@ describe('sayılar (legacy ile eşit)', () => {
     expect(readJson('courses.json')).toHaveLength(41);
   });
   it('program.json 20 hafta, 80 madde', () => {
-    const p = readJson('program.json');
+    const p = readJson(T + 'program.json');
     expect(p.weeks).toHaveLength(20);
     expect(p.weeks.reduce((a: number, w: { items: string[] }) => a + w.items.length, 0)).toBe(80);
   });
-  it('diagnostics: Modül 0, 1, 2', () => expect(C.diagnostics.map((d) => d.moduleId)).toEqual([0, 1, 2]));
+  it('diagnostics: Modül 0, 1, 2', () => expect(da.diagnostics.map((d) => d.moduleId)).toEqual([0, 1, 2]));
   it('sources.json 49 link', () => expect(readJson('sources.json')).toHaveLength(49));
 });
 
@@ -98,7 +100,7 @@ describe('legacy metin eşitliği', () => {
 
 describe('teşhis kopyalama formatı', () => {
   it('legacy dcopy formatı ile aynı', () => {
-    const d = C.diagnostics.find((x) => x.moduleId === 1)!;
+    const d = da.diagnostics.find((x) => x.moduleId === 1)!;
     const answers = ['WHERE önce, HAVING sonra ', '', 'IS NULL'];
     const legacy =
       `${d.title} — teşhis cevaplarım\n` +

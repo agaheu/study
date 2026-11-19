@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import CopyButton from '../components/CopyButton.vue';
-import { diagnostics, flashcards, mockQuestions, prompts } from '../lib/content';
+import { prompts } from '../lib/content';
+import { buildReviewText } from '../lib/review';
 import { downloadText } from '../lib/clipboard';
 import { shortDate } from '../lib/dates';
 import { useProgress } from '../stores/progress';
@@ -12,9 +13,12 @@ const noteWeek = ref(p.currentWeek);
 const noteText = ref('');
 
 const extra = computed(() => ({
-  fcKnow: flashcards.filter((f) => p.data.flashcards[f.id]?.state === 'know').length,
-  mockSpoken: mockQuestions.filter((q) => p.data.mock[q.id]).length,
-  diagSent: diagnostics.filter((d) => p.data.diagnostics[d.moduleId]?.copiedAt).length,
+  fcKnow: p.tc.flashcards.filter((f) => p.tp.flashcards[f.id]?.state === 'know').length,
+  fcTotal: p.tc.flashcards.length,
+  mockSpoken: p.tc.mockQuestions.filter((q) => p.tp.mock[q.id]).length,
+  mockTotal: p.tc.mockQuestions.length,
+  diagSent: p.tc.diagnostics.filter((d) => p.tp.diagnostics[d.moduleId]?.copiedAt).length,
+  diagTotal: p.tc.diagnostics.length,
 }));
 
 function doExport() {
@@ -52,45 +56,53 @@ function addNote() {
   noteText.value = '';
 }
 
-const reviewText = () => `${prompts.progressReview.text}\n\n\`\`\`json\n${p.snapshot()}\`\`\``;
+const reviewText = () => buildReviewText(prompts.progressReview.text, p.audit, p.snapshot());
 </script>
 
 <template>
-  <h2>İlerleme</h2>
+  <h2>İlerleme — {{ p.tc.meta.title }}</h2>
   <div class="grid g3">
     <div class="card kpi">
       <b>%{{ p.stats.pct }}</b
-      ><span>Genel ilerleme</span>
+      ><span>Kanıtlı ilerleme (kanıtlı modüllerin saat payı)</span>
     </div>
     <div class="card kpi">
-      <b>{{ p.stats.programDone }}/{{ p.stats.programTotal }}</b
-      ><span>Program maddeleri</span>
+      <b>{{ p.stats.modulesEvidenced }}/{{ p.stats.modulesTotal }}</b
+      ><span>Kanıtlı modül</span>
     </div>
     <div class="card kpi">
-      <b>{{ p.stats.modulesDone }}/{{ p.stats.modulesTotal }}</b
-      ><span>Modül bitti · {{ p.stats.modulesEvidenced }} kanıtlı</span>
-    </div>
-    <div class="card kpi">
-      <b>{{ p.stats.sqlPassed }}/{{ p.stats.sqlTotal }}</b
-      ><span>SQL görevi geçti</span>
-    </div>
-    <div class="card kpi">
-      <b>{{ p.stats.quizCorrect }}/{{ p.stats.quizTotal }}</b
-      ><span>Quiz doğru</span>
-    </div>
-    <div class="card kpi">
-      <b>{{ extra.fcKnow }}/{{ flashcards.length }}</b
+      <b>{{ p.stats.sqlEvidenced }}/{{ p.stats.sqlTotal }}</b
       ><span
-        >Flashcard “biliyorum” · mock {{ extra.mockSpoken }}/{{ mockQuestions.length }} · teşhis {{ extra.diagSent }}/{{
-          diagnostics.length
-        }}</span
+        >SQL görevi kanıtlı geçti<template v-if="p.stats.sqlPassed > p.stats.sqlEvidenced">
+          · {{ p.stats.sqlPassed - p.stats.sqlEvidenced }} görev çözüm görülerek geçildi (kanıt değil)</template
+        ></span
       >
     </div>
+  </div>
+  <div class="card">
+    <h3>Aktivite (beyan — kanıtlı ilerlemeye girmez)</h3>
+    <p class="small" style="margin: 0">
+      Program maddeleri {{ p.stats.programDone }}/{{ p.stats.programTotal }} · “Bitirdim” beyanı (kanıtsız)
+      {{ p.stats.selfDone }} · Quiz doğru {{ p.stats.quizCorrect }}/{{ p.stats.quizTotal }} · Flashcard “biliyorum”
+      {{ extra.fcKnow }}/{{ extra.fcTotal }} · Mock sesli anlatım {{ extra.mockSpoken }}/{{ extra.mockTotal }} · Teşhis gönderildi
+      {{ extra.diagSent }}/{{ extra.diagTotal }}
+    </p>
   </div>
   <p class="small">
     Başlangıç: Modül {{ p.startModule }} / Hafta {{ p.startWeek }} · Şu anki hafta: {{ p.currentWeek }} · Son güncelleme:
     {{ shortDate(p.data.updatedAt) }} · Son export: {{ shortDate(p.meta.lastExportAt) }}
   </p>
+
+  <div class="card">
+    <h3>Denetim işaretleri</h3>
+    <p class="small" style="margin-top: 0">
+      Site bunları otomatik çıkarır ve haftalık rapora ekler. Kanıt değildir; Claude'un soru sorması için sebeptir.
+    </p>
+    <ul v-if="p.audit.length" class="stack" style="padding-left: 18px">
+      <li v-for="(f, i) in p.audit" :key="i" :class="f.level === 'warn' ? 'msg-warn' : 'small'">{{ f.text }}</li>
+    </ul>
+    <p v-else class="small">İşaret yok.</p>
+  </div>
 
   <div class="card">
     <h3>Dışa / içe aktar</h3>
