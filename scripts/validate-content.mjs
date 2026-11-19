@@ -157,13 +157,26 @@ export function validateContent(root = ROOT) {
     for (const q of t.items.quiz ?? []) {
       if (q.answerIndex >= q.options.length) errors.push(`${q._file}: ${q.id} answerIndex seçenek sayısından büyük`);
     }
-    const taskIds = new Set((t.items['sql-tasks'] ?? []).map((x) => x.id));
-    const quizIds = new Set((t.items.quiz ?? []).map((q) => q.id));
+    const pools = {
+      'sql-tasks': new Set((t.items['sql-tasks'] ?? []).map((x) => x.id)),
+      quiz: new Set((t.items.quiz ?? []).map((q) => q.id)),
+      python: new Set((t.items['python-exercises'] ?? []).map((x) => x.id)),
+    };
     for (const m of t.modules) {
       for (const p of m.prerequisites ?? []) if (!moduleIds.has(p)) errors.push(`${m._file}: prerequisite ${p} yok`);
-      const pool = m.evidence?.kind === 'sql-tasks' ? taskIds : m.evidence?.kind === 'quiz' ? quizIds : null;
-      if (pool) for (const r of m.evidence.ref) if (!pool.has(r)) errors.push(`${m._file}: evidence ref "${r}" yok`);
-      if (pool && m.evidence.ref.length === 0) errors.push(`${m._file}: evidence ref boş`);
+      const parts = m.evidence?.kind === 'all' ? (m.evidence.parts ?? []) : m.evidence ? [m.evidence] : [];
+      for (const part of parts) {
+        const pool = pools[part.kind];
+        if (!pool) continue;
+        if (part.ref.length === 0) errors.push(`${m._file}: evidence (${part.kind}) ref boş`);
+        for (const r of part.ref) if (!pool.has(r)) errors.push(`${m._file}: evidence ref "${r}" (${part.kind}) yok`);
+      }
+    }
+    for (const x of t.items['python-exercises'] ?? []) {
+      for (const s of x.check?.setup ?? []) {
+        if (!pools.python.has(s)) errors.push(`${x._file}: ${x.id} check.setup "${s}" yok`);
+        if (s === x.id) errors.push(`${x._file}: ${x.id} kendi setup'ında olamaz`);
+      }
     }
     for (const d of t.diagnostics) if (!moduleIds.has(d.moduleId)) errors.push(`${d._file}: moduleId ${d.moduleId} yok`);
     for (const w of t.singles['program.json']?.weeks ?? [])

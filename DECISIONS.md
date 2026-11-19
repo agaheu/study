@@ -52,6 +52,28 @@ Kullanıcıyla birlikte tespit edilen zayıflıklar ve kararlar. Görev tanımı
 - **F-08 Progress v2**: `activeTrack` + `tracks.<yol>` yapısı. v1 dosyaları `tracks["da-ae"]` altına taşınır. v1 SQL geçişleri kanıt kalır ama `fromV1` ile işaretlenir (o sürüm çözüme bakılmasını kaydetmiyordu). v1 manuel onayları linksiz olduğu için kanıt sayılmaz.
 - **F-09 Data Engineer yolu**: `content/tracks/de/` iskelet. `status: draft`, modül yok. `unlock`: da-ae Modül 10 ve 11 kanıtlı (K3: DE, Faz 4 sonrası). Açılsa bile modülü olmayan yol etkinleştirilemez. İçerik üretimi için `authoringPrompt` (Müfredat → Öğrenme yolları'ndan kopyalanır). Taslak modüller `draft: true` + `sources` alanı taşır. Aktif yolda taslak modül doğrulamadan geçmez. DE içeriği uydurulmadı; kaynaklı üretim ve kullanıcı onayı bekliyor.
 
+## Faz 2 (Python ve istatistik otomatik kontrolü)
+
+Kullanıcı kararları (2026-11-19): Pyodide boyutu kabul; portfolyo repoları gizli kalacak (GitHub API ile otomatik repo kontrolü yok, kanıt link + Claude onayı); yeni içerik Claude üretir, kullanıcı PR incelemesinde onaylar; sesli anlatım için hem tarayıcı ses tanıma hem dikte (Faz 3).
+
+- **F-10 Pyodide**: `pyodide@314.0.8` (npm, sürüm sabit). `scripts/fetch-pyodide.mjs` çalışma zamanını `node_modules`'tan kopyalar ve paketleri (pandas, statsmodels ve bağımlılıkları) Pyodide'nin kendi dağıtım adresinden indirir. Her dosya `pyodide-lock.json`'daki sha256 ile doğrulanır, `public/pyodide/`'a konur (gitignore). Site bunları kendisi servis eder; çalışma anında CDN yok. İndirme `npm run build/test/dev` öncesi otomatik çalışır, `.cache/pyodide`'da (CI'da `actions/cache`) saklanır. *Görev tanımında "Pyodide v1'de yok, v2 adayı" denmişti; kullanıcı kararıyla öne çekildi.*
+- **F-11 Boyut (ölçüldü)**: çalışma zamanı ~13 MB + pandas ve bağımlılıkları 7,9 MB ≈ 21 MB, yalnızca "Python'u başlat" veya ilk "Çalıştır"da iner. statsmodels (+scipy) ~22 MB daha, yalnızca kod `statsmodels` içe aktarırsa iner.
+- **F-12 Worker**: Python ayrı bir Web Worker'da çalışır; 90 sn'yi aşan kod (ör. sonsuz döngü) worker'ı sonlandırır, sayfa donmaz.
+- **F-13 Kontrol yöntemi**: Alıştırmanın `check` alanı (metadata): `setup` (önce sessizce çalışan referans alıştırmalar, ör. py02 için py01'in `df`'i), `vars` (karşılaştırılan değişkenler), isteğe bağlı `reference`. Karşılaştırma SQL ile aynı mantıkta: satır sırası önemsiz, sayılar 2 ondalık, sütun adları büyük/küçük harf duyarsız, adsız index atılır. Skalerlerde tolerans. Mesajlar beklenen değeri göstermez.
+- **F-14 py06 beraberlik**: Veride onay oranı en yüksek iki depo berabere (1,00). Hangisinin seçileceği koda bağlı; bu yüzden py06 referansı (`check.reference`) tüm berabere çiftler için iki-oran z-testini (havuzlanmış oran, iki yönlü; statsmodels `proportions_ztest` varsayılanıyla aynı) hesaplar ve herhangi birini kabul eder. `stat` işaretten bağımsız (abs).
+- **F-15 Çözüm gösterimi**: Legacy'de Python çözümleri açıkta duruyordu. Artık SQL'deki gibi "Çözümü göster" arkasında ve aynı 24 saat kuralı (Z5) geçerli. *Görev tanımı 4.6'daki "çözüm kodu kopyalanabilir" davranışı korunuyor ama kanıt kuralına bağlandı.*
+- **F-16 Kanıt birleşimi**: `evidence` artık `{ kind: "all", parts: [...] }` olabilir; tüm parçalar sağlanmalı. Modül 0 = py01 + manuel; Modül 6 = py01–py06 + manuel (notebook); Modül 7 = py06–py09 + manuel (sesli anlatım). Yeni parça türü `python`. Önceden bu modüller yalnızca manuel onaydı; artık daha sıkı.
+- **F-17 Progress**: `tracks.<yol>.python` (SQL görevleriyle aynı alanlar). Sürüm 2 kaldı; alan yoksa boş doldurulur.
+- **F-18 Ağ**: Bu çalışma ortamında Pyodide paketlerine erişim için kişisel `study` ortamı oluşturuldu (izinli: `cdn.jsdelivr.net`, `agaheu.github.io`). Node'un yerleşik fetch'i bu ortamda `NODE_USE_ENV_PROXY=1` ister; CI'da gerekmez.
+
+## Faz 3 (sesli anlatım, Z4)
+
+- **F-19 Yazıya dökme**: Kullanıcı kararı "ikisi de". (1) "Site dinlesin": tarayıcının Web Speech API'si (`SpeechRecognition`/`webkitSpeechRecognition`, `en-US`, sürekli). Ses tarayıcının servisinde işlenir (Chrome'da Google, Safari'de Apple); sayfa kayıttan önce bunu söyler. Sessizlikte kapanan tanıma, kullanıcı "Bitir" diyene kadar yeniden başlatılır. (2) "Klavye dikte": zamanlayıcı başlar, kullanıcı telefon klavyesinin mikrofonuyla yazar. Tarayıcı desteklemiyorsa (ör. Firefox) yalnızca (2) açıktır. Seçim `localStorage`'da hatırlanır. iOS Safari desteği bu ortamda test edilemedi.
+- **F-20 Ön kontrol**: `src/lib/speech-metrics.ts` yerel, kaba sayım yapar: kelime, kelime/dk, adım işareti (first/second/then/finally, "1)"), sayı/metrik, dolgu kelimesi (um/uh/like/you know…). İpuçları: adım < 3, sayı < 2, süre aşımı, dolgu ≥ 5. Puan veya kanıt değildir.
+- **F-21 Değerlendirme**: "Claude'a gönder" = bağlam satırı + `prompts.spokenReview` + soru/konu + ölçümler + transkript. Claude'un "Yapı X/5 · Spesifiklik Y/5" satırı sitede kaydedilir. Transkript değişince puan silinir.
+- **F-22 Cuma anlatımı**: Mock sayfasının başında, şu anki haftanın konusu için 3 dakikalık kayıt; anahtar `cuma-<hafta>` (`tracks.<yol>.mock` altında). Mock soruları 2 dakika.
+- **F-23 Kanıt**: Sesli cevaplar modül kanıtına otomatik bağlanmadı (Modül 7/8 manuel onayı Claude'un değerlendirmesine dayanır). Denetim işaretleri puansız transkriptleri ve puan ortalamasını Claude'a raporlar.
+
 ## Bilinen sınırlamalar
 
 - Lighthouse skoru bu ortamda ölçülmedi. Yapılanlar: route bazlı kod bölme; sql.js + wasm (~690 KB, gzip ~340 KB) yalnızca SQL/Python lab'ında yükleniyor. Ana JS paketi gzip ~95 KB.
@@ -60,11 +82,9 @@ Kullanıcıyla birlikte tespit edilen zayıflıklar ve kararlar. Görev tanımı
 ## Öneriler (uygulanmadı)
 
 - Modül 3–12 için teşhis dosyaları ve otomatik kontrol edilebilir kanıt (ör. modül bazlı quiz seti → `evidence.kind: "quiz"`).
-- Seviye tespitindeki "Kanıt testi" Python alıştırma 1'i istiyor. Python kontrolü v1'de tarayıcıda yok, bu yüzden Modül 0 kanıtı manuel onaydır.
 
 ## v2 adayları (yapılmadı)
 
-- **Pyodide** ile tarayıcı içi Python alıştırma kontrolü (Python alıştırmaları ve Modül 0/6 kanıtı otomatikleşir).
 - **Anthropic API ile canlı tutor** (maliyet ölçümü sonrası, Hafta 13+). v1'de API çağrısı yok (K4).
 - **Vercel'e taşıma**, yalnızca sunucu tarafı gerekirse.
 - **Çoklu konu** (IICL/IMDG gibi): Faz 1'deki yol yapısıyla mümkün; yeni bir `content/tracks/<yol>/` klasörü yeterli.

@@ -2,3 +2,4 @@ dist
 legacy
 content
 node_modules
+public/pyodide/

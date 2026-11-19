@@ -27,6 +27,7 @@ Site ilerlemeyi tarayıcıda (`localStorage`) tutar. **İlerleme → Dışa akta
         "1": { "attempts": 3, "passedAt": "…", "evidenceAt": "…", "solutionViewedAt": null },
         "6": { "attempts": 1, "passedAt": "…", "evidenceAt": null, "solutionViewedAt": "…" }
       },
+      "python": { "py02": { "attempts": 2, "passedAt": "…", "evidenceAt": "…", "solutionViewedAt": null } },
       "quiz": { "q01": { "answer": 1, "correct": true, "at": "…" } },
       "flashcards": { "fc01": { "state": "know" } },
       "mock": { "m01": { "spokenAt": "…", "note": "…" } },
@@ -57,9 +58,10 @@ Site ilerlemeyi tarayıcıda (`localStorage`) tutar. **İlerleme → Dışa akta
 | `modules` | Modül id → `status` (`not-started`, `in-progress`, `self-done`), `practiceDone` (işaretlenen uygulama maddeleri, 0'dan başlar), `manualApproval`. **`evidenced` dosyada tutulmaz**; kanıt koşulundan hesaplanır. |
 | `modules.*.manualApproval` | `date`, `note` (Claude'un onay cümlesi), `link` (çıktının https linki; **zorunlu**, yoksa kanıt sayılmaz), `auditedAt` (haftalık değerlendirmede Claude'un denetiminden geçtiği an; onay düzenlenince `null` olur). |
 | `sqlTasks` | Görev id → `attempts` ("Kontrol et" sayısı), `passedAt` (ilk doğru sonuç), `evidenceAt` (kanıt sayılan ilk doğru sonuç), `solutionViewedAt` (son "Çözümü göster" anı). İsteğe bağlı denetim işaretleri: `pastedPass` (kanıt geçişi büyük bir yapıştırmadan hemen sonra geldi), `fromV1` (v1 dosyasından geldi; çözüme bakılıp bakılmadığı bilinmiyor). |
+| `python` | Python alıştırması id → `sqlTasks` ile aynı alanlar ve aynı kanıt kuralı (çözüm görülürse 24 saat). |
 | `quiz` | Soru id → seçilen şık (`answer`, 0'dan başlar), `correct`, `at`. |
 | `flashcards` | Kart id → `state`: `know` (biliyorum) veya `again` (tekrar). |
-| `mock` | Mock soru id → `spokenAt` (sesli anlatım yapıldı), `note` (1 satır öz not). |
+| `mock` | Mock soru id veya `cuma-<hafta>` (Cuma anlatımı) → `spokenAt`, `note` (1 satır öz not), `transcript` (yazıya dökülmüş cevap), `durationSec`, `score` (`{ structure, specificity, note, at }`: Claude'un 1–5 puanları; transkript değişince `null`). |
 | `diagnostics` | Modül id → teşhis cevapları (soru sırasıyla) ve `copiedAt` (Claude'a gönderilmek üzere kopyalandığı an). |
 | `program` | `"hafta-madde"` → `true`. Örn. `"3-1"` = Hafta 3'ün 2. maddesi. |
 
@@ -70,10 +72,12 @@ Id'ler `content/tracks/<yol>/` dosyalarındaki `id` alanlarıdır (ör. `q01` �
 `content/tracks/<yol>/modules/NN-*.json` → `evidence`:
 
 - `sql-tasks`: `ref` listesindeki tüm görevlerin `evidenceAt` değeri dolu.
+- `python`: `ref` listesindeki tüm alıştırmaların `python.<id>.evidenceAt` değeri dolu.
+- `all`: `parts` içindeki her koşul sağlanmalı (ör. Modül 6 = 6 Python alıştırması + manuel onay).
 - `quiz`: `ref` listesindeki tüm soruların `correct` değeri `true`.
 - `manual`: `manualApproval` dolu **ve** `link` geçerli bir `https://` adresi.
 
-SQL'de `evidenceAt` yalnızca şu durumda yazılır: çözüm hiç görülmedi, ya da son "Çözümü göster"den en az 24 saat sonra doğru sonuç alındı. Çözüm görülünce editör taslağı silinir ve bekleme süresince saklanmaz.
+SQL ve Python'da `evidenceAt` yalnızca şu durumda yazılır: çözüm hiç görülmedi, ya da son "Çözümü göster"den en az 24 saat sonra doğru sonuç alındı. Çözüm görülünce editör taslağı silinir ve bekleme süresince saklanmaz.
 
 ## Kanıtlı ilerleme yüzdesi
 

@@ -127,3 +127,18 @@ quiz/modul-3-ek.json[0]: /answerIndex must be integer
 1. Repo → `content/tracks/da-ae/` → **Add file → Create new file**, ad alanına `quiz/modul-3-ek.json` yaz (klasör kendiliğinden oluşur).
 2. JSON'u yapıştır → **Commit changes**.
 3. Repo → **Actions** sekmesinde iş yeşile dönünce site güncellenir (~1–2 dk).
+
+## Python alıştırmasında otomatik kontrol (`check`)
+
+```json
+"check": {
+  "setup": ["py01"],
+  "vars": [{ "name": "out" }, { "name": "p", "tolerance": 0.001 }]
+}
+```
+
+- `setup`: önce sessizce çalışacak alıştırmalar (onların `solution` kodu). Örn. `df`'i hazırlayan py01.
+- `vars`: kullanıcının kodundan sonra referans sonuçla karşılaştırılan değişkenler. DataFrame'lerde satır sırası önemsiz, sayılar 2 ondalığa yuvarlanır. Sayılarda `tolerance` (varsayılan 0,01), `abs: true` işaretten bağımsız karşılaştırır. `columns` yalnızca bu sütunlara bakar, `dtypes` sütun tipini kontrol eder (ör. `{"approved": "bool"}`).
+- `reference` (isteğe bağlı): referans için `solution` yerine çalışacak kod. Birden fazla doğru cevap varsa `_vkm_candidates` listesi tanımlar.
+- Görev metninde kontrol edilen değişken adını (ör. "sonucu `out` değişkenine ata") açıkça yaz.
+- Yerelde doğrulama: `npm test`. `tests/python.spec.ts` her alıştırmanın referans çözümünün kendi kontrolünü geçtiğini kontrol eder.

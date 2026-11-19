@@ -2,6 +2,24 @@
 
 Bu dosya `legacy/index.html`'den taşınan içeriğe yapılan **eklemeleri** ve **önerileri** kaydeder. Taşınan metinler birebirdir.
 
+## 2026-11-19 — Faz 3: sesli anlatım
+
+### Eklendi (YENİ içerik — onay PR incelemesiyle)
+- `prompts.json` → `spokenReview`: sesli cevabın transkriptini Yapı/Spesifiklik (1–5) puanlaması için Claude promptu.
+
+## 2026-11-19 — Faz 2: Python ve istatistik otomatik kontrolü
+
+### Eklendi (YENİ içerik — kullanıcı onayı PR incelemesiyle)
+- `tracks/da-ae/python-exercises/istatistik.json`: 3 yeni istatistik alıştırması (Modül 7), otomatik kontrollü:
+  - **py07** Ortalama mı medyan mı? (çarpıklık)
+  - **py08** Onay oranı için %95 güven aralığı (normal yaklaşım, n·p̂ ≥ 10 koşulu)
+  - **py09** A/B testi için grup başına örneklem büyüklüğü (p₁ = 0,70 → p₂ = 0,75, α = 0,05, güç = 0,80; beklenen 1251)
+
+### Değişti
+- `python-exercises.json`: her alıştırmaya `check` (otomatik kontrol metadata'sı) eklendi. Metinler aynı.
+- Modül 0, 6, 7 `evidence`: Python alıştırmaları + manuel onay (önce yalnızca manuel).
+- `site.json` → `intros.labPython`: "Tarayıcıda Python çalıştırmıyorum…" metni, Python artık tarayıcıda çalıştığı için yeniden yazıldı.
+
 ## 2026-11-19 — Faz 1: yollar ve kanıt sıkılaştırma
 
 ### Taşındı

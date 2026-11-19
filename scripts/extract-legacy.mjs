@@ -29,10 +29,43 @@ const MODULE_SLUGS = [
   'orkestrasyon',
   'sertifika-basvuru',
 ];
+const manual = { kind: 'manual', ref: [] };
 const EVIDENCE = {
+  0: { kind: 'all', parts: [{ kind: 'python', ref: ['py01'] }, manual] },
   1: { kind: 'sql-tasks', ref: ['1', '2', '3', '4', '5'] },
   2: { kind: 'sql-tasks', ref: ['6', '7', '8', '9', '10'] },
+  6: { kind: 'all', parts: [{ kind: 'python', ref: ['py01', 'py02', 'py03', 'py04', 'py05', 'py06'] }, manual] },
+  7: { kind: 'all', parts: [{ kind: 'python', ref: ['py06', 'py07', 'py08', 'py09'] }, manual] },
 };
+// Automatic check for Python exercises (Faz 2). `setup`: exercises whose reference code runs first
+// (they build on each other). `vars`: result variables compared with the reference run.
+const PY_REF_06 = [
+  'import math',
+  '_g = df.groupby("depot_id")["approved"].agg(["sum", "count", "mean"])',
+  '# several depots can tie for the highest/lowest rate; any of those pairs is a correct choice',
+  '_vkm_candidates = []',
+  'for _, h in _g[_g["mean"] == _g["mean"].max()].iterrows():',
+  '    for _, l in _g[_g["mean"] == _g["mean"].min()].iterrows():',
+  '        x1, n1, x2, n2 = h["sum"], h["count"], l["sum"], l["count"]',
+  '        pp = (x1 + x2) / (n1 + n2)',
+  '        z = (x1 / n1 - x2 / n2) / math.sqrt(pp * (1 - pp) * (1 / n1 + 1 / n2))',
+  '        _vkm_candidates.append({"stat": z, "p": math.erfc(abs(z) / math.sqrt(2))})',
+].join('\n');
+const PY_CHECK = [
+  { setup: [], vars: [{ name: 'df', dtypes: { report_date: 'datetime64', approved: 'bool' } }] },
+  { setup: ['py01'], vars: [{ name: 'out' }] },
+  { setup: ['py01'], vars: [{ name: 'last' }] },
+  { setup: ['py01'], vars: [{ name: 'm' }] },
+  { setup: ['py01'], vars: [{ name: 'df', columns: ['report_id', 'depot_avg', 'dev'] }] },
+  {
+    setup: ['py01'],
+    vars: [
+      { name: 'stat', tolerance: 0.01, abs: true },
+      { name: 'p', tolerance: 0.001 },
+    ],
+    reference: PY_REF_06,
+  },
+];
 // moduleId metadata for lab items (see DECISIONS.md)
 const QUIZ_MODULE = [1, 2, 1, 2, 2, 3, 3, 3, 5, 5, 6, 6, 7, 7, 7, 11, 10, 10, 11, 8, 8];
 const FC_MODULE = [3, 3, 3, 3, 2, 2, 1, 11, 10, 10, 10, 11, 11, 8, 5, 5, 7, 7, 7, 7, 1, 2, 8, 8];
@@ -152,6 +185,7 @@ export function extract() {
       solution: p.s,
       expectedOutputNote: note ?? '',
       moduleId: PY_MODULE[i],
+      check: PY_CHECK[i],
     };
   });
 

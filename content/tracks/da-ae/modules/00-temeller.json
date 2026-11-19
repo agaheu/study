@@ -22,7 +22,18 @@
   "claudePrompt": "Modül 0 (temeller) için eğitmenim ol. Hiçbir ön bilgi varsayma. Önce 6 soruluk teşhis yap (terminal, dosya türleri, veri tipleri, Python temel sözdizimi, SQLite, Git). Zayıf olanları sırayla, her birini 10 dakikalık mini ders + 1 uygulama ile işle. Sonunda CSV→Python→SQLite→GitHub üçlü testini adım adım yaptır ve hangi adımda takıldığımı not et.",
   "prerequisites": [],
   "evidence": {
-    "kind": "manual",
-    "ref": []
+    "kind": "all",
+    "parts": [
+      {
+        "kind": "python",
+        "ref": [
+          "py01"
+        ]
+      },
+      {
+        "kind": "manual",
+        "ref": []
+      }
+    ]
   }
 }

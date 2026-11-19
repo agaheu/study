@@ -25,6 +25,7 @@ export interface ModuleProgress {
   manualApproval: ManualApproval | null;
 }
 
+/** Progress of an automatically checked lab task (SQL task or Python exercise). */
 export interface SqlTaskProgress {
   attempts: number;
   /** First correct check, any circumstances. */
@@ -50,11 +51,24 @@ export interface TrackProgress {
   assessment: AssessmentProgress | null;
   modules: Record<string, ModuleProgress>;
   sqlTasks: Record<string, SqlTaskProgress>;
+  /** Python exercises; same evidence rules as SQL tasks (Z5). */
+  python: Record<string, SqlTaskProgress>;
   quiz: Record<string, { answer: number; correct: boolean; at: string }>;
   flashcards: Record<string, { state: 'know' | 'again' }>;
-  mock: Record<string, { spokenAt: string; note: string }>;
+  mock: Record<string, MockProgress>;
   diagnostics: Record<string, { answers: string[]; copiedAt: string | null }>;
   program: Record<string, boolean>;
+}
+
+/** Mock question (id from content) or Friday narration (`cuma-<week>`). */
+export interface MockProgress {
+  spokenAt: string;
+  note: string;
+  /** Transcribed answer (browser speech recognition or keyboard dictation), Z4. */
+  transcript?: string;
+  durationSec?: number;
+  /** Scores Claude gave for this transcript (1–5); cleared when the transcript changes. */
+  score?: { structure: number; specificity: number; note: string; at: string } | null;
 }
 
 export interface WeeklyNote {
@@ -73,10 +87,21 @@ export interface ProgressData {
   weeklyNotes: WeeklyNote[];
 }
 
-const MAP_KEYS = ['modules', 'sqlTasks', 'quiz', 'flashcards', 'mock', 'diagnostics', 'program'] as const;
+const MAP_KEYS = ['modules', 'sqlTasks', 'python', 'quiz', 'flashcards', 'mock', 'diagnostics', 'program'] as const;
+const TASK_KEYS = ['sqlTasks', 'python'] as const;
 
 export function emptyTrackProgress(): TrackProgress {
-  return { assessment: null, modules: {}, sqlTasks: {}, quiz: {}, flashcards: {}, mock: {}, diagnostics: {}, program: {} };
+  return {
+    assessment: null,
+    modules: {},
+    sqlTasks: {},
+    python: {},
+    quiz: {},
+    flashcards: {},
+    mock: {},
+    diagnostics: {},
+    program: {},
+  };
 }
 
 export function emptyProgress(now: Date = new Date(), activeTrack = V1_TRACK): ProgressData {
@@ -104,17 +129,19 @@ function normalizeTrack(raw: Record<string, unknown>, fromV1: boolean): TrackPro
         : null,
     };
   }
-  for (const [id, raw2] of Object.entries(t.sqlTasks) as unknown as [string, Record<string, unknown>][]) {
-    const passedAt = str(raw2.passedAt);
-    const v1Pass = fromV1 && !!passedAt;
-    t.sqlTasks[id] = {
-      attempts: Number(raw2.attempts) || 0,
-      passedAt,
-      evidenceAt: v1Pass ? passedAt : str(raw2.evidenceAt),
-      solutionViewedAt: str(raw2.solutionViewedAt),
-      ...(raw2.pastedPass ? { pastedPass: true } : {}),
-      ...(v1Pass || raw2.fromV1 ? { fromV1: true } : {}),
-    };
+  for (const key of TASK_KEYS) {
+    for (const [id, raw2] of Object.entries(t[key]) as unknown as [string, Record<string, unknown>][]) {
+      const passedAt = str(raw2.passedAt);
+      const v1Pass = fromV1 && key === 'sqlTasks' && !!passedAt;
+      t[key][id] = {
+        attempts: Number(raw2.attempts) || 0,
+        passedAt,
+        evidenceAt: v1Pass ? passedAt : str(raw2.evidenceAt),
+        solutionViewedAt: str(raw2.solutionViewedAt),
+        ...(raw2.pastedPass ? { pastedPass: true } : {}),
+        ...(v1Pass || raw2.fromV1 ? { fromV1: true } : {}),
+      };
+    }
   }
   return t;
 }
@@ -156,19 +183,21 @@ function mergeTrack(win: TrackProgress | undefined, lose: TrackProgress | undefi
   const l = lose ?? emptyTrackProgress();
   const out = emptyTrackProgress();
   for (const k of MAP_KEYS) (out as unknown as Record<string, unknown>)[k] = { ...l[k], ...w[k] };
-  for (const id of Object.keys(out.sqlTasks)) {
-    const x = w.sqlTasks[id];
-    const y = l.sqlTasks[id];
-    if (!x || !y) continue;
-    // passes are evidence: never lost in a merge
-    out.sqlTasks[id] = {
-      attempts: Math.max(x.attempts, y.attempts),
-      passedAt: minIso(x.passedAt, y.passedAt),
-      evidenceAt: minIso(x.evidenceAt, y.evidenceAt),
-      solutionViewedAt: maxIso(x.solutionViewedAt, y.solutionViewedAt),
-      ...(x.pastedPass || y.pastedPass ? { pastedPass: true } : {}),
-      ...(x.fromV1 || y.fromV1 ? { fromV1: true } : {}),
-    };
+  for (const key of TASK_KEYS) {
+    for (const id of Object.keys(out[key])) {
+      const x = w[key][id];
+      const y = l[key][id];
+      if (!x || !y) continue;
+      // passes are evidence: never lost in a merge
+      out[key][id] = {
+        attempts: Math.max(x.attempts, y.attempts),
+        passedAt: minIso(x.passedAt, y.passedAt),
+        evidenceAt: minIso(x.evidenceAt, y.evidenceAt),
+        solutionViewedAt: maxIso(x.solutionViewedAt, y.solutionViewedAt),
+        ...(x.pastedPass || y.pastedPass ? { pastedPass: true } : {}),
+        ...(x.fromV1 || y.fromV1 ? { fromV1: true } : {}),
+      };
+    }
   }
   out.assessment = w.assessment ?? l.assessment;
   return out;

@@ -12,5 +12,9 @@
   "progressReview": {
     "title": "İlerleme raporunu Claude'a gönder",
     "text": "Aşağıda Veri Kariyeri Hazırlık Merkezi ilerleme dosyam ve sitenin otomatik çıkardığı denetim işaretleri var (progress/YYYY-MM-DD.json formatı; repo'daki progress/README.md şemayı açıklar). Öğretmenim ve denetçim olarak değerlendir:\n(1) Denetim: her manuel onaylı modülün linkini aç; çıktı bitirme kriterini karşılıyor mu bak ve bana o modülden 1 kontrol sorusu sor. Cevabım zayıfsa onayı geri almamı söyle; iyiyse modül sayfasında \"Denetimden geçti\" işaretlememi söyle.\n(2) Denetim işaretlerindeki her uyarı için 1 soru sor (ör. 5 dakikada art arda geçilen SQL görevlerinden birini bana sohbette yeniden yazdır).\n(3) Kanıtı (evidence) olmayan modülü tamamlanmış sayma; \"bitirdim\" beyanlarını ve program işaretlerini aktivite olarak değerlendir, ilerleme olarak değil.\n(4) Dosyadaki verilere göre 5 soruluk hızlı kontrol quiz'i yap, en zayıf noktayı 10 dakikalık mini dersle kapat.\n(5) Gelecek haftanın programını benim gerçek (kanıtlı) hızıma göre revize et.\n(6) Bu haftanın Cuma sesli anlatımını (mock notlarım) yapı ve spesifiklik açısından değerlendir."
+  },
+  "spokenReview": {
+    "title": "Sesli cevabımı değerlendir",
+    "text": "Aşağıda bir soruya verdiğim sesli cevabın yazıya dökülmüş hali var (konuşma tanıma hataları olabilir; onları içerik hatası sayma). Mülakatçı gibi değerlendir: (1) Yapı: önce sonucu söyledim mi, numaralı adımlarla ilerledim mi? 1–5 puan. (2) Spesifiklik: iddiaları sayı, metrik veya somut örnekle destekledim mi? 1–5 puan. (3) İçerikteki yanlışlar ve eksikler. (4) Aynı soruya 2 dakikalık daha iyi bir cevabın iskeleti (İngilizce). (5) En sonda tek satır: \"Yapı X/5 · Spesifiklik Y/5\". Bu satırı siteye kaydedeceğim."
   }
 }

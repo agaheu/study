@@ -12,7 +12,12 @@ export interface Course {
   verifyNote?: string;
 }
 
-export type EvidenceKind = 'sql-tasks' | 'quiz' | 'manual';
+export type EvidenceKind = 'sql-tasks' | 'quiz' | 'python' | 'manual';
+export interface EvidencePartDef {
+  kind: EvidenceKind;
+  ref: string[];
+}
+export type EvidenceDef = EvidencePartDef | { kind: 'all'; parts: EvidencePartDef[] };
 
 export interface Module {
   id: number;
@@ -26,7 +31,7 @@ export interface Module {
   doneCriteria: string;
   claudePrompt: string;
   prerequisites: number[];
-  evidence: { kind: EvidenceKind; ref: string[] };
+  evidence: EvidenceDef;
   draft?: boolean;
   sources?: string[];
 }
@@ -66,6 +71,14 @@ export interface MockQuestion {
   moduleId: number;
 }
 
+export interface PythonCheckVar {
+  name: string;
+  columns?: string[];
+  dtypes?: Record<string, string>;
+  tolerance?: number;
+  abs?: boolean;
+}
+
 export interface PythonExercise {
   id: string;
   title: string;
@@ -73,6 +86,7 @@ export interface PythonExercise {
   solution: string;
   expectedOutputNote: string;
   moduleId: number;
+  check?: { setup: string[]; reference?: string; vars: PythonCheckVar[] };
 }
 
 export interface Diagnostic {
@@ -130,6 +144,7 @@ export interface Prompts {
   protocol: string[];
   weekly: PromptDef;
   progressReview: PromptDef;
+  spokenReview: PromptDef;
 }
 
 export interface PageFrontmatter {

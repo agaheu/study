@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { getTrack, tracks, type TrackContent } from '../lib/content';
 import { auditFlags } from '../lib/audit';
 import { dayLocal, isoLocal } from '../lib/dates';
-import { evidencedPercent, evidenceStatus, moduleStatus } from '../lib/evidence';
+import { evidencedPercent, evidenceParts, evidenceStatus, moduleStatus } from '../lib/evidence';
 import { place, type PlacementResult } from '../lib/placement';
 import {
   emptyProgress,
@@ -129,6 +129,8 @@ export const useProgress = defineStore('progress', () => {
       sqlEvidenced: c.sqlTasks.filter((t) => p.sqlTasks[t.id]?.evidenceAt).length,
       sqlPassed: c.sqlTasks.filter((t) => p.sqlTasks[t.id]?.passedAt).length,
       sqlTotal: c.sqlTasks.length,
+      pyEvidenced: c.pythonExercises.filter((x) => p.python[x.id]?.evidenceAt).length,
+      pyTotal: c.pythonExercises.length,
       // activity (self-reported, not part of pct)
       programDone: Object.values(p.program).filter(Boolean).length,
       programTotal: weeks.reduce((a, w) => a + w.items.length, 0),
@@ -210,17 +212,18 @@ export const useProgress = defineStore('progress', () => {
     touch();
   }
 
-  const sqlTask = (taskId: string) =>
-    (ensure().sqlTasks[taskId] ??= { attempts: 0, passedAt: null, evidenceAt: null, solutionViewedAt: null });
+  type TaskKind = 'sqlTasks' | 'python';
+  const task = (kind: TaskKind, id: string) =>
+    (ensure()[kind][id] ??= { attempts: 0, passedAt: null, evidenceAt: null, solutionViewedAt: null });
 
-  function markSolutionViewed(taskId: string, now: Date = new Date()) {
-    sqlTask(taskId).solutionViewedAt = isoLocal(now);
+  function markViewed(kind: TaskKind, id: string, now: Date = new Date()) {
+    task(kind, id).solutionViewedAt = isoLocal(now);
     touch();
   }
   /** Returns whether this check produced (or already had) evidence. */
-  function recordSqlCheck(taskId: string, passed: boolean, opts: { pasted?: boolean; now?: Date } = {}): boolean {
+  function recordCheck(kind: TaskKind, id: string, passed: boolean, opts: { pasted?: boolean; now?: Date } = {}): boolean {
     const now = opts.now ?? new Date();
-    const t = sqlTask(taskId);
+    const t = task(kind, id);
     t.attempts += 1;
     if (passed) {
       t.passedAt ??= isoLocal(now);
@@ -229,12 +232,19 @@ export const useProgress = defineStore('progress', () => {
         if (opts.pasted) t.pastedPass = true;
       }
     }
-    const m = tc.value.modules.find((x) => x.evidence.kind === 'sql-tasks' && x.evidence.ref.includes(taskId));
+    const partKind = kind === 'sqlTasks' ? 'sql-tasks' : 'python';
+    const m = tc.value.modules.find((x) => evidenceParts(x).some((d) => d.kind === partKind && d.ref.includes(id)));
     if (m && mod(m.id).status === 'not-started') mod(m.id).status = 'in-progress';
     syncAssessment();
     touch();
     return !!t.evidenceAt;
   }
+  const markSolutionViewed = (taskId: string, now?: Date) => markViewed('sqlTasks', taskId, now);
+  const recordSqlCheck = (taskId: string, passed: boolean, opts: { pasted?: boolean; now?: Date } = {}) =>
+    recordCheck('sqlTasks', taskId, passed, opts);
+  const markPythonSolutionViewed = (id: string, now?: Date) => markViewed('python', id, now);
+  const recordPythonCheck = (id: string, passed: boolean, opts: { pasted?: boolean; now?: Date } = {}) =>
+    recordCheck('python', id, passed, opts);
 
   function answerQuiz(id: string, answer: number) {
     const t = ensure();
@@ -260,7 +270,27 @@ export const useProgress = defineStore('progress', () => {
   function setMock(id: string, note: string | null) {
     const t = ensure();
     if (note === null) delete t.mock[id];
-    else t.mock[id] = { spokenAt: t.mock[id]?.spokenAt ?? isoLocal(), note };
+    else t.mock[id] = { ...t.mock[id], spokenAt: t.mock[id]?.spokenAt ?? isoLocal(), note };
+    touch();
+  }
+
+  /** Saves a spoken answer's transcript; a new transcript needs a new Claude score. */
+  function saveMockAnswer(id: string, transcript: string, durationSec: number) {
+    const t = ensure();
+    const prev = t.mock[id];
+    t.mock[id] = {
+      spokenAt: isoLocal(),
+      note: prev?.note ?? '',
+      transcript: transcript.trim(),
+      durationSec: Math.round(durationSec),
+      score: prev?.transcript === transcript.trim() ? (prev.score ?? null) : null,
+    };
+    touch();
+  }
+  function setMockScore(id: string, score: { structure: number; specificity: number; note: string } | null) {
+    const m = ensure().mock[id];
+    if (!m) return;
+    m.score = score ? { ...score, at: isoLocal() } : null;
     touch();
   }
 
@@ -362,10 +392,14 @@ export const useProgress = defineStore('progress', () => {
     markAudited,
     markSolutionViewed,
     recordSqlCheck,
+    markPythonSolutionViewed,
+    recordPythonCheck,
     answerQuiz,
     resetQuiz,
     setFlashcard,
     setMock,
+    saveMockAnswer,
+    setMockScore,
     setDiagAnswer,
     markDiagCopied,
     clearDiag,

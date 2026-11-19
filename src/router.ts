@@ -40,7 +40,13 @@ const routes: RouteRecordRaw[] = [
         meta: { title: 'Flashcard' },
       },
       { path: 'mock', name: 'lab-mock', component: () => import('./pages/LabMock.vue'), meta: { title: 'Mock Mülakat' } },
-      { path: 'python', name: 'lab-python', component: () => import('./pages/LabPython.vue'), meta: { title: 'Python' } },
+      {
+        path: 'python/:exId?',
+        name: 'lab-python',
+        component: () => import('./pages/LabPython.vue'),
+        props: true,
+        meta: { title: 'Python' },
+      },
       {
         path: 'promptlar',
         name: 'lab-promptlar',

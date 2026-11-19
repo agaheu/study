@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import EvidencePanel from '../components/EvidencePanel.vue';
 import Md from '../components/Md.vue';
 import { site } from '../lib/content';
 import { evidenceStatus } from '../lib/evidence';
@@ -75,8 +76,8 @@ const evidenceRows = computed(() =>
       <h3>Kanıt testi</h3>
       <p class="small"><Md :src="site.intros.seviyeKanit" /></p>
       <p class="small">
-        Kural (K2): modül atlamak için beyan yetmez. Kanıt = ilgili SQL görevlerinin sandbox'ta çözüme bakmadan “geçti” olması ya
-        da Claude onayının çıktı linkiyle birlikte modül sayfasına kaydedilmesi.
+        Kural (K2): modül atlamak için beyan yetmez. Kanıt = ilgili SQL görevlerinin ve Python alıştırmalarının lab'da çözüme
+        bakmadan “geçti” olması ya da Claude onayının çıktı linkiyle birlikte modül sayfasına kaydedilmesi.
       </p>
       <p v-if="!r.complete || !r.skippable.length" class="small">Atlanacak modül yok.</p>
       <div v-for="row in evidenceRows" :key="row.m.id" class="q">
@@ -88,24 +89,7 @@ const evidenceRows = computed(() =>
             row.ev.ok ? 'Atlanabilir (kanıtlı)' : 'Atlanamaz — kanıt yok'
           }}</span>
         </div>
-        <p class="small" style="margin: 6px 0 0">
-          <template v-if="row.ev.kind === 'manual'">
-            {{
-              row.ev.ok && row.ev.manual
-                ? `Manuel onay: ${row.ev.manual.date}${row.ev.manual.auditedAt ? '' : ' (henüz denetlenmedi)'}`
-                : row.ev.manualMissingLink
-                  ? 'Onay var ama çıktı linki yok; kanıt sayılmıyor (modül sayfasında linki ekle).'
-                  : 'Gerekli: Claude onayı + çıktı linki (modül sayfasında “Manuel onay”).'
-            }}
-          </template>
-          <template v-else>
-            Gerekli: SQL görevleri {{ row.ev.required.join(', ') }} · geçen:
-            {{ row.ev.passed.length ? row.ev.passed.join(', ') : 'yok' }} ·
-            <RouterLink :to="`/lab/sql/${row.ev.required.find((x) => !row.ev.passed.includes(x)) ?? row.ev.required[0]}`"
-              >Sandbox'a git</RouterLink
-            >
-          </template>
-        </p>
+        <EvidencePanel :module="row.m" />
       </div>
     </div>
   </template>

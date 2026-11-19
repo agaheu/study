@@ -4,13 +4,94 @@
   "title": "Python alıştırması",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "description", "solution", "expectedOutputNote", "moduleId"],
+  "required": [
+    "id",
+    "title",
+    "description",
+    "solution",
+    "expectedOutputNote",
+    "moduleId"
+  ],
   "properties": {
-    "id": { "type": "string", "minLength": 1 },
-    "title": { "type": "string", "minLength": 1 },
-    "description": { "type": "string", "minLength": 1 },
-    "solution": { "type": "string", "minLength": 1 },
-    "expectedOutputNote": { "type": "string" },
-    "moduleId": { "type": "integer", "minimum": 0 }
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "solution": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expectedOutputNote": {
+      "type": "string"
+    },
+    "moduleId": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "setup",
+        "vars"
+      ],
+      "description": "Otomatik kontrol: önce setup alıştırmalarının referans kodu çalışır, sonra kullanıcının kodu; vars değişkenleri referans sonuçla karşılaştırılır.",
+      "properties": {
+        "setup": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference": {
+          "type": "string",
+          "description": "Karşılaştırma için referans kod (yoksa solution kullanılır). _vkm_candidates listesi tanımlarsa skaler değişkenler için birden çok doğru cevap kabul edilir."
+        },
+        "vars": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "dtypes": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "tolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "abs": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }
