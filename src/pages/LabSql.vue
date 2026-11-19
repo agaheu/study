@@ -8,7 +8,7 @@ import { site } from '../lib/content';
 import { downloadText } from '../lib/clipboard';
 import { passCountsAsEvidence, SOLUTION_COOLDOWN_MS } from '../lib/progress-format';
 import { getSandboxDb } from '../lib/sandbox';
-import { compare, listTables, runSQL, tableCounts, toCSV, type Result } from '../lib/sql';
+import { compare, listTables, mismatchMessage, runSQL, tableCounts, toCSV, type Result } from '../lib/sql';
 import { useProgress } from '../stores/progress';
 
 const props = defineProps<{ taskId?: string }>();
@@ -153,11 +153,7 @@ function check() {
           };
     else if (out.kind === 'columns')
       msg.value = { cls: 'msg-warn', text: 'Veri doğru, sütun adları/sırası farklı. Görevdeki sütun adlarını kullan.' };
-    else
-      msg.value = {
-        cls: 'msg-bad',
-        text: `Eşleşmedi. Beklenen: ${out.expectedRows} satır, senin: ${out.actualRows} satır. Grain, filtre ve NULL mantığını kontrol et.`,
-      };
+    else msg.value = { cls: 'msg-bad', text: mismatchMessage(out) };
   } catch (e) {
     msg.value = { cls: 'msg-bad', text: 'Hata: ' + (e as Error).message };
   }
