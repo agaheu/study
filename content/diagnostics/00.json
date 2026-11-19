@@ -1,0 +1,42 @@
+{
+  "moduleId": 0,
+  "title": "Modül 0 — Temeller",
+  "questions": [
+    {
+      "id": "d0-1",
+      "prompt": "Terminal: PowerShell'de masaüstündeki `veri` klasörüne girip dosyaları listelemek için hangi iki komutu yazarsın?",
+      "modelAnswer": "cd Desktop\\veri (veya cd ~\\Desktop\\veri) ve ardından ls (PowerShell'de dir ve Get-ChildItem de aynı işi yapar)."
+    },
+    {
+      "id": "d0-2",
+      "prompt": "Dosya türleri: `hasar.csv`, `hasar.xlsx`, `hasar.json` — hangileri düz metin, hangisi değil? Düz metin olmayanı Not Defteri'nde açsan ne görürsün?",
+      "modelAnswer": "csv ve json düz metindir. xlsx düz metin değildir; sıkıştırılmış (zip) XML paketidir. Not Defteri'nde açınca anlamsız karakterler görürsün. csv virgül/noktalı virgülle ayrılmış satırlar, json süslü parantezli anahtar-değer yapısıdır."
+    },
+    {
+      "id": "d0-3",
+      "prompt": "Veri tipleri: `2026-11-17`, `1250.50`, `TCKU123456`, `1`, boş hücre — her birine tip ver. `1` için kaç farklı doğru cevap olabilir?",
+      "modelAnswer": "2026-11-17 → tarih (date). 1250.50 → ondalık sayı (float/decimal). TCKU123456 → metin (string). Boş hücre → NULL (değer yok; sıfır veya boş metin değil). 1 → bağlama göre tam sayı (integer), boolean (evet/hayır) ya da metin (kod) olabilir; en az 3 doğru cevap. Tip, değere değil sütunun anlamına göre belirlenir."
+    },
+    {
+      "id": "d0-4",
+      "prompt": "Tablo mantığı: sütunlar `rapor_no, konteyner_no, tarih, parça, tutar`; aynı konteyner üç kez görünüyor. Bir satır neyi temsil eder? `rapor_no` mu `konteyner_no` mu anahtar olabilir, neden?",
+      "modelAnswer": "Bir satır = bir hasar raporu (bir konteynerin belirli bir tarihteki bir hasar kaydı). Anahtar rapor_no olabilir, çünkü her satırda tektir. konteyner_no tekrar ettiği için bu tabloda anahtar olamaz; ayrı bir konteyner tablosunda anahtar olur ve burada ona bağlanan \"yabancı anahtar\" olur."
+    },
+    {
+      "id": "d0-5",
+      "prompt": "Python: çalıştırmadan, okuyarak — bu kod ne yazdırır?",
+      "code": "tutarlar = [1200, 350, 980]\ntoplam = 0\nfor t in tutarlar:\n    if t > 500:\n        toplam = toplam + t\nprint(toplam)",
+      "modelAnswer": "2180. Döngü üç değeri sırayla gezer; 500'den büyük olanlar (1200 ve 980) toplanır, 350 atlanır."
+    },
+    {
+      "id": "d0-6",
+      "prompt": "Git: `git add`, `git commit`, `git push` sırasıyla ne yapar (birer cümle)? Daha önce GitHub'a dosya gönderdin mi?",
+      "modelAnswer": "add: değişiklikleri bir sonraki kayda dahil edilecekler listesine (staging) koyar. commit: o listeyi mesajla birlikte yerel geçmişe kaydeder. push: yerel kayıtları uzak depoya (GitHub) gönderir."
+    },
+    {
+      "id": "d0-7",
+      "prompt": "Kurulum: bilgisayarında Python kurulu mu? VS Code var mı? (evet / hayır / bilmiyorum)",
+      "modelAnswer": "Kontrol: PowerShell'de python --version ve code --version yaz. Sürüm numarası dönüyorsa kurulu."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 11,
+  "slug": "orkestrasyon",
+  "title": "Orkestrasyon ve Pipeline Mühendisliği",
+  "hours": "12-14 saat",
+  "goal": "Airflow DAG'ı ile günlük çalışan, idempotent, izlenen bir ETL. Data Engineer kapısının anahtarı.",
+  "topics": [
+    "Docker temelleri; docker compose ile Airflow/Postgres ayağa kaldırma",
+    "DAG, task, operator, sensor; schedule, catchup, backfill",
+    "Idempotency: partition overwrite, MERGE/upsert, late-arriving data",
+    "Python ETL: API/CSV ingestion, şema doğrulama, retry, logging",
+    "Data quality gate (Great Expectations / dbt test) ve alerting",
+    "Batch vs streaming (Kafka) kavramsal; Spark'ın yeri (tanım düzeyinde)"
+  ],
+  "notes": "System design sorusunun iskeleti: kaynak → ingestion (batch/stream) → raw/bronze → transform (dbt/Spark) → mart → serving; her katmanda \"hata olursa ne olur, tekrar çalıştırırsam çift yazar mı, geç gelen veri?\" sorularına cevabın hazır olmalı. Idempotent demek: aynı gün için iki kez çalıştır, sonuç aynı.",
+  "practice": [
+    "DE Zoomcamp modül 1-2 (Docker, orkestrasyon) + modül 4 (dbt)",
+    "Airflow 101 (Astronomer)",
+    "Capstone: günlük DAG → CSV/API ingestion → BigQuery raw → dbt build → kalite testi → Power BI yenileme"
+  ],
+  "doneCriteria": "DAG en az 7 gün başarılı çalıştı; README'de mimari diyagram ve \"neden idempotent\" açıklaması var.",
+  "claudePrompt": "Modül 11 (Airflow ve pipeline mühendisliği) için eğitmenim ol. Docker compose ile Airflow kurulumunu, DAG yazımını, idempotency kalıplarını, retry/alerting ve kalite gate'ini adım adım yaptır. Sonra bana 2 system design sorusu sor (biri batch lojistik ETL, biri streaming tracking), cevabımı katman katman eleştir.",
+  "prerequisites": [
+    10
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

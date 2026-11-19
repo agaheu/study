@@ -1,0 +1,20 @@
+{
+  "title": "Veri Kariyeri Hazırlık Merkezi",
+  "subtitle": "Data Analyst · Analytics Engineer · Data Engineer için remote/global iş hazırlığı — piyasa araştırması, kurslar, sıfırdan başlayan müfredat, seviye tespiti, interaktif çalışma ortamı ve 20 haftalık program. Araştırma tarihi: 17 Kasım 2026.",
+  "footer": "Agah için hazırlandı · 17 Kasım 2026 · İlerleme bu tarayıcıda saklanır (localStorage); başka cihaza veya repoya taşımak için İlerleme → Dışa aktar.",
+  "intros": {
+    "kurslar": "**Öncelik kuralı:** Önce ücretsiz ve etkileşimli olanı bitir, sonra sertifika gerektiren sınavı planla. \"Ücretsiz\" etiketi kaynak sayfasından doğrulanmış; \"doğrulanmadı\" yazanları kendin kontrol et.",
+    "seviye": "Her beceri için **yapabildiğini kanıtlayabileceğin** en yüksek seviyeyi seç. Kural: \"Daha önce gördüm\" = 0. \"Şu an, yardım almadan, 10 dakikada yaparım\" = o seviye. Sonuç, başlangıç modülünü ve haftasını verir. Dürüst cevap programı kısaltır; iyimser cevap mülakatta ortaya çıkar.",
+    "seviyeKanit": "Beyanı doğrulamak için: SQL'de 0 seçmediysen Lab → SQL Sandbox görev 1-3'ü yardımsız çöz. Python'da 0 seçmediysen Lab → Python alıştırma 1'i çalıştır. Yapamıyorsan seviyeyi düşür; program ona göre güncellenir.",
+    "mufredat": "Sıfırdan başlar. Her modül: hedef, konular, ders notu özeti, uygulama, \"bitirdim\" kriteri. Modül atlamak için önceki modülün kriterini lab'da göstermek gerekir. SQL modülleri bittikten sonra günlük 20 dakikalık SQL pratiği programın sonuna kadar devam eder. Her modülün sonunda **\"Claude ile çalış\"** promptu var; onu sohbete yapıştır, modülü birlikte işleriz.",
+    "program": "Haftada 12-15 saat varsayımı (hafta içi 5 × 1,5 saat + hafta sonu 5-6 saat). Seviye tespiti bir başlangıç haftası önerir; öncesindeki haftaları atlamak için ilgili modülün \"bitirdim\" kriterini lab'da göstermiş olman gerekir. Daha az zamanın varsa fazları uzat, sırayı bozma.",
+    "kaynaklar": "Doğrulanmayan veya tek kaynaklı iddialar metinde açıkça işaretlendi: junior DE ilanlarında %67 düşüş, ghost job %27, DP-203'ün emekliye ayrılması, dbt sertifika ücreti, bazı kursların güncel fiyatı.",
+    "labDiag": "Her modüle başlamadan önce. Cevapları kutulara yaz (bilmiyorsan \"bilmiyorum\" yaz, tahmin etme). Bitince **Cevaplarımı kopyala** ile al, sohbete yapıştır; değerlendirip mini dersleri ona göre seçerim. Model cevaplar gizli; kendi cevabını yazmadan açma.",
+    "labSql": "Veri seti: konteyner lojistiği (depolar, müşteriler, konteynerler, sevkiyatlar, hasar raporları). Şema aşağıda. Görevleri sırayla çöz; \"Kontrol et\" senin sonucunu referans çözümle karşılaştırır (satır sırası önemsiz).",
+    "labFlashcard": "Karta tıkla, çevir. Mülakatta 30 saniyede tanımlayabilmen gereken kavramlar.",
+    "labMock": "Önce sesli, İngilizce, numaralı adımlarla 2 dakikada cevapla. Sonra iskeleti aç ve kendi cevabınla karşılaştır. micro1 feedback'indeki eksik tam olarak buydu.",
+    "labPython": "Tarayıcıda Python çalıştırmıyorum; kodu kendi ortamında (Jupyter/VS Code) çalıştır, beklenen çıktıyla karşılaştır. Veri setini sandbox'tan CSV olarak üretebilirsin (aşağıdaki buton).",
+    "labPrompts": "Eğitimi ben vereceğim için her modülün başlatma promptu burada. Kopyala, sohbete yapıştır. Her oturumda: önce kısa teşhis quiz'i, sonra ders, sonra uygulama, sonunda sesli anlatım kontrolü."
+  },
+  "sqlSchema": "depots(depot_id, name, country, city)\ncustomers(customer_id, name, segment)            -- segment: Leasing | Shipping Line | Forwarder\ncontainers(container_id, iso_type, size_ft, year_built, owner_customer_id)\nshipments(shipment_id, container_id, origin_depot_id, dest_depot_id, depart_date, arrive_date, status, freight_usd)\n                                                  -- status: delivered | in_transit | cancelled\ndamage_reports(report_id, container_id, depot_id, report_date, component, damage_code, estimate_usd, approved)\n                                                  -- approved: 1/0 ; component: door|floor|roof|side panel|corner post|understructure"
+}

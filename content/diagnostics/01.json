@@ -1,0 +1,31 @@
+{
+  "moduleId": 1,
+  "title": "Modül 1 — SQL temelleri",
+  "questions": [
+    {
+      "id": "d1-1",
+      "prompt": "`WHERE` ile `HAVING` farkı nedir? Birer örnek yaz.",
+      "modelAnswer": "WHERE satırları gruplamadan önce filtreler; HAVING gruplanmış sonuçları (aggregate) filtreler. WHERE status <> 'cancelled' / HAVING COUNT(*) > 5."
+    },
+    {
+      "id": "d1-2",
+      "prompt": "`LEFT JOIN` ile `INNER JOIN` arasındaki fark ne? Müşteri-konteyner örneğinde hangisi \"konteyneri olmayan müşteriyi de göster\"?",
+      "modelAnswer": "INNER yalnızca eşleşen satırları döndürür; LEFT sol tablonun tüm satırlarını, eşleşme yoksa sağ sütunları NULL ile döndürür. Konteyneri olmayan müşteriyi görmek için LEFT JOIN."
+    },
+    {
+      "id": "d1-3",
+      "prompt": "`NULL = NULL` ifadesi doğru mu? NULL kontrolü nasıl yapılır?",
+      "modelAnswer": "Hayır, sonuç bilinmeyendir (true değildir). IS NULL / IS NOT NULL kullanılır."
+    },
+    {
+      "id": "d1-4",
+      "prompt": "Depo başına onay oranını (0-1) tek sorguda nasıl hesaplarsın? Sadece yaklaşımı yaz.",
+      "modelAnswer": "Koşullu toplama: SUM(CASE WHEN approved=1 THEN 1 ELSE 0 END) * 1.0 / COUNT(*), GROUP BY depo. 1.0 ile çarpmak tam sayı bölmesini engeller."
+    },
+    {
+      "id": "d1-5",
+      "prompt": "Bu sorgu ne döndürür, neden yanlış olabilir? `SELECT depot, COUNT(*) FROM damage_reports;`",
+      "modelAnswer": "GROUP BY yok. Çoğu veritabanı hata verir; SQLite/MySQL tek satır döndürür ve depot için rastgele bir değer seçer. GROUP BY depot gerekir."
+    }
+  ]
+}

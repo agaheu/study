@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "course",
+  "title": "Kurs / kaynak",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "provider", "pricing", "topic", "description", "url", "verified"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "provider": { "type": "string", "minLength": 1 },
+    "pricing": { "enum": ["free", "partial", "paid"] },
+    "topic": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https://" },
+    "verified": { "type": "boolean" },
+    "verifyNote": { "type": "string" }
+  }
+}

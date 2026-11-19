@@ -1,0 +1,130 @@
+[
+  {
+    "id": "1",
+    "title": "1. Ülke bazında depo sayısı",
+    "description": "Her ülke için depo sayısını listele. Sütunlar: country, depot_count. Çok depolu ülke en üstte.",
+    "expectedColumns": [
+      "country",
+      "depot_count"
+    ],
+    "solution": "SELECT country, COUNT(*) AS depot_count FROM depots GROUP BY country ORDER BY depot_count DESC, country;",
+    "difficulty": "temel",
+    "moduleId": 1
+  },
+  {
+    "id": "2",
+    "title": "2. 2025 sevkiyat sayısı ve toplam navlun",
+    "description": "2025 yılında kalkan, iptal edilmemiş sevkiyatların sayısı ve toplam navlunu. Sütunlar: shipment_count, total_freight.",
+    "expectedColumns": [
+      "shipment_count",
+      "total_freight"
+    ],
+    "solution": "SELECT COUNT(*) AS shipment_count, SUM(freight_usd) AS total_freight FROM shipments WHERE depart_date >= '2025-01-01' AND depart_date < '2026-01-01' AND status <> 'cancelled';",
+    "difficulty": "temel",
+    "moduleId": 1
+  },
+  {
+    "id": "3",
+    "title": "3. Müşteri başına konteyner sayısı (JOIN)",
+    "description": "Her müşteri için sahip olduğu konteyner sayısı; konteyneri olmayan müşteriler 0 ile görünsün. Sütunlar: name, segment, container_count.",
+    "expectedColumns": [
+      "name",
+      "segment",
+      "container_count"
+    ],
+    "solution": "SELECT c.name, c.segment, COUNT(k.container_id) AS container_count FROM customers c LEFT JOIN containers k ON k.owner_customer_id = c.customer_id GROUP BY c.customer_id, c.name, c.segment ORDER BY container_count DESC, c.name;",
+    "difficulty": "temel",
+    "moduleId": 1
+  },
+  {
+    "id": "4",
+    "title": "4. Depo bazında onaylı hasar tahmini",
+    "description": "Onaylanmış (approved=1) raporlarda depo adına göre toplam estimate_usd. Sütunlar: depot, approved_total. Büyükten küçüğe.",
+    "expectedColumns": [
+      "depot",
+      "approved_total"
+    ],
+    "solution": "SELECT d.name AS depot, SUM(r.estimate_usd) AS approved_total FROM damage_reports r JOIN depots d ON d.depot_id = r.depot_id WHERE r.approved = 1 GROUP BY d.depot_id, d.name ORDER BY approved_total DESC, depot;",
+    "difficulty": "temel",
+    "moduleId": 1
+  },
+  {
+    "id": "5",
+    "title": "5. Hiç hasar raporu olmayan konteynerler (anti-join)",
+    "description": "damage_reports tablosunda hiç görünmeyen konteynerleri listele. Sütunlar: container_id, iso_type, year_built.",
+    "expectedColumns": [
+      "container_id",
+      "iso_type",
+      "year_built"
+    ],
+    "solution": "SELECT k.container_id, k.iso_type, k.year_built FROM containers k LEFT JOIN damage_reports r ON r.container_id = k.container_id WHERE r.report_id IS NULL ORDER BY k.container_id;",
+    "difficulty": "temel",
+    "moduleId": 1
+  },
+  {
+    "id": "6",
+    "title": "6. Her konteynerin son hasar raporu (ROW_NUMBER)",
+    "description": "Her konteyner için en güncel raporu getir (aynı tarihte birden fazlaysa report_id büyük olan). Sütunlar: container_id, report_date, component, estimate_usd.",
+    "expectedColumns": [
+      "container_id",
+      "report_date",
+      "component",
+      "estimate_usd"
+    ],
+    "solution": "WITH r AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY container_id ORDER BY report_date DESC, report_id DESC) AS rn FROM damage_reports) SELECT container_id, report_date, component, estimate_usd FROM r WHERE rn = 1 ORDER BY container_id;",
+    "difficulty": "ileri",
+    "moduleId": 2
+  },
+  {
+    "id": "7",
+    "title": "7. Aylık navlun ve önceki aya göre fark (LAG)",
+    "description": "İptal edilmemiş sevkiyatlar için ay (YYYY-MM, depart_date) bazında toplam navlun ve önceki aya göre fark. Sütunlar: ym, freight, diff_prev (ilk ay için NULL).",
+    "expectedColumns": [
+      "ym",
+      "freight",
+      "diff_prev"
+    ],
+    "solution": "WITH m AS (SELECT strftime('%Y-%m', depart_date) AS ym, SUM(freight_usd) AS freight FROM shipments WHERE status <> 'cancelled' GROUP BY ym) SELECT ym, freight, freight - LAG(freight) OVER (ORDER BY ym) AS diff_prev FROM m ORDER BY ym;",
+    "difficulty": "ileri",
+    "moduleId": 2
+  },
+  {
+    "id": "8",
+    "title": "8. Ortalamanın üzerindeki raporlar (CTE / subquery)",
+    "description": "estimate_usd değeri tüm raporların ortalamasının üzerinde olan raporlar. Sütunlar: report_id, container_id, estimate_usd. Büyükten küçüğe.",
+    "expectedColumns": [
+      "report_id",
+      "container_id",
+      "estimate_usd"
+    ],
+    "solution": "SELECT report_id, container_id, estimate_usd FROM damage_reports WHERE estimate_usd > (SELECT AVG(estimate_usd) FROM damage_reports) ORDER BY estimate_usd DESC, report_id;",
+    "difficulty": "ileri",
+    "moduleId": 2
+  },
+  {
+    "id": "9",
+    "title": "9. Depo başına onay oranı (koşullu toplama)",
+    "description": "Her depo için rapor sayısı ve onay oranı (0-1 arası, 2 ondalık). Sütunlar: depot, reports, approval_rate. Oran büyükten küçüğe.",
+    "expectedColumns": [
+      "depot",
+      "reports",
+      "approval_rate"
+    ],
+    "solution": "SELECT d.name AS depot, COUNT(*) AS reports, ROUND(1.0 * SUM(CASE WHEN r.approved = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) AS approval_rate FROM damage_reports r JOIN depots d ON d.depot_id = r.depot_id GROUP BY d.depot_id, d.name ORDER BY approval_rate DESC, depot;",
+    "difficulty": "ileri",
+    "moduleId": 2
+  },
+  {
+    "id": "10",
+    "title": "10. Her depoda en pahalı 2 rapor (top-N per group)",
+    "description": "Her depo için estimate_usd en yüksek 2 rapor (beraberlikte DENSE_RANK, yani 2'den fazla satır dönebilir). Sütunlar: depot, report_id, estimate_usd.",
+    "expectedColumns": [
+      "depot",
+      "report_id",
+      "estimate_usd"
+    ],
+    "solution": "WITH x AS (SELECT d.name AS depot, r.report_id, r.estimate_usd, DENSE_RANK() OVER (PARTITION BY r.depot_id ORDER BY r.estimate_usd DESC) AS rk FROM damage_reports r JOIN depots d ON d.depot_id = r.depot_id) SELECT depot, report_id, estimate_usd FROM x WHERE rk <= 2 ORDER BY depot, estimate_usd DESC, report_id;",
+    "difficulty": "ileri",
+    "moduleId": 2
+  }
+]

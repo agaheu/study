@@ -1,0 +1,36 @@
+{
+  "id": 1,
+  "slug": "sql-temelleri",
+  "title": "SQL Temelleri → Orta",
+  "hours": "12-15 saat",
+  "goal": "Sıfırdan: tek tablodan çok tabloya; mülakat ekranında ilk 10 dakikayı tereddütsüz geçmek.",
+  "topics": [
+    "Veritabanı, tablo, şema kavramları; SELECT/WHERE/ORDER/LIMIT, NULL mantığı (NULL = NULL false)",
+    "JOIN türleri; LEFT JOIN + WHERE x IS NULL (anti-join)",
+    "GROUP BY / HAVING / COUNT(DISTINCT); CASE WHEN ile koşullu toplama",
+    "Subquery vs. CTE; EXISTS vs. IN",
+    "Tarih fonksiyonları (SQLite strftime, T-SQL DATEPART, Postgres date_trunc) — lehçe farkları"
+  ],
+  "notes": "Sıfırdan başlayanlar için sıra: SQLBolt (2-3 gün) → Mode Basic → sandbox görev 1-3 → Mode Intermediate → sandbox 4-5. Her sorguya \"grain nedir?\" diye başla: sonuç tablosunun bir satırı neyi temsil ediyor? JOIN sonrası satır patlamasını (fan-out) COUNT ile kontrol et. HAVING aggregate sonrası, WHERE öncesi filtre. CASE WHEN içinde SUM, pivot mantığının temelidir: SUM(CASE WHEN approved=1 THEN 1 ELSE 0 END)/COUNT(\\*) = onay oranı.",
+  "practice": [
+    "SQLBolt tamamı, Mode Basic+Intermediate",
+    "Lab → SQL Sandbox görev 1-5",
+    "PostgreSQL Exercises: Basic + Joins",
+    "Kaggle Learn Intro to SQL"
+  ],
+  "doneCriteria": "Sandbox görev 1-5 \"doğru\"; 10 LeetCode easy çözülmüş; her birini 1 cümleyle İngilizce açıklayabiliyorsun.",
+  "claudePrompt": "Modül 1 (SQL temelleri→orta) için eğitmenim ol. Önce 5 soruluk teşhis quiz'i yap (JOIN, GROUP BY/HAVING, NULL, CASE WHEN, subquery). Sonra zayıf çıkan konuları konteyner lojistiği örnekleriyle anlat ve bana 5 alıştırma ver; cevaplarımı tek tek değerlendir. Sonunda bir soruyu İngilizce ve numaralı adımlarla sesli anlatmamı iste ve yapıyı eleştir.",
+  "prerequisites": [
+    0
+  ],
+  "evidence": {
+    "kind": "sql-tasks",
+    "ref": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
+  }
+}

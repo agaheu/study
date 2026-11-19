@@ -1,0 +1,296 @@
+[
+  {
+    "id": "q01",
+    "category": "SQL",
+    "question": "LEFT JOIN sonrası WHERE b.id IS NULL ne yapar?",
+    "options": [
+      "Inner join ile aynı sonucu verir",
+      "Sol tabloda olup sağda eşleşmeyen satırları döndürür (anti-join)",
+      "Sağ tabloda olup solda olmayanları döndürür",
+      "Her iki tabloda da NULL id olanları döndürür"
+    ],
+    "answerIndex": 1,
+    "explanation": "Anti-join kalıbı. Eşleşmeyen satırlarda sağ tablo sütunları NULL gelir; filtre onları yakalar. NOT EXISTS aynı işi yapar ve NULL güvenlidir.",
+    "moduleId": 1
+  },
+  {
+    "id": "q02",
+    "category": "SQL",
+    "question": "Değerler 100,100,90 için RANK ve DENSE_RANK sırasıyla ne verir?",
+    "options": [
+      "1,1,2 ve 1,1,3",
+      "1,1,3 ve 1,1,2",
+      "1,2,3 ve 1,2,3",
+      "1,1,2 ve 1,2,3"
+    ],
+    "answerIndex": 1,
+    "explanation": "RANK beraberlikten sonra atlar (1,1,3); DENSE_RANK atlamaz (1,1,2); ROW_NUMBER beraberlik vermez (1,2,3).",
+    "moduleId": 2
+  },
+  {
+    "id": "q03",
+    "category": "SQL",
+    "question": "HAVING ile WHERE farkı nedir?",
+    "options": [
+      "Aynıdır",
+      "WHERE gruplamadan önce satırları, HAVING gruplamadan sonra grupları filtreler",
+      "HAVING daha hızlıdır",
+      "WHERE sadece sayısal sütunlarda çalışır"
+    ],
+    "answerIndex": 1,
+    "explanation": "HAVING aggregate sonuçlarına uygulanır: HAVING COUNT(*) > 5.",
+    "moduleId": 1
+  },
+  {
+    "id": "q04",
+    "category": "SQL",
+    "question": "Aynı anahtar için en güncel satırı tutmak (dedup) için standart kalıp hangisi?",
+    "options": [
+      "SELECT DISTINCT key",
+      "GROUP BY key ile MAX(*)",
+      "ROW_NUMBER() OVER (PARTITION BY key ORDER BY updated_at DESC) = 1",
+      "ORDER BY updated_at DESC LIMIT 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Window + PARTITION BY, grup başına tam satırı korur. GROUP BY ile diğer sütunlar güvenle alınamaz.",
+    "moduleId": 2
+  },
+  {
+    "id": "q05",
+    "category": "SQL",
+    "question": "\"Sorgu yavaş\" dendiğinde ilk yapılacak?",
+    "options": [
+      "Hemen index eklemek",
+      "Tablo boyutlarını sormak ve execution plan'a bakmak",
+      "Sorguyu Python'a taşımak",
+      "DISTINCT eklemek"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mülakatçılar tahmin etmeden önce boyut/plan sormanı bekler. Sonra join sırası, filtre seçiciliği, index/partition.",
+    "moduleId": 2
+  },
+  {
+    "id": "q06",
+    "category": "Modelleme",
+    "question": "Star schema'da \"grain\" ne demektir?",
+    "options": [
+      "Fact tablosundaki sütun sayısı",
+      "Fact tablosundaki bir satırın tam olarak neyi temsil ettiği",
+      "Dimension tablolarının derinliği",
+      "Veri ambarının toplam boyutu"
+    ],
+    "answerIndex": 1,
+    "explanation": "Grain beyanı modellemenin ilk adımıdır; ölçülerin toplanabilirliğini ve boyutları belirler.",
+    "moduleId": 3
+  },
+  {
+    "id": "q07",
+    "category": "Modelleme",
+    "question": "Müşterinin adresi değiştiğinde eski ve yeni adresi tarih aralığıyla saklamak hangi SCD tipi?",
+    "options": [
+      "Type 0",
+      "Type 1",
+      "Type 2",
+      "Type 3"
+    ],
+    "answerIndex": 2,
+    "explanation": "Type 2 yeni satır açar (valid_from/valid_to, is_current). Type 1 üzerine yazar, Type 3 \"önceki değer\" sütunu tutar.",
+    "moduleId": 3
+  },
+  {
+    "id": "q08",
+    "category": "Modelleme",
+    "question": "Hangisi semi-additive ölçüdür?",
+    "options": [
+      "Navlun tutarı",
+      "Sevkiyat adedi",
+      "Depodaki stok bakiyesi",
+      "Hasar tahmini toplamı"
+    ],
+    "answerIndex": 2,
+    "explanation": "Bakiye/stok tarih boyunca toplanamaz (gün sonu değeri alınır) ama depo boyunca toplanabilir.",
+    "moduleId": 3
+  },
+  {
+    "id": "q09",
+    "category": "Power BI",
+    "question": "DAX'ta measure ile calculated column arasındaki temel fark?",
+    "options": [
+      "Measure satır bağlamında, column filtre bağlamında hesaplanır",
+      "Column satır bağlamında modele yazılır; measure filtre bağlamında sorgu anında hesaplanır",
+      "Fark yoktur",
+      "Measure sadece metin döndürür"
+    ],
+    "answerIndex": 1,
+    "explanation": "Calculated column depolama tüketir, measure dinamiktir. Toplamlar için measure tercih edilir.",
+    "moduleId": 5
+  },
+  {
+    "id": "q10",
+    "category": "Power BI",
+    "question": "CALCULATE([Toplam], ALL(Depo)) ne verir?",
+    "options": [
+      "Depo filtresini yok sayarak toplamı",
+      "Sadece seçili deponun toplamını",
+      "Hata",
+      "Depo sayısını"
+    ],
+    "answerIndex": 0,
+    "explanation": "ALL filtre bağlamını kaldırır; pay/payda hesaplarında (oran, yüzde) temel kalıptır.",
+    "moduleId": 5
+  },
+  {
+    "id": "q11",
+    "category": "Python",
+    "question": "pandas merge sonrası satır sayısının artması neyi gösterir?",
+    "options": [
+      "Veri kaybı",
+      "Sağ tabloda anahtar tekrarı (fan-out); validate=\"one_to_many\" ile yakalanır",
+      "Bellek hatası",
+      "Normaldir, dikkate alınmaz"
+    ],
+    "answerIndex": 1,
+    "explanation": "Join öncesi anahtar tekilliğini kontrol et; aksi halde toplamlar şişer.",
+    "moduleId": 6
+  },
+  {
+    "id": "q12",
+    "category": "Python",
+    "question": "Her depo için ortalama tahmini sütun olarak orijinal satırlara eklemek için?",
+    "options": [
+      "df.groupby(\"depot\").mean()",
+      "df.groupby(\"depot\")[\"est\"].transform(\"mean\")",
+      "df.pivot_table()",
+      "df.apply(mean)"
+    ],
+    "answerIndex": 1,
+    "explanation": "transform orijinal şekli korur (SQL window AVG() OVER (PARTITION BY) karşılığı).",
+    "moduleId": 6
+  },
+  {
+    "id": "q13",
+    "category": "İstatistik",
+    "question": "p = 0,03 ne anlama gelir?",
+    "options": [
+      "Sıfır hipotezinin doğru olma olasılığı %3",
+      "Sıfır hipotezi doğruysa bu kadar uç bir sonucu görme olasılığı %3",
+      "Etkinin %97 kesin olduğu",
+      "Örneklemin %3'ünün hatalı olduğu"
+    ],
+    "answerIndex": 1,
+    "explanation": "p-değeri H0 altında verinin olasılığıdır; H0'ın olasılığı değildir. Etki büyüklüğünü ayrıca raporla.",
+    "moduleId": 7
+  },
+  {
+    "id": "q14",
+    "category": "İstatistik",
+    "question": "A/B testinde \"peeking\" problemi nedir?",
+    "options": [
+      "Kontrol grubunu görmemek",
+      "Test bitmeden sürekli sonuca bakıp anlamlı çıkınca durdurmak; yanlış pozitif oranını artırır",
+      "Örneklemi büyütmek",
+      "Metrik değiştirmek"
+    ],
+    "answerIndex": 1,
+    "explanation": "Önceden örneklem büyüklüğü belirle veya sequential test yöntemleri kullan.",
+    "moduleId": 7
+  },
+  {
+    "id": "q15",
+    "category": "İstatistik",
+    "question": "Simpson paradoksu nedir?",
+    "options": [
+      "Küçük örneklemde varyansın büyümesi",
+      "Alt gruplarda görülen ilişkinin birleştirilince tersine dönmesi",
+      "Ortalamanın medyandan büyük olması",
+      "Korelasyonun 1 çıkması"
+    ],
+    "answerIndex": 1,
+    "explanation": "Örn. her depoda onay oranı artarken toplamda düşebilir; depo karışımı değişmiştir. Segmentlere bak.",
+    "moduleId": 7
+  },
+  {
+    "id": "q16",
+    "category": "DE",
+    "question": "Idempotent pipeline ne demek?",
+    "options": [
+      "Çok hızlı çalışan pipeline",
+      "Aynı girdiyle tekrar çalıştırıldığında aynı sonucu üreten, çift kayıt yaratmayan pipeline",
+      "Sadece streaming pipeline",
+      "Hiç hata vermeyen pipeline"
+    ],
+    "answerIndex": 1,
+    "explanation": "Partition overwrite veya MERGE/upsert ile sağlanır; backfill ve retry güvenli olur.",
+    "moduleId": 11
+  },
+  {
+    "id": "q17",
+    "category": "DE",
+    "question": "dbt'de \"dbt build\" ile \"dbt run\" farkı?",
+    "options": [
+      "Aynıdır",
+      "build: run + test + snapshot + seed'i DAG sırasında çalıştırır; run sadece modelleri materialize eder",
+      "run daha kapsamlıdır",
+      "build sadece test çalıştırır"
+    ],
+    "answerIndex": 1,
+    "explanation": "build, bir model testi geçemezse downstream modelleri atlar.",
+    "moduleId": 10
+  },
+  {
+    "id": "q18",
+    "category": "DE",
+    "question": "ETL ile ELT farkı?",
+    "options": [
+      "Harf sırası dışında fark yok",
+      "ELT ham veriyi önce warehouse'a yükler, dönüşümü orada (SQL/dbt) yapar; ETL dönüşümü yüklemeden önce yapar",
+      "ELT sadece streaming içindir",
+      "ETL cloud'da çalışmaz"
+    ],
+    "answerIndex": 1,
+    "explanation": "Modern data stack ELT ağırlıklıdır; ucuz depolama ve güçlü warehouse hesaplaması sayesinde.",
+    "moduleId": 10
+  },
+  {
+    "id": "q19",
+    "category": "DE",
+    "question": "Airflow'da \"catchup=True\" ne yapar?",
+    "options": [
+      "Hataları yakalar",
+      "start_date ile bugün arasındaki geçmiş schedule aralıkları için DAG çalıştırmalarını geriye dönük tetikler",
+      "DAG'ı hızlandırır",
+      "Logları siler"
+    ],
+    "answerIndex": 1,
+    "explanation": "Backfill için kullanışlı; yanlışlıkla açıksa yüzlerce run tetikleyebilir.",
+    "moduleId": 11
+  },
+  {
+    "id": "q20",
+    "category": "İletişim",
+    "question": "Take-home sunumunun ilk slaytında ne olmalı?",
+    "options": [
+      "Kullanılan kütüphaneler",
+      "İş sorusu, ana bulgu ve öneri (so what)",
+      "Veri sözlüğü",
+      "Kod ekran görüntüsü"
+    ],
+    "answerIndex": 1,
+    "explanation": "Yönetici özeti önce; yöntem ve ekler sonra. Case turunu çoğunlukla bu yapı kazanır.",
+    "moduleId": 8
+  },
+  {
+    "id": "q21",
+    "category": "İletişim",
+    "question": "\"Onay oranı düştü\" bulgusunu sunarken eksik olan ne?",
+    "options": [
+      "Hiçbir şey",
+      "Dönem, karşılaştırma tabanı, segment kırılımı ve olası neden/öneri",
+      "Grafik rengi",
+      "Kaynak kodu"
+    ],
+    "answerIndex": 1,
+    "explanation": "micro1 feedback'indeki \"spesifiklik\" tam olarak budur: sayı, pencere, kırılım, aksiyon.",
+    "moduleId": 8
+  }
+]

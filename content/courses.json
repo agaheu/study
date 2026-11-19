@@ -1,0 +1,414 @@
+[
+  {
+    "id": "c01",
+    "name": "SQLBolt",
+    "provider": "sqlbolt.com",
+    "pricing": "free",
+    "topic": "SQL",
+    "description": "Tarayıcıda etkileşimli SQL temelleri. İlk 2 gün için en hızlı başlangıç.",
+    "url": "https://sqlbolt.com",
+    "verified": true
+  },
+  {
+    "id": "c02",
+    "name": "Mode SQL Tutorial",
+    "provider": "Mode",
+    "pricing": "free",
+    "topic": "SQL",
+    "description": "Gerçek analitik veri setleriyle temel→ileri (window, subquery). Analist odaklı.",
+    "url": "https://mode.com/sql-tutorial/",
+    "verified": true
+  },
+  {
+    "id": "c03",
+    "name": "SQLZoo",
+    "provider": "sqlzoo.net",
+    "pricing": "free",
+    "topic": "SQL",
+    "description": "Çok lehçeli alıştırmalar. Mode sonrası tekrar için.",
+    "url": "https://sqlzoo.net",
+    "verified": true
+  },
+  {
+    "id": "c04",
+    "name": "PostgreSQL Exercises",
+    "provider": "pgexercises.com",
+    "pricing": "free",
+    "topic": "SQL",
+    "description": "Join, aggregate, date, string ve recursive için zorlayıcı set. Hafta 3-4.",
+    "url": "https://pgexercises.com",
+    "verified": true
+  },
+  {
+    "id": "c05",
+    "name": "LeetCode SQL 50 Study Plan",
+    "provider": "LeetCode",
+    "pricing": "free",
+    "topic": "SQL",
+    "description": "50 problem (32 kolay, 17 orta, 1 zor); MySQL/PostgreSQL/SQL Server seçilebilir. Ücretsiz planda erişilir.",
+    "url": "https://leetcode.com/studyplan/top-sql-50/",
+    "verified": true
+  },
+  {
+    "id": "c06",
+    "name": "DataLemur",
+    "provider": "Nick Singh",
+    "pricing": "partial",
+    "topic": "Mülakat",
+    "description": "Gerçek şirket SQL mülakat soruları; ücretsiz katman ~30-50 soru, geri kalanı ücretli.",
+    "url": "https://datalemur.com",
+    "verified": true
+  },
+  {
+    "id": "c07",
+    "name": "StrataScratch",
+    "provider": "StrataScratch",
+    "pricing": "partial",
+    "topic": "Mülakat",
+    "description": "1.000+ SQL/Python sorusu; ücretsiz katman ~50 soru. SQL+case kombinasyonu için.",
+    "url": "https://www.stratascratch.com",
+    "verified": true
+  },
+  {
+    "id": "c08",
+    "name": "HackerRank SQL + Skills Certification",
+    "provider": "HackerRank",
+    "pricing": "free",
+    "topic": "SQL",
+    "description": "~58 soru ve ücretsiz SQL (Basic/Intermediate/Advanced) sertifikası. CV'ye hızlı rozet.",
+    "url": "https://www.hackerrank.com/domains/sql",
+    "verified": true
+  },
+  {
+    "id": "c09",
+    "name": "Kaggle Learn: Intro & Advanced SQL",
+    "provider": "Kaggle",
+    "pricing": "free",
+    "topic": "SQL",
+    "description": "BigQuery üzerinde SQL; ücretsiz sertifika. BigQuery'ye alışmak için ideal (Modül 10 öncesi).",
+    "url": "https://www.kaggle.com/learn",
+    "verified": true
+  },
+  {
+    "id": "c10",
+    "name": "Microsoft Learn — PL-300 öğrenme yolu",
+    "provider": "Microsoft",
+    "pricing": "partial",
+    "topic": "BI",
+    "description": "Resmi Power BI Data Analyst yolu; içerik ve sandbox ücretsiz, sınav $165.",
+    "url": "https://learn.microsoft.com/credentials/certifications/power-bi-data-analyst-associate/",
+    "verified": true
+  },
+  {
+    "id": "c11",
+    "name": "Microsoft Learn — Practice Assessments",
+    "provider": "Microsoft",
+    "pricing": "free",
+    "topic": "Cloud/Sertifika",
+    "description": "PL-300, DP-900, DP-700, DP-600 için ücretsiz resmi deneme sınavları.",
+    "url": "https://learn.microsoft.com/certifications/practice-assessments-for-microsoft-certifications",
+    "verified": true
+  },
+  {
+    "id": "c12",
+    "name": "DataCamp — Data Analyst in Power BI track (PL-300)",
+    "provider": "DataCamp",
+    "pricing": "paid",
+    "topic": "BI",
+    "description": "50 saat, Microsoft ile hazırlanmış; bitirince PL-300 sınavına %50 indirim. İlk bölümler ücretsiz.",
+    "url": "https://www.datacamp.com/tracks/data-analyst-in-power-bi",
+    "verified": true
+  },
+  {
+    "id": "c13",
+    "name": "BTK Akademi — Veri Analizi / Power BI / SQL kursları",
+    "provider": "BTK (Türkçe)",
+    "pricing": "free",
+    "topic": "BI",
+    "description": "Ücretsiz, sertifikalı (sınav ≥%70). Türkçe anlatım isteyenler için destekleyici.",
+    "url": "https://www.btkakademi.gov.tr",
+    "verified": true
+  },
+  {
+    "id": "c14",
+    "name": "Tableau Public + Free Training Videos",
+    "provider": "Tableau",
+    "pricing": "free",
+    "topic": "BI",
+    "description": "İlanlarda Tableau geçiyorsa; Public sürüm ücretsiz, portfolyo yayınlanabilir.",
+    "url": "https://public.tableau.com",
+    "verified": true
+  },
+  {
+    "id": "c15",
+    "name": "Kaggle Learn: Python, Pandas, Data Cleaning, Data Visualization",
+    "provider": "Kaggle",
+    "pricing": "free",
+    "topic": "Python",
+    "description": "Kısa, uygulamalı, ücretsiz sertifika. Modül 6'nın omurgası.",
+    "url": "https://www.kaggle.com/learn",
+    "verified": true
+  },
+  {
+    "id": "c16",
+    "name": "freeCodeCamp — Data Analysis with Python",
+    "provider": "freeCodeCamp",
+    "pricing": "free",
+    "topic": "Python",
+    "description": "NumPy/pandas/matplotlib + 5 proje. Sertifika ücretsiz olarak biliniyor; sayfadan doğrulanamadı.",
+    "url": "https://www.freecodecamp.org/learn/data-analysis-with-python/",
+    "verified": false,
+    "verifyNote": "Açıklamada doğrulanmadığı belirtiliyor; kaynak sayfasından kontrol et."
+  },
+  {
+    "id": "c17",
+    "name": "Python for Everybody (py4e)",
+    "provider": "Dr. Chuck / Coursera",
+    "pricing": "partial",
+    "topic": "Python",
+    "description": "Python sıfırsa önce bu. py4e.com'da tamamen ücretsiz; Coursera sertifikası ücretli/financial aid.",
+    "url": "https://www.py4e.com",
+    "verified": true
+  },
+  {
+    "id": "c18",
+    "name": "Khan Academy — Statistics & Probability",
+    "provider": "Khan Academy",
+    "pricing": "free",
+    "topic": "İstatistik",
+    "description": "Dağılım, güven aralığı, hipotez testi. Modül 7 için yeterli temel.",
+    "url": "https://www.khanacademy.org/math/statistics-probability",
+    "verified": true
+  },
+  {
+    "id": "c19",
+    "name": "OpenIntro Statistics (kitap, ücretsiz PDF)",
+    "provider": "OpenIntro",
+    "pricing": "free",
+    "topic": "İstatistik",
+    "description": "Üniversite düzeyi, uygulamalı. Referans kitap.",
+    "url": "https://www.openintro.org/book/os/",
+    "verified": true
+  },
+  {
+    "id": "c20",
+    "name": "Udacity — A/B Testing (Google)",
+    "provider": "Udacity",
+    "pricing": "free",
+    "topic": "İstatistik",
+    "description": "Deney tasarımı ve metrik seçimi; ürün analisti mülakatları için.",
+    "url": "https://www.udacity.com/course/ab-testing--ud257",
+    "verified": true
+  },
+  {
+    "id": "c21",
+    "name": "Kimball Group — Dimensional Modeling Techniques",
+    "provider": "Kimball",
+    "pricing": "free",
+    "topic": "Modelleme",
+    "description": "Star schema, grain, SCD tiplerinin resmi özeti. Mülakat sorularının kaynağı.",
+    "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/",
+    "verified": true
+  },
+  {
+    "id": "c22",
+    "name": "Learning SQL / Data Modeling — Microsoft Learn (Power BI star schema)",
+    "provider": "Microsoft",
+    "pricing": "free",
+    "topic": "Modelleme",
+    "description": "Power BI için star schema kılavuzu; PL-300 kapsamında.",
+    "url": "https://learn.microsoft.com/power-bi/guidance/star-schema",
+    "verified": true
+  },
+  {
+    "id": "c23",
+    "name": "dbt Fundamentals",
+    "provider": "dbt Labs",
+    "pricing": "free",
+    "topic": "dbt/Warehouse",
+    "description": "~5 saat, ücretsiz rozet. Modelleme, source, test, dokümantasyon, deploy. Analytics Engineer kapısı.",
+    "url": "https://learn.getdbt.com",
+    "verified": true
+  },
+  {
+    "id": "c24",
+    "name": "Google BigQuery Sandbox (ücretsiz, kart gerekmez)",
+    "provider": "Google Cloud",
+    "pricing": "free",
+    "topic": "dbt/Warehouse",
+    "description": "Aylık 1 TB sorgu + 10 GB depolama ücretsiz. dbt projesinin hedefi.",
+    "url": "https://cloud.google.com/bigquery/docs/sandbox",
+    "verified": true
+  },
+  {
+    "id": "c25",
+    "name": "Snowflake Quickstarts + 30 günlük deneme",
+    "provider": "Snowflake",
+    "pricing": "free",
+    "topic": "dbt/Warehouse",
+    "description": "Gerçek hesapta lab; SnowPro Core hazırlığına da hizmet eder.",
+    "url": "https://quickstarts.snowflake.com",
+    "verified": true
+  },
+  {
+    "id": "c26",
+    "name": "Databricks Academy — ücretsiz self-paced eğitimler",
+    "provider": "Databricks",
+    "pricing": "free",
+    "topic": "dbt/Warehouse",
+    "description": "Delta Lake / lakehouse temelleri; Community Edition ile uygulama.",
+    "url": "https://www.databricks.com/learn/training/home",
+    "verified": true
+  },
+  {
+    "id": "c27",
+    "name": "Analytics Engineering with dbt (Coursera uzmanlığı)",
+    "provider": "Coursera",
+    "pricing": "partial",
+    "topic": "dbt/Warehouse",
+    "description": "Uçtan uca build; audit ücretsiz, sertifika ücretli/financial aid.",
+    "url": "https://www.coursera.org/specializations/analytics-engineering-dbt",
+    "verified": true
+  },
+  {
+    "id": "c28",
+    "name": "The Complete dbt Bootcamp: Zero to Hero",
+    "provider": "Udemy",
+    "pricing": "paid",
+    "topic": "dbt/Warehouse",
+    "description": "Airbnb projesiyle tam kapsam; dbt sertifikasına hazırlar. Yalnızca Fundamentals yetmezse.",
+    "url": "https://www.udemy.com/course/complete-dbt-data-build-tool-bootcamp-zero-to-hero-learn-dbt/",
+    "verified": true
+  },
+  {
+    "id": "c29",
+    "name": "Data Engineering Zoomcamp",
+    "provider": "DataTalks.Club",
+    "pricing": "free",
+    "topic": "Orkestrasyon",
+    "description": "9 hafta, tamamen ücretsiz ve açık kaynak: Docker, Terraform, GCP, Kestra/Airflow, BigQuery, dbt, Spark, Kafka. Self-paced her zaman; canlı kohort yılda bir (bir kaynak Ocak 2027 diyor, doğrula). Sertifika yalnızca kohortta.",
+    "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+    "verified": false,
+    "verifyNote": "Açıklamada doğrulanmadığı belirtiliyor; kaynak sayfasından kontrol et."
+  },
+  {
+    "id": "c30",
+    "name": "Astronomer Academy — Airflow 101",
+    "provider": "Astronomer",
+    "pricing": "free",
+    "topic": "Orkestrasyon",
+    "description": "Airflow'u geliştiren ekipten ücretsiz kurslar ve rozet.",
+    "url": "https://academy.astronomer.io",
+    "verified": true
+  },
+  {
+    "id": "c31",
+    "name": "Apache Airflow resmi dokümantasyon",
+    "provider": "Apache",
+    "pricing": "free",
+    "topic": "Orkestrasyon",
+    "description": "DAG yazımı, operator, scheduling. Astronomer rehberleriyle birlikte oku.",
+    "url": "https://airflow.apache.org/docs/",
+    "verified": true
+  },
+  {
+    "id": "c32",
+    "name": "Microsoft Learn — DP-900 öğrenme yolu",
+    "provider": "Microsoft",
+    "pricing": "partial",
+    "topic": "Cloud/Sertifika",
+    "description": "İçerik ücretsiz, sınav ~$99 (bölgeye göre). Program hafta 12 hedefi.",
+    "url": "https://learn.microsoft.com/credentials/certifications/azure-data-fundamentals/",
+    "verified": true
+  },
+  {
+    "id": "c33",
+    "name": "AWS Skill Builder — Data Engineer Associate hazırlık",
+    "provider": "AWS",
+    "pricing": "partial",
+    "topic": "Cloud/Sertifika",
+    "description": "Ücretsiz dijital kurslar + ücretli pratik sınav. DEA-C01 sınavı $150.",
+    "url": "https://skillbuilder.aws",
+    "verified": true
+  },
+  {
+    "id": "c34",
+    "name": "Azure ücretsiz hesap",
+    "provider": "Microsoft",
+    "pricing": "free",
+    "topic": "Cloud/Sertifika",
+    "description": "$200 kredi + ücretsiz SQL Database katmanı. Azure tarafı uygulama için.",
+    "url": "https://azure.microsoft.com/free/",
+    "verified": true
+  },
+  {
+    "id": "c35",
+    "name": "Google Data Analytics Professional Certificate",
+    "provider": "Coursera",
+    "pricing": "partial",
+    "topic": "Genel/Program",
+    "description": "8 kurs, ~6 ay. Audit ücretsiz; sertifika $49/ay veya financial aid (yaklaşık 15 gün, çoğu başvuru onaylanıyor). Senin seviyen için yavaş; sadece sertifika istersen.",
+    "url": "https://www.coursera.org/professional-certificates/google-data-analytics",
+    "verified": true
+  },
+  {
+    "id": "c36",
+    "name": "IBM Data Analyst Professional Certificate",
+    "provider": "Coursera",
+    "pricing": "partial",
+    "topic": "Genel/Program",
+    "description": "Excel, Cognos, SQL, Python. Audit ücretsiz; financial aid ile sertifika.",
+    "url": "https://www.coursera.org/professional-certificates/ibm-data-analyst",
+    "verified": true
+  },
+  {
+    "id": "c37",
+    "name": "Dataquest — Data Analyst in Python path",
+    "provider": "Dataquest",
+    "pricing": "paid",
+    "topic": "Genel/Program",
+    "description": "Etkileşimli; zaman zaman ücretsiz haftalar açıyor. Kaggle Learn yetmezse.",
+    "url": "https://www.dataquest.io",
+    "verified": true
+  },
+  {
+    "id": "c38",
+    "name": "Techcareer.net bootcamp ve workshop'lar",
+    "provider": "Techcareer (TR)",
+    "pricing": "free",
+    "topic": "Genel/Program",
+    "description": "Etkinlik bazlı ücretsiz SQL/veri bootcamp'leri; tarihleri takip et.",
+    "url": "https://www.techcareer.net",
+    "verified": true
+  },
+  {
+    "id": "c39",
+    "name": "Exponent — Data Analyst Interview Guide",
+    "provider": "Exponent",
+    "pricing": "partial",
+    "topic": "Mülakat",
+    "description": "Döngü yapısı, SQL test formatları, case çerçeveleri. Rehber ücretsiz, kurslar ücretli.",
+    "url": "https://www.tryexponent.com/blog/data-analyst-interview-guide",
+    "verified": true
+  },
+  {
+    "id": "c40",
+    "name": "Dataquest — Data Engineering Interview Q&A",
+    "provider": "Dataquest",
+    "pricing": "free",
+    "topic": "Mülakat",
+    "description": "SQL, Python, modelleme, pipeline, system design soru kategorileri.",
+    "url": "https://www.dataquest.io/blog/data-engineering-interview-questions-and-answers/",
+    "verified": true
+  },
+  {
+    "id": "c41",
+    "name": "Interview Query — Analytics Engineer Interview Guide 2026",
+    "provider": "Interview Query",
+    "pricing": "partial",
+    "topic": "Mülakat",
+    "description": "AE döngüsü: homework sunumu, canlı SQL, modelleme, paydaş turu.",
+    "url": "https://www.interviewquery.com/p/analytics-engineer-interview-guide",
+    "verified": true
+  }
+]

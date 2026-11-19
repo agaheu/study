@@ -1,0 +1,30 @@
+{
+  "id": 8,
+  "slug": "veri-kalitesi-iletisim",
+  "title": "Veri Kalitesi, Gereksinim ve İş İletişimi",
+  "hours": "6-8 saat",
+  "goal": "Case turunu ve take-home sunumunu geçmek; metrik tanımını savunmak.",
+  "topics": [
+    "Gereksinim toplama: iş sorusu → analitik soru → veri sorusu",
+    "Metrik tanımı: numerator/denominator, zaman penceresi, istisnalar; metric tree",
+    "Veri kalitesi boyutları: tamlık, tutarlılık, güncellik, tekillik; kalite kontrol sorguları",
+    "Analiz anlatısı: durum → bulgu → etki → öneri → sonraki adım (so what)",
+    "Dashboard tasarım ilkeleri; yanlış grafik seçimi örnekleri",
+    "Async iletişim: analiz notu, README, PR açıklaması (remote iş için kritik)"
+  ],
+  "notes": "micro1 feedback'indeki eksik burada kapanır: her cevap numaralı, her iddia bir sayı ve kaynakla, her bulgu bir öneriyle biter. Metrik tanımında \"edge case\" sor: iptal edilen sevkiyat navluna dahil mi? Onaylanmamış rapor hasar maliyetine girer mi? Bu soruları önce senin sorman beklenir.",
+  "practice": [
+    "Portfolyo #1 notebook'una 1 sayfalık \"analiz notu\" yaz (İngilizce)",
+    "Sandbox verisi için 10 kalite kontrol sorgusu yaz (negatif navlun, arrive<depart, yetim konteyner…)",
+    "Lab → Mock mülakat: case soruları"
+  ],
+  "doneCriteria": "1 sayfalık analiz notu + 10 kalite sorgusu GitHub'da; bir case'i 5 dakikada İngilizce sunuyorsun.",
+  "claudePrompt": "Modül 8 (veri kalitesi ve iş iletişimi) için eğitmenim ol. Gereksinim toplama, metrik tanımı, kalite kontrol sorguları ve \"so what\" anlatı yapısını öğret. Bana 3 belirsiz iş sorusu ver, her birini analitik soruya ve metrik tanımına çevireyim; sonra bir bulgu setini 5 cümlelik yönetici özetine dönüştüreyim, sen yapıyı ve spesifikliği puanla.",
+  "prerequisites": [
+    7
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

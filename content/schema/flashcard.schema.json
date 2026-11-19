@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "flashcard",
+  "title": "Flashcard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "term", "definition", "moduleId"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "term": { "type": "string", "minLength": 1 },
+    "definition": { "type": "string", "minLength": 1 },
+    "moduleId": { "type": "integer", "minimum": 0 }
+  }
+}

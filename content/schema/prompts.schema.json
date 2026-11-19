@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "prompts",
+  "title": "Genel Claude promptları ve çalışma protokolü",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "weekly", "progressReview"],
+  "definitions": {
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "text"],
+      "properties": { "title": { "type": "string", "minLength": 1 }, "text": { "type": "string", "minLength": 1 } }
+    }
+  },
+  "properties": {
+    "protocol": { "type": "array", "items": { "type": "string" } },
+    "weekly": { "$ref": "#/definitions/prompt" },
+    "progressReview": { "$ref": "#/definitions/prompt" }
+  }
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "fc01",
+    "term": "Grain",
+    "definition": "Fact tablosundaki bir satırın temsil ettiği olay/seviye. Modellemenin ilk kararı.",
+    "moduleId": 3
+  },
+  {
+    "id": "fc02",
+    "term": "Star schema",
+    "definition": "Merkezde fact, etrafında denormalize dimension tabloları. BI ve DAX için tercih edilen yapı.",
+    "moduleId": 3
+  },
+  {
+    "id": "fc03",
+    "term": "SCD Type 2",
+    "definition": "Boyut değişikliğinde yeni satır; valid_from/valid_to/is_current ile tarihçe.",
+    "moduleId": 3
+  },
+  {
+    "id": "fc04",
+    "term": "Surrogate key",
+    "definition": "İş anahtarından bağımsız, ambar tarafından üretilen tam sayı anahtar.",
+    "moduleId": 3
+  },
+  {
+    "id": "fc05",
+    "term": "Window function",
+    "definition": "Satırları gruplamadan, bir pencere üzerinde hesap: ROW_NUMBER, LAG, SUM OVER.",
+    "moduleId": 2
+  },
+  {
+    "id": "fc06",
+    "term": "Anti-join",
+    "definition": "Bir tabloda olup diğerinde olmayan satırlar: LEFT JOIN … IS NULL veya NOT EXISTS.",
+    "moduleId": 2
+  },
+  {
+    "id": "fc07",
+    "term": "CTE",
+    "definition": "WITH ile tanımlanan geçici adlandırılmış sorgu; okunabilirlik ve çok adımlı mantık.",
+    "moduleId": 1
+  },
+  {
+    "id": "fc08",
+    "term": "Idempotency",
+    "definition": "Tekrar çalıştırmanın sonucu değiştirmemesi; MERGE/partition overwrite ile sağlanır.",
+    "moduleId": 11
+  },
+  {
+    "id": "fc09",
+    "term": "ELT",
+    "definition": "Yükle, sonra warehouse içinde dönüştür (dbt). Modern stack varsayılanı.",
+    "moduleId": 10
+  },
+  {
+    "id": "fc10",
+    "term": "dbt model",
+    "definition": "Bir SELECT ifadesi; ref() ile bağımlılık, test ve doc ile birlikte.",
+    "moduleId": 10
+  },
+  {
+    "id": "fc11",
+    "term": "Incremental model",
+    "definition": "Sadece yeni/değişen satırları işleyen dbt materyalizasyonu.",
+    "moduleId": 10
+  },
+  {
+    "id": "fc12",
+    "term": "DAG",
+    "definition": "Yönlü döngüsüz grafik; Airflow'da task bağımlılıkları, dbt'de model bağımlılıkları.",
+    "moduleId": 11
+  },
+  {
+    "id": "fc13",
+    "term": "Backfill",
+    "definition": "Geçmiş dönemler için pipeline'ı yeniden çalıştırma.",
+    "moduleId": 11
+  },
+  {
+    "id": "fc14",
+    "term": "Data quality dimensions",
+    "definition": "Tamlık, doğruluk, tutarlılık, güncellik, tekillik, geçerlilik.",
+    "moduleId": 8
+  },
+  {
+    "id": "fc15",
+    "term": "CALCULATE",
+    "definition": "DAX'ta filtre bağlamını değiştiren fonksiyon; neredeyse her ölçünün temeli.",
+    "moduleId": 5
+  },
+  {
+    "id": "fc16",
+    "term": "Context transition",
+    "definition": "DAX'ta satır bağlamının CALCULATE ile filtre bağlamına dönüşmesi.",
+    "moduleId": 5
+  },
+  {
+    "id": "fc17",
+    "term": "p-değeri",
+    "definition": "H0 doğruyken gözlenen ya da daha uç sonucun olasılığı. H0'ın olasılığı değil.",
+    "moduleId": 7
+  },
+  {
+    "id": "fc18",
+    "term": "Güven aralığı",
+    "definition": "Tekrarlanan örneklemelerde parametreyi belirli oranda kapsayan aralık.",
+    "moduleId": 7
+  },
+  {
+    "id": "fc19",
+    "term": "İstatistiksel güç",
+    "definition": "Gerçek bir etkiyi yakalama olasılığı; örneklem büyüklüğünü belirler.",
+    "moduleId": 7
+  },
+  {
+    "id": "fc20",
+    "term": "Simpson paradoksu",
+    "definition": "Alt gruplardaki eğilimin birleşik veride tersine dönmesi.",
+    "moduleId": 7
+  },
+  {
+    "id": "fc21",
+    "term": "Fan-out",
+    "definition": "Join sonrası satır çoğalması; anahtar tekrarından kaynaklanır.",
+    "moduleId": 1
+  },
+  {
+    "id": "fc22",
+    "term": "Partitioning",
+    "definition": "Tabloyu tarih gibi bir sütuna göre fiziksel bölme; taranan veri azalır.",
+    "moduleId": 2
+  },
+  {
+    "id": "fc23",
+    "term": "Metric tree",
+    "definition": "Üst metriğin alt bileşenlerine ayrıştırılması (örn. gelir = sevkiyat × ort. navlun).",
+    "moduleId": 8
+  },
+  {
+    "id": "fc24",
+    "term": "So what",
+    "definition": "Her bulgunun iş etkisi ve önerisi. Case turunun puanlandığı yer.",
+    "moduleId": 8
+  }
+]

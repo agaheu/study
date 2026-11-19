@@ -1,0 +1,31 @@
+{
+  "moduleId": 2,
+  "title": "Modül 2 — İleri SQL",
+  "questions": [
+    {
+      "id": "d2-1",
+      "prompt": "Değerler 100, 100, 90 için ROW_NUMBER, RANK, DENSE_RANK ne verir?",
+      "modelAnswer": "ROW_NUMBER 1,2,3 · RANK 1,1,3 · DENSE_RANK 1,1,2."
+    },
+    {
+      "id": "d2-2",
+      "prompt": "Her konteynerin en son raporunu almak için kullandığın kalıbı yaz.",
+      "modelAnswer": "ROW_NUMBER() OVER (PARTITION BY container_id ORDER BY report_date DESC, report_id DESC) AS rn, sonra WHERE rn = 1 (CTE içinde)."
+    },
+    {
+      "id": "d2-3",
+      "prompt": "`LAG` ne yapar? Aylık navlun farkı için nasıl kullanılır?",
+      "modelAnswer": "Aynı pencerede önceki satırın değerini getirir. freight - LAG(freight) OVER (ORDER BY ym)."
+    },
+    {
+      "id": "d2-4",
+      "prompt": "Hiç raporu olmayan konteynerleri bulmanın iki yolu?",
+      "modelAnswer": "LEFT JOIN damage_reports … WHERE r.report_id IS NULL, veya WHERE NOT EXISTS (SELECT 1 FROM damage_reports r WHERE r.container_id = c.container_id)."
+    },
+    {
+      "id": "d2-5",
+      "prompt": "\"Bu sorgu yavaş\" dendiğinde ilk üç adımın?",
+      "modelAnswer": "1) Tablo boyutları ve motor; 2) execution plan (filtre partition/index'e iniyor mu); 3) join sırası ve filtre seçiciliği; sonra index/partition/pre-aggregate."
+    }
+  ]
+}

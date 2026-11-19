@@ -1,0 +1,29 @@
+{
+  "id": 3,
+  "slug": "veri-modelleme",
+  "title": "Veri Modelleme (Kimball)",
+  "hours": "6-8 saat",
+  "goal": "Star schema tasarlayabilmek, grain ve SCD'yi açıklayabilmek. Power BI ve dbt modüllerinin ön koşulu.",
+  "topics": [
+    "OLTP normalizasyonu vs. analitik denormalizasyon",
+    "Fact / dimension; grain beyanı; additive, semi-additive, non-additive ölçüler",
+    "Surrogate key, conformed dimension, date dimension",
+    "SCD Type 1/2/3; Type 2 uygulaması",
+    "Snowflake schema ne zaman; bridge table; degenerate dimension",
+    "Modern varyantlar: One Big Table, Data Vault (tanım düzeyinde)"
+  ],
+  "notes": "Her modelleme sorusu dört adımla çözülür: ① iş süreci ② grain ③ dimension'lar ④ fact'ler. Örnek: \"hasar raporu\" süreci, grain = bir rapor satırı, dimension = tarih, depo, konteyner, müşteri, bileşen; fact = estimate_usd, approved_flag. Mülakatta bunu sesli ve sıralı söylemek yeterli.",
+  "practice": [
+    "Sandbox şemasını star schema'ya çevir (fact_damage, fact_shipment, dim_*) — kağıt üzerinde",
+    "Kimball techniques sayfasından 10 tekniği 1'er cümleyle özetle"
+  ],
+  "doneCriteria": "Bir iş süreci verildiğinde 5 dakikada star schema çizip grain ve SCD kararını gerekçelendiriyorsun.",
+  "claudePrompt": "Modül 3 (Kimball veri modelleme) için eğitmenim ol. Star schema, grain, fact/dimension türleri, SCD tipleri konusunu konteyner hasar/sevkiyat örneğiyle anlat. Sonra bana 3 modelleme vakası ver (biri e-ticaret, biri lojistik, biri SaaS abonelik); her vakada 4 adımlı yöntemle çözüm yazayım, sen mülakatçı gibi eleştir.",
+  "prerequisites": [
+    2
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

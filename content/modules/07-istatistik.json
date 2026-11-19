@@ -1,0 +1,30 @@
+{
+  "id": 7,
+  "slug": "istatistik",
+  "title": "İstatistik ve Deney Tasarımı",
+  "hours": "8-10 saat",
+  "goal": "Case turunda \"bu fark anlamlı mı?\" sorusuna sayıyla ve varsayımlarıyla cevap vermek.",
+  "topics": [
+    "Tanımlayıcı istatistik; dağılım şekli; ortalama vs medyan ne zaman",
+    "Örnekleme, standart hata, güven aralığı",
+    "Hipotez testi: t-test, ki-kare, p-değeri yorumu, etki büyüklüğü",
+    "A/B testi: metrik seçimi, güç analizi, örneklem büyüklüğü, peeking problemi, Simpson paradoksu",
+    "Korelasyon vs nedensellik; basit regresyon yorumu",
+    "Analist hataları: survivorship, seçim yanlılığı, çoklu karşılaştırma"
+  ],
+  "notes": "Case sorusunda şablon: ① metrik ve birim ② karşılaştırma grubu ③ varyans/örneklem yeterli mi ④ test seçimi ⑤ pratik anlamlılık. \"p<0,05 ama etki 0,1 puan\" ise iş kararı değişmez; bunu söyleyebilmek seni ayırır.",
+  "practice": [
+    "Khan Academy: inference ünitesi",
+    "Sandbox: iki deponun onay oranı farkı için iki-oran z-testi hesapla (Python)",
+    "Udacity A/B Testing ilk 3 ders"
+  ],
+  "doneCriteria": "Bir A/B senaryosunu 5 adımlı şablonla 3 dakikada anlatıyorsun; Python'da t-test ve iki-oran testi uyguluyorsun.",
+  "claudePrompt": "Modül 7 (istatistik ve deney) için eğitmenim ol. Güven aralığı, hipotez testi, A/B testi tasarımı, güç analizi ve yaygın yanlılıkları analist case'i odağıyla öğret. Bana 4 case senaryosu ver (biri lojistik operasyon, biri ürün A/B), 5 adımlı şablonla cevaplayayım; cevaplarımı mülakatçı gibi sorgula.",
+  "prerequisites": [
+    6
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "weeks": [
+    {
+      "n": 1,
+      "title": "Temeller I (Modül 0)",
+      "items": [
+        "Terminal, dosya türleri, veri tipleri",
+        "Python kurulumu + py4e 1-5 (veya Kaggle Python ilk yarı)",
+        "SQLite kurulumu, ilk CSV import",
+        "Claude: Modül 0 promptu ile teşhis"
+      ],
+      "moduleIds": [
+        0
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Temeller II (Modül 0)",
+      "items": [
+        "py4e 6-9: liste, sözlük, dosya okuma",
+        "Git + GitHub: ilk repo, commit, push",
+        "Üçlü test: CSV→Python→SQLite→GitHub (15 dk)",
+        "Flashcard: temel kavramlar"
+      ],
+      "moduleIds": [
+        0
+      ]
+    },
+    {
+      "n": 3,
+      "title": "SQL sıfırdan (Modül 1)",
+      "items": [
+        "SQLBolt tamamı",
+        "Mode Basic",
+        "Sandbox görev 1-3",
+        "Her gün 20 dk SQL rutini kur"
+      ],
+      "moduleIds": [
+        1
+      ]
+    },
+    {
+      "n": 4,
+      "title": "SQL orta (Modül 1)",
+      "items": [
+        "Mode Intermediate, Kaggle Intro to SQL",
+        "Sandbox 4-5",
+        "PG Exercises Basic + Joins",
+        "HackerRank SQL Basic sertifikası"
+      ],
+      "moduleIds": [
+        1
+      ]
+    },
+    {
+      "n": 5,
+      "title": "İleri SQL (Modül 2)",
+      "items": [
+        "Window, dedup, LAG/LEAD dersleri",
+        "Sandbox 6-8",
+        "LeetCode SQL 50 başla (easy)",
+        "Cuma sesli anlatım: \"RANK vs DENSE_RANK\""
+      ],
+      "moduleIds": [
+        2
+      ]
+    },
+    {
+      "n": 6,
+      "title": "İleri SQL + Excel (Modül 2 + 4)",
+      "items": [
+        "Sandbox 9-10",
+        "LeetCode SQL 50 medium",
+        "Modül 4: Power Query + pivot alıştırması",
+        "Quiz: SQL ≥%80"
+      ],
+      "moduleIds": [
+        2,
+        4
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Veri modelleme (Modül 3)",
+      "items": [
+        "Kimball 4 adım; sandbox şemasını star schema'ya çevir",
+        "SCD tipleri; 3 modelleme vakası",
+        "Quiz: Modelleme ≥%80",
+        "Claude: Modül 3 promptu"
+      ],
+      "moduleIds": [
+        3
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Power BI I (Modül 5)",
+      "items": [
+        "Microsoft Learn PL-300 \"Prepare\" + \"Model\"",
+        "Sandbox CSV'leri ile model kur, date table ekle",
+        "İlk 4 DAX ölçüsü",
+        "Cuma sesli anlatım: \"star schema neden\""
+      ],
+      "moduleIds": [
+        5
+      ]
+    },
+    {
+      "n": 9,
+      "title": "Power BI II (Modül 5)",
+      "items": [
+        "PL-300 \"Visualize\" + \"Analyze\"",
+        "3 sayfalı dashboard taslağı",
+        "Time intelligence ölçüleri",
+        "Microsoft Practice Assessment ilk deneme"
+      ],
+      "moduleIds": [
+        5
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Python/pandas I (Modül 6)",
+      "items": [
+        "Python tekrarı (py4e 10-13 gerekiyorsa)",
+        "Kaggle Pandas + Data Cleaning",
+        "Lab Python alıştırma 1-3",
+        "Claude: Modül 6 promptu"
+      ],
+      "moduleIds": [
+        6
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Python/pandas II (Modül 6)",
+      "items": [
+        "Lab Python 4-6",
+        "Kaggle Data Visualization",
+        "Portfolyo #1 EDA notebook taslağı",
+        "Quiz: Python"
+      ],
+      "moduleIds": [
+        6
+      ]
+    },
+    {
+      "n": 12,
+      "title": "İstatistik (Modül 7)",
+      "items": [
+        "Khan Academy inference; t-test, iki-oran testi",
+        "A/B testi tasarımı, güç analizi",
+        "4 case senaryosu, 5 adımlı şablon",
+        "Quiz: İstatistik"
+      ],
+      "moduleIds": [
+        7
+      ]
+    },
+    {
+      "n": 13,
+      "title": "İletişim + veri kalitesi (Modül 8)",
+      "items": [
+        "Metrik tanımları, 10 kalite sorgusu",
+        "Portfolyo #1 analiz notu (İngilizce)",
+        "Mock mülakat: DA soruları (sesli)",
+        "Başvuru rutini başlar: haftada 3-5"
+      ],
+      "moduleIds": [
+        8
+      ]
+    },
+    {
+      "n": 14,
+      "title": "Portfolyo + Git (Modül 9)",
+      "items": [
+        "README şablonu, repo düzeni",
+        "Portfolyo #1 (analiz) ve #2 (dashboard) yayınla",
+        "LinkedIn güncelle",
+        "Claude ile 1. canlı mock (DA)"
+      ],
+      "moduleIds": [
+        9
+      ]
+    },
+    {
+      "n": 15,
+      "title": "dbt + BigQuery I (Modül 10)",
+      "items": [
+        "BigQuery Sandbox, veri yükleme",
+        "dbt Fundamentals ilk yarısı",
+        "Kaggle Advanced SQL",
+        "DataLemur/StrataScratch rutini"
+      ],
+      "moduleIds": [
+        10
+      ]
+    },
+    {
+      "n": 16,
+      "title": "dbt + BigQuery II + DP-900 (Modül 10/12)",
+      "items": [
+        "dbt Fundamentals rozeti",
+        "fact_damage + dim_* modelleri, 8 test, docs",
+        "DP-900 Learn yolu + practice assessment",
+        "DP-900 sınav randevusu"
+      ],
+      "moduleIds": [
+        10,
+        12
+      ]
+    },
+    {
+      "n": 17,
+      "title": "Airflow giriş (Modül 11)",
+      "items": [
+        "Docker compose ile Airflow",
+        "DE Zoomcamp modül 1-2",
+        "İlk DAG: CSV ingestion → BigQuery raw",
+        "DP-900 sınavı"
+      ],
+      "moduleIds": [
+        11
+      ]
+    },
+    {
+      "n": 18,
+      "title": "Capstone (Modül 11)",
+      "items": [
+        "DAG: dbt build + kalite testi + alerting",
+        "Idempotency ve backfill testi",
+        "Capstone README + mimari diyagram",
+        "Claude ile 2. canlı mock (AE)"
+      ],
+      "moduleIds": [
+        11
+      ]
+    },
+    {
+      "n": 19,
+      "title": "Capstone bitir + PL-300 kararı",
+      "items": [
+        "DAG 7 gün sorunsuz",
+        "Portfolyo #3 yayınla",
+        "PL-300 practice ≥%80 ise sınav randevusu",
+        "Mock: modelleme + case soruları"
+      ],
+      "moduleIds": [
+        11,
+        12
+      ]
+    },
+    {
+      "n": 20,
+      "title": "Başvuru sprinti (Modül 12)",
+      "items": [
+        "10 hedefli başvuru, ilan ayrıştırma",
+        "Claude ile 3. canlı mock (tam döngü)",
+        "Mülakat günlüğü; feedback iste",
+        "Sonraki 8-12 hafta planı: ileri Power BI veya DE yolu"
+      ],
+      "moduleIds": [
+        12
+      ]
+    }
+  ],
+  "routines": [
+    "**Her gün 20 dk SQL:** Hafta 1-4 SQLBolt/Mode → Hafta 5+ LeetCode SQL 50 → Hafta 9+ DataLemur/StrataScratch.",
+    "**Cuma:** O haftanın konusunu İngilizce, 3 dakikada, numaralı adımlarla sesli anlat; kaydet, dinle.",
+    "**Pazar:** GitHub'a commit + README güncelle. Boş hafta geçmesin.",
+    "**Hafta 9'dan itibaren:** Haftada 5 başvuru (hedefli, ilan beceri listesine göre özgeçmiş uyarlayarak), 1 mock mülakat (bu lab veya benimle)."
+  ]
+}

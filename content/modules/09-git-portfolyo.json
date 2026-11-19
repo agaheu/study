@@ -1,0 +1,28 @@
+{
+  "id": 9,
+  "slug": "git-portfolyo",
+  "title": "Git, GitHub ve Portfolyo Düzeni",
+  "hours": "4-5 saat",
+  "goal": "İşe alımcının 47 saniyede anlayacağı bir repo.",
+  "topics": [
+    "git init/add/commit/branch/merge; .gitignore; anlamlı commit mesajı",
+    "README şablonu: problem, veri, yöntem, bulgu, nasıl çalıştırılır, ekran görüntüsü",
+    "Repo yapısı: data/ (örnek), notebooks/, src/, sql/, dashboards/",
+    "GitHub Pages veya Tableau Public ile görsel çıktı",
+    "LinkedIn başlığı ve \"Featured\" bölümüne proje ekleme"
+  ],
+  "notes": "Üç proje, üç farklı yetkinlik: ① analiz (SQL+pandas+not) ② dashboard (Power BI) ③ pipeline (dbt+Airflow, hafta 14-16). Her README'nin ilk ekranında iş sorusu ve bir görsel olsun. Klişe veri seti kullanma; anonimleştirilmiş kendi domain verin altın değerinde.",
+  "practice": [
+    "Portfolyo #1 ve #2'yi şablona göre düzenle",
+    "Profil README'si"
+  ],
+  "doneCriteria": "2 repo yayınlandı, README şablona uygun, LinkedIn güncel.",
+  "claudePrompt": "Modül 9 (Git/GitHub/portfolyo) için eğitmenim ol. Git temel akışını kısaca tekrarla, sonra README şablonunu ve repo yapısını öğret. Ben repo linkimi/README metnimi paylaşayım, sen işe alımcı gözüyle 47 saniyelik tarama yapıp ne gördüğünü ve neyin eksik olduğunu söyle.",
+  "prerequisites": [
+    8
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "diagnostic",
+  "title": "Modül teşhisi",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["moduleId", "title", "questions"],
+  "properties": {
+    "moduleId": { "type": "integer", "minimum": 0 },
+    "title": { "type": "string", "minLength": 1 },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "prompt", "modelAnswer"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "prompt": { "type": "string", "minLength": 1, "description": "Markdown" },
+          "code": { "type": "string" },
+          "modelAnswer": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "protocol": [
+    "**Modüle başlarken:** Lab → Teşhis → \"Cevaplarımı kopyala\" → Claude'a yapıştır. Claude değerlendirir, mini ders + 1 uygulama verir.",
+    "**Modül içinde:** modülün Claude promptunu kopyala → yapıştır.",
+    "**Haftalık (Pazar):** İlerleme → Dışa aktar → `progress/` klasörüne commit → aşağıdaki \"İlerleme raporunu Claude'a gönder\" promptu (dosya içeriği otomatik eklenir veya repo linkini ver). Claude: 5 soruluk kontrol, zayıf nokta mini dersi, gelecek hafta revizyonu, Cuma sesli anlatım değerlendirmesi.",
+    "**Modül kapanışı:** kanıt (evidence) koşulu sağlanmadan modül \"kanıtlı\" olmaz. Manuel onay gereken modüllerde Claude'un onay cümlesini modül sayfasındaki \"Manuel onay\" notuna yapıştır."
+  ],
+  "weekly": {
+    "title": "Genel: haftalık ilerleme değerlendirmesi",
+    "text": "Bu hafta Veri Kariyeri Hazırlık Merkezi programında Hafta N'deydim. Yaptıklarım: [liste]. Zorlandığım yer: [..]. Lütfen (1) 5 soruluk hızlı kontrol quiz'i yap, (2) zayıf noktayı 10 dakikalık mini dersle kapat, (3) gelecek hafta için programdaki planı benim hızıma göre revize et, (4) bu haftanın konusunu İngilizce 3 dakikada anlatmamı iste ve yapı/spesifiklik açısından puanla."
+  },
+  "progressReview": {
+    "title": "İlerleme raporunu Claude'a gönder",
+    "text": "Aşağıda Veri Kariyeri Hazırlık Merkezi ilerleme dosyam var (progress/YYYY-MM-DD.json formatı; repo'daki progress/README.md şemayı açıklar). Öğretmenim olarak değerlendir: (1) dosyadaki verilere göre 5 soruluk hızlı kontrol quiz'i yap, (2) en zayıf noktayı 10 dakikalık mini dersle kapat, (3) gelecek haftanın programını benim hızıma göre revize et, (4) bu haftanın Cuma sesli anlatımını (mock notlarım) yapı/spesifiklik açısından değerlendir. Kanıtı (evidence) olmayan modülü tamamlanmış sayma."
+  }
+}

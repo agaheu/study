@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mock-question",
+  "title": "Mock mülakat sorusu (İngilizce)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "role", "question", "answerSkeleton", "moduleId"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "minLength": 1 },
+    "question": { "type": "string", "minLength": 1 },
+    "answerSkeleton": { "type": "string", "minLength": 1 },
+    "moduleId": { "type": "integer", "minimum": 0 }
+  }
+}

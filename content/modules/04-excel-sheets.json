@@ -1,0 +1,27 @@
+{
+  "id": 4,
+  "slug": "excel-sheets",
+  "title": "Excel / Google Sheets (analist hızı)",
+  "hours": "4-5 saat",
+  "goal": "Take-home ve canlı case'lerde Excel ile 15 dakikada özet çıkarabilmek.",
+  "topics": [
+    "PivotTable, slicer; XLOOKUP/INDEX-MATCH; SUMIFS/COUNTIFS",
+    "Power Query: kaynak bağlama, unpivot, merge, tip dönüşümü",
+    "Veri doğrulama, koşullu biçimlendirme, basit grafik seçimi",
+    "Sheets: QUERY(), ARRAYFORMULA, IMPORTRANGE"
+  ],
+  "notes": "Analistin Excel'i formül değil, Power Query + Pivot'tur. Ham veriyi Power Query ile temizle, pivotla özetle, grafik seç. Mülakatta \"Excel'de nasıl yapardın?\" sorusunun cevabı pivot + lookup + koşullu toplama üçlüsüdür.",
+  "practice": [
+    "damage_reports CSV'sini (Lab → Python sekmesinden üret) Power Query ile yükle, depo×ay pivotu ve onay oranı hesapla",
+    "Aynı analizi Sheets QUERY() ile tekrarla"
+  ],
+  "doneCriteria": "Ham CSV'den 15 dakikada pivot + 2 grafik + 3 bulgu.",
+  "claudePrompt": "Modül 4 (Excel/Sheets) için eğitmenim ol. Power Query, PivotTable, XLOOKUP, SUMIFS ve Sheets QUERY() konularını analist take-home senaryosuyla işle: bana bir CSV yapısı tarif et, adım adım ne yapacağımı sor, çıktılarımı değerlendir.",
+  "prerequisites": [
+    3
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

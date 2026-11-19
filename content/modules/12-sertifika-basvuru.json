@@ -1,0 +1,29 @@
+{
+  "id": 12,
+  "slug": "sertifika-basvuru",
+  "title": "Cloud, Sertifika Kararı ve İş Arama Sprinti",
+  "hours": "10-12 saat + başvurular",
+  "goal": "DP-900 (ve istersen PL-300) sınavı; 30 hedefli başvuru; 3 mock mülakat.",
+  "topics": [
+    "DP-900: ilişkisel/ilişkisel olmayan veri, analitik iş yükleri, Azure veri servisleri",
+    "PL-300 pratik sınavı ve sınav kaydı (hedef ilanlar Microsoft ekosistemiyse)",
+    "İlan okuma: required vs preferred; stack eşleştirme; özgeçmiş uyarlama",
+    "Remote board'lar, EOR/contractor sözleşme temelleri, saat dilimi teklifi",
+    "Mülakat günlüğü: her tur sonrası 3 madde öğrenim"
+  ],
+  "notes": "Sertifika sınavına girmeden önce resmi pratik sınavda iki kez ≥%80 al. Başvuruda yalnızca **bu programda kanıtladığın** becerileri yaz: her CV satırının karşılığı bir portfolyo projesi, bir rozet/sertifika veya lab'da geçilmiş bir görev olmalı. Kanıtı olmayan beceri CV'ye girmez; canlı SQL turunda ortaya çıkar. Reddedilen her mülakattan micro1 gibi yazılı feedback iste; lab'ın mock sorularını o feedback'e göre güncelle.",
+  "practice": [
+    "Microsoft Learn DP-900 yolu + practice assessment",
+    "Lab → Mock mülakat tamamı, benimle 3 canlı mock",
+    "30 başvuru (haftada 5-10), takip tablosu"
+  ],
+  "doneCriteria": "DP-900 geçildi; 3 portfolyo projesi yayında; en az 3 ilk-tur mülakat alındı.",
+  "claudePrompt": "Modül 12 (sertifika ve iş arama) için koçum ol. Önce DP-900 için 20 soruluk deneme yap ve zayıf alanları çalıştır. Sonra paylaşacağım 3 ilanı required/preferred olarak ayrıştır, her biri için CV'mde hangi satırların öne çıkacağını ve hangi portfolyo projesini bağlayacağımı söyle. Son olarak 45 dakikalık canlı mock mülakat yap: 2 SQL, 1 case, 1 modelleme, 2 davranışsal.",
+  "prerequisites": [
+    11
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

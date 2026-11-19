@@ -1,0 +1,30 @@
+{
+  "id": 10,
+  "slug": "dbt-bigquery",
+  "title": "Modern Data Stack: dbt + BigQuery",
+  "hours": "12-14 saat",
+  "goal": "Analytics Engineer giriş seti: kaynak → staging → mart modelleri, test, dokümantasyon, Git.",
+  "topics": [
+    "BigQuery Sandbox kurulumu; veri yükleme; partition/cluster kavramı",
+    "dbt Core/Cloud kurulumu; project yapısı; sources, staging, intermediate, marts",
+    "ref(), Jinja, macros; incremental model; snapshots (SCD2)",
+    "Tests: unique, not_null, accepted_values, relationships; custom test",
+    "Docs ve lineage; exposures; CI düşüncesi",
+    "Semantic layer / metrics kavramı (tanım düzeyinde)"
+  ],
+  "notes": "dbt, SQL'e yazılım disiplini getirir: her model bir SELECT, her modelin testi var, her şey Git'te. Modelleme sorusu Kimball'dan gelir (Modül 3), dbt sadece uygulama aracıdır. Mülakatta \"dbt run ile dbt build farkı\", \"incremental nasıl çalışır\", \"snapshot neden\" sorulur.",
+  "practice": [
+    "dbt Fundamentals (rozet)",
+    "Sandbox verisini BigQuery'ye yükle, dbt ile fact_damage + dim_depot/dim_container/dim_date kur, 8 test, docs üret",
+    "Kaggle Advanced SQL (BigQuery)"
+  ],
+  "doneCriteria": "dbt rozeti alındı; repo'da çalışan dbt projesi, docs ekran görüntüsü ve lineage grafiği var.",
+  "claudePrompt": "Modül 10 (dbt + BigQuery) için eğitmenim ol. BigQuery Sandbox kurulumundan başlayıp dbt project yapısı, sources/staging/marts, ref, tests, snapshots ve docs konularını adım adım yaptır. Hatalarımı (dbt log çıktılarını paylaşacağım) ayıkla. Sonunda \"dbt run vs build\", \"incremental\", \"snapshot\" mülakat sorularını sor.",
+  "prerequisites": [
+    9
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

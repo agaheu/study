@@ -1,0 +1,69 @@
+{
+  "modules": [
+    {
+      "id": 0,
+      "slug": "temeller",
+      "file": "00-temeller.json"
+    },
+    {
+      "id": 1,
+      "slug": "sql-temelleri",
+      "file": "01-sql-temelleri.json"
+    },
+    {
+      "id": 2,
+      "slug": "ileri-sql",
+      "file": "02-ileri-sql.json"
+    },
+    {
+      "id": 3,
+      "slug": "veri-modelleme",
+      "file": "03-veri-modelleme.json"
+    },
+    {
+      "id": 4,
+      "slug": "excel-sheets",
+      "file": "04-excel-sheets.json"
+    },
+    {
+      "id": 5,
+      "slug": "power-bi-dax",
+      "file": "05-power-bi-dax.json"
+    },
+    {
+      "id": 6,
+      "slug": "python-pandas",
+      "file": "06-python-pandas.json"
+    },
+    {
+      "id": 7,
+      "slug": "istatistik",
+      "file": "07-istatistik.json"
+    },
+    {
+      "id": 8,
+      "slug": "veri-kalitesi-iletisim",
+      "file": "08-veri-kalitesi-iletisim.json"
+    },
+    {
+      "id": 9,
+      "slug": "git-portfolyo",
+      "file": "09-git-portfolyo.json"
+    },
+    {
+      "id": 10,
+      "slug": "dbt-bigquery",
+      "file": "10-dbt-bigquery.json"
+    },
+    {
+      "id": 11,
+      "slug": "orkestrasyon",
+      "file": "11-orkestrasyon.json"
+    },
+    {
+      "id": 12,
+      "slug": "sertifika-basvuru",
+      "file": "12-sertifika-basvuru.json"
+    }
+  ]
+}

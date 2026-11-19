@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "quiz-question",
+  "title": "Quiz sorusu",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "category", "question", "options", "answerIndex", "explanation", "moduleId"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "question": { "type": "string", "minLength": 1 },
+    "options": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 2 },
+    "answerIndex": { "type": "integer", "minimum": 0 },
+    "explanation": { "type": "string", "minLength": 1 },
+    "moduleId": { "type": "integer", "minimum": 0 }
+  }
+}

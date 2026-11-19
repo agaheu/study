@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "source",
+  "title": "Kaynak linki",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["category", "title", "url"],
+  "properties": {
+    "category": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https://" },
+    "note": { "type": "string" }
+  }
+}

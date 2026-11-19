@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veri Kariyeri Hazırlık Merkezi</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#e3e6ea;--acc:#0f5fd6;--acc2:#0b8a5a;--warn:#b7791f;--bad:#c0392b;--free:#0b8a5a;--paid:#8a4b0b;--code:#0e1116;--codeink:#e6edf3;--r:12px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{background:#101828;color:#fff;padding:22px 20px 14px}
+header h1{margin:0 0 4px;font-size:22px;font-weight:700}
+header p{margin:0;color:#c3cad6;font-size:13px}
+.progress{height:8px;background:#2a3446;border-radius:6px;overflow:hidden;margin-top:12px}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4cc38a,#2fa4ff);transition:width .4s}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:0 10px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--acc);border-bottom-color:var(--acc)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 80px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:20px;margin:6px 0 12px}h3{font-size:16px;margin:18px 0 8px}h4{margin:12px 0 6px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.kpi{display:flex;flex-direction:column;gap:2px}.kpi b{font-size:26px;color:var(--acc)}.kpi span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f3f6;font-weight:600}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#eef2f7;color:#334;margin:0 4px 4px 0}
+.tag.free{background:#e3f6ed;color:var(--free)}.tag.paid{background:#f9ecdc;color:var(--paid)}.tag.part{background:#fff4d6;color:#7a5a00}.tag.must{background:#dfe9ff;color:#0b3f9c}.tag.nice{background:#f0f0f0;color:#555}
+.note{border-left:4px solid var(--warn);background:#fff8e8;padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+.note.ok{border-color:var(--acc2);background:#eefaf3}.note.bad{border-color:var(--bad);background:#fdeeec}.note.info{border-color:var(--acc);background:#eef4ff}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}.bar label{width:170px;flex:none}.bar .t{flex:1;height:14px;background:#edf0f4;border-radius:7px;overflow:hidden}.bar .t>i{display:block;height:100%;background:var(--acc)}.bar .t>i.de{background:var(--acc2)}.bar b{width:44px;text-align:right}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}.btn.sec{background:#eef2f7;color:#223}.btn.ok{background:var(--acc2)}.btn:disabled{opacity:.5;cursor:default}.btn.sm{padding:5px 10px;font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+textarea,input[type=text],select{font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;background:#fff;color:var(--ink)}
+select,input[type=text]{font-family:inherit}
+textarea.sql{min-height:130px;background:var(--code);color:var(--codeink);border-color:#222}
+pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:#eef1f5;padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}summary{cursor:pointer;font-weight:600}
+.result{overflow:auto;max-height:320px;border:1px solid var(--line);border-radius:8px;margin-top:10px}.result table{font-size:13px}.result th{position:sticky;top:0}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:#fff}.q .opt{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}.q .opt:hover{background:#f3f6fa}.q .opt.right{background:#e3f6ed;border-color:var(--acc2)}.q .opt.wrong{background:#fdeeec;border-color:var(--bad)}.q .exp{display:none;margin-top:8px;color:#334;font-size:14px}.q.done .exp{display:block}
+.fc{perspective:900px;cursor:pointer;height:150px}.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.fc.f .in{transform:rotateY(180deg)}.fc .s{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:14px}.fc .b{transform:rotateY(180deg);background:#eef4ff}
+.wk{display:grid;grid-template-columns:70px 1fr;gap:10px;border-top:1px solid var(--line);padding:10px 0}.wk .n{font-weight:700;color:var(--acc)}.wk ul{margin:4px 0 0 16px;padding:0}.wk li{margin:2px 0}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0}.chk input{margin-top:4px}
+.mod{border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0;overflow:hidden}.mod>summary{padding:12px 16px;background:#f7f9fc;list-style:none}.mod>summary::-webkit-details-marker{display:none}.mod .body{padding:4px 16px 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+.small{font-size:13px;color:var(--muted)}
+.pill{font-size:11px;padding:2px 7px;border-radius:999px;background:#eef2f7;margin-left:6px;font-weight:600}
+.copy{float:right}
+.srcs li{margin:3px 0;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Veri Kariyeri Hazırlık Merkezi</h1>
+  <p>Data Analyst · Analytics Engineer · Data Engineer için remote/global iş hazırlığı — piyasa araştırması, kurslar, sıfırdan başlayan müfredat, seviye tespiti, interaktif çalışma ortamı ve 20 haftalık program. Araştırma tarihi: 17 Kasım 2026.</p>
+  <div class="progress" title="Genel ilerleme"><i id="pbar"></i></div>
+  <p id="ptext" style="margin-top:4px">İlerleme: hesaplanıyor…</p>
+</header>
+<nav id="nav">
+  <button data-v="ozet" class="on">Özet</button>
+  <button data-v="piyasa">Piyasa Araştırması</button>
+  <button data-v="kurslar">Kurslar</button>
+  <button data-v="seviye">Seviye Tespiti</button>
+  <button data-v="mufredat">Eğitim İçeriği</button>
+  <button data-v="lab">İnteraktif Lab</button>
+  <button data-v="program">Program (20 hafta)</button>
+  <button data-v="kaynak">Kaynaklar</button>
+</nav>
+<main>
+
+<!-- ================= ÖZET ================= -->
+<section class="view on" id="v-ozet">
+  <h2>Yönetici özeti</h2>
+  <div class="grid g3">
+    <div class="card kpi"><b>72%</b><span>Data Analyst ilanlarında SQL (2.585 ilan, 2026)</span></div>
+    <div class="card kpi"><b>74%</b><span>Data Analyst ilanlarında BI aracı (Tableau/Power BI/Looker)</span></div>
+    <div class="card kpi"><b>71%</b><span>Data Engineer ilanlarında SQL ve Python (6.877 ilan, 2026)</span></div>
+    <div class="card kpi"><b>85%</b><span>Data Engineer mülakat döngülerinde SQL turu</span></div>
+    <div class="card kpi"><b>0%</b><span>Bir 45 ilanlık AI-DE örnekleminde "junior" etiketi</span></div>
+    <div class="card kpi"><b>~$99–200</b><span>Sertifika sınav ücretleri (DP-900 → GCP PDE)</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Üç cümlede durum</h3>
+    <ol>
+      <li><b>Çekirdek her yerde aynı:</b> SQL + bir BI aracı + Python/pandas + temel istatistik. İlanlar 12-15 beceri sayar; mülakatlar bu dördünü ölçer.</li>
+      <li><b>Data Engineer'a sıfırdan giriş zor:</b> Junior DE ilanları keskin düşüşte, işe alımcılar "senior + LLM"i tercih ediyor; çoğu DE, SQL-ağırlıklı komşu rollerden geçiyor. Giriş kapısı Analyst / Analytics Engineer.</li>
+      <li><b>Sertifika değil, kanıt:</b> Portfolyo (3 derin proje) ve canlı SQL performansı sertifikadan daha çok işe alım kararını belirliyor. Sertifika sadece eleme filtresinde yardımcı.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Başlangıç varsayımı: sıfır</h3>
+    <p>Bu program CV'deki teknik beceri iddialarını <b>dikkate almaz</b>. Varsayım: SQL, Python, BI aracı, istatistik ve cloud konularında sıfırdan başlanıyor. Gerçek seviyen "Seviye Tespiti" sekmesindeki kısa testle ölçülür; test hangi modülden ve hangi haftadan başlayacağını söyler. Bir modülü atlamanın tek yolu o modülün "bitirdim" kriterini lab'da göstermektir, beyan değil.</p>
+    <ul>
+      <li><b>Birincil hedef:</b> Data Analyst / BI Analyst. En kısa yol, en çok ilan, en net mülakat formatı. Domain bilgisi (lojistik/operasyon) burada teknik eksiği kısmen dengeler; teknik eksik yine de kapatılmalı.</li>
+      <li><b>İkincil hedef:</b> Analytics Engineer, Faz 4 tamamlanınca. <b>Data Engineer</b> bu programın kapsamı dışında tutuldu; Faz 4'ten sonra ayrı bir 12-16 haftalık program ister.</li>
+      <li><b>Sıra (değişmez):</b> ① Bilgisayar ve veri temelleri ② SQL sıfırdan mülakat seviyesine ③ Excel ④ Veri modelleme ⑤ Power BI ⑥ Python/pandas ⑦ İstatistik ⑧ İletişim + portfolyo ⑨ dbt + warehouse ⑩ Airflow (giriş) ⑪ sertifika + başvuru.</li>
+      <li><b>"Data expert / data specialist" ilanları</b> standart bir rol değil; çoğu BI analyst, data steward veya data quality rolü. Başvurmadan önce ilanı beceri listesinden sınıflandır.</li>
+    </ul>
+    <div class="note">İlk mülakat feedback'lerinde (micro1) ortak eksik "yapı ve spesifiklik"ti. Her modülün sonunda <b>numaralı adımlarla sesli anlatım</b> alıştırması var; bunu atlama.</div>
+  </div>
+
+  <div class="card">
+    <h3>Yol haritası (20 hafta, sıfırdan)</h3>
+    <div class="two">
+      <div>
+        <h4>Faz 0 — Hafta 1-2: Temeller</h4><p class="small">Terminal/dosya/CSV, veri tipleri, tablo mantığı, Python kurulumu ve sözdizimi temelleri, Git'e ilk dokunuş.</p>
+        <h4>Faz 1 — Hafta 3-7: SQL + Excel + Modelleme</h4><p class="small">SQL sıfırdan window fonksiyonlarına, Power Query/Pivot, Kimball star schema. Günlük 20 dk SQL rutini başlar ve bitmez.</p>
+        <h4>Faz 2 — Hafta 8-12: Analist araç seti</h4><p class="small">Power BI + DAX, Python/pandas, istatistik. Portfolyo projesi #1.</p>
+      </div>
+      <div>
+        <h4>Faz 3 — Hafta 13-14: İletişim + Portfolyo</h4><p class="small">Case study yöntemi, metrik tanımları, README/GitHub, mock mülakat.</p>
+        <h4>Faz 4 — Hafta 15-20: Modern data stack + başvuru</h4><p class="small">dbt + BigQuery, Airflow'a giriş, DP-900 / PL-300 kararı, capstone, başvuru sprinti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PİYASA ================= -->
+<section class="view" id="v-piyasa">
+  <h2>Piyasa araştırması (global)</h2>
+  <p class="small">Kaynaklar: 2026 tarihli ilan analizleri (ABD, UK, Avrupa, global remote boardlar), dbt Labs 2026 raporu, hiring manager yazıları, r/dataanalysis ve r/dataengineering tartışmaları, mülakat hazırlık platformlarının loop analizleri. Tüm linkler "Kaynaklar" sekmesinde.</p>
+
+  <div class="card">
+    <h3>1. Roller: ne isteniyor, ne farklı</h3>
+    <table>
+      <tr><th>Rol</th><th>Çekirdek iş</th><th>Çekirdek stack</th><th>Giriş zorluğu (remote/global)</th></tr>
+      <tr><td><b>Data Analyst / BI Analyst</b></td><td>Sorgu, dashboard, metrik tanımı, paydaşa anlatım</td><td>SQL, Excel/Sheets, Power BI veya Tableau/Looker, Python-pandas, istatistik</td><td>Orta. Entry-level doygun ama orta seviye talep var; domain bilgisi avantaj.</td></tr>
+      <tr><td><b>Analytics Engineer</b></td><td>Warehouse'ta dbt ile modelleme, test, dokümantasyon; BI katmanı</td><td>İleri SQL, dbt, Snowflake/BigQuery, Git, Looker/Power BI, dimensional modeling</td><td>Orta-zor. UK/EU ilanlarının çoğu 3+ yıl istiyor; SQL+dbt kanıtıyla analist geçişi yaygın.</td></tr>
+      <tr><td><b>Data Engineer</b></td><td>Pipeline, ingestion, orkestrasyon, veri kalitesi, cloud altyapı</td><td>Python, SQL, Airflow/Prefect, Spark, dbt, bir cloud (AWS/Azure/GCP), Docker, Kafka (streaming rollerde)</td><td>Zor. Junior ilanlar nadir; tipik giriş komşu rolden 2-3 yıl sonra.</td></tr>
+      <tr><td><b>"Data Expert / Specialist"</b></td><td>Tanımsız şemsiye başlık</td><td>İlana göre: BI analyst, data steward, data quality, master data</td><td>İlanı beceri listesinden sınıflandır; çoğu BI/analyst rolü.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>2. Beceri matrisi — ilanlarda görülme oranı</h3>
+    <div class="two">
+      <div>
+        <h4>Data Analyst (2.585 aktif ilan, 2026)</h4>
+        <div class="bar"><label>BI / görselleştirme</label><div class="t"><i style="width:74%"></i></div><b>74%</b></div>
+        <div class="bar"><label>SQL</label><div class="t"><i style="width:72%"></i></div><b>72%</b></div>
+        <div class="bar"><label>Python</label><div class="t"><i style="width:53%"></i></div><b>53%</b></div>
+        <div class="bar"><label>İstatistik / deney</label><div class="t"><i style="width:48%"></i></div><b>48%</b></div>
+        <div class="bar"><label>Power BI</label><div class="t"><i style="width:40%"></i></div><b>40%</b></div>
+        <div class="bar"><label>Tableau</label><div class="t"><i style="width:40%"></i></div><b>40%</b></div>
+        <div class="bar"><label>Excel</label><div class="t"><i style="width:36%"></i></div><b>36%</b></div>
+        <div class="bar"><label>Modern data stack</label><div class="t"><i style="width:26%"></i></div><b>26%</b></div>
+        <p class="small">Diğer örneklemler: Huntr (120 bin+ ilan): SQL %71 (zorunlu %61), Python %46, Tableau ~%33, Power BI %27. 365DataScience (1.000 LinkedIn ilanı): SQL %52,9, Python %31,2, Power BI %29, Tableau %26,2. Oranlar örnekleme göre değişiyor; <b>sıralama değişmiyor.</b></p>
+      </div>
+      <div>
+        <h4>Data Engineer (6.877 aktif ilan, 2026)</h4>
+        <div class="bar"><label>Data pipelines (ETL/ELT)</label><div class="t"><i class="de" style="width:74%"></i></div><b>74%</b></div>
+        <div class="bar"><label>SQL</label><div class="t"><i class="de" style="width:71%"></i></div><b>71%</b></div>
+        <div class="bar"><label>Python</label><div class="t"><i class="de" style="width:71%"></i></div><b>71%</b></div>
+        <div class="bar"><label>AWS</label><div class="t"><i class="de" style="width:44%"></i></div><b>44%</b></div>
+        <div class="bar"><label>Data quality</label><div class="t"><i class="de" style="width:43%"></i></div><b>43%</b></div>
+        <div class="bar"><label>Data modeling</label><div class="t"><i class="de" style="width:38%"></i></div><b>38%</b></div>
+        <div class="bar"><label>Snowflake</label><div class="t"><i class="de" style="width:31%"></i></div><b>31%</b></div>
+        <div class="bar"><label>Databricks</label><div class="t"><i class="de" style="width:29%"></i></div><b>29%</b></div>
+        <div class="bar"><label>Airflow</label><div class="t"><i class="de" style="width:29%"></i></div><b>29%</b></div>
+        <div class="bar"><label>dbt</label><div class="t"><i class="de" style="width:24%"></i></div><b>24%</b></div>
+        <p class="small">Büyük teknoloji odaklı 500+ ilanlık başka bir örneklem çok daha yüksek rakamlar veriyor (Python/SQL %94, dbt %61, Airflow/Prefect %58, Snowflake/BigQuery %54, Spark %43, Kafka %31). Fark örneklemden kaynaklanıyor: kurumsal ilanlar geniş, startup/tech ilanları modern stack ağırlıklı.</p>
+      </div>
+    </div>
+    <div class="note info"><b>Okuma kuralı:</b> İlanlardaki 12-15 maddelik listeyi değil, "required/must have" ile işaretli ve tekrar eden 2-3 beceriyi esas al. "Preferred, nice to have, familiar with" yumuşak isteklerdir.</div>
+  </div>
+
+  <div class="card">
+    <h3>3. İlanlar ne diyor, işe alımcılar ne yapıyor (forum/yorum sentezi)</h3>
+    <table>
+      <tr><th>İlan</th><th>Gerçekte ölçülen</th><th>Kaynak türü</th></tr>
+      <tr><td>"SQL, Python, Tableau, Power BI, Looker, Snowflake…"</td><td>Bir r/analytics hiring manager'ı: mülakatın yarısı SQL, Power BI ve Excel; canlı SQL kodlama egzersizi var. 12 aracı sormuyorlar.</td><td>Reddit / Dataquest özeti</td></tr>
+      <tr><td>"Entry-level, 2 yıl deneyim"</td><td>Gerçek entry-level rol az; rekabet yoğun. İşe alımcı dört şey arıyor: teknik yeterlilik, istatistik, analitik düşünme, iletişim.</td><td>Data Storyteller (Substack), Maven Analytics</td></tr>
+      <tr><td>"Derece şart"</td><td>Junior analistte değişken "derece" değil, "gösterilmiş çıktı". Portfolyo + canlı performans belirleyici.</td><td>CourseCareers hiring guide</td></tr>
+      <tr><td>"Junior Data Engineer"</td><td>Hiring manager'lar senior+LLM'i junior yetiştirmekten daha az riskli görüyor. Bir analiz junior DE ilanlarının %67 düştüğünü iddia ediyor (tek kaynak, doğrulanmadı). r/dataengineering: çoğu DE, SQL-merkezli rollerden birkaç yıl sonra geçiyor.</td><td>r/dataengineering Tech Lead yorumu; dev.to</td></tr>
+      <tr><td>"Remote"</td><td>Çoğu ilanda time zone kısıtı veya belirli ülke listesi var. Bir kaynak ABD ilanlarının ~%27'sinin "ghost job" olduğunu öne sürüyor (tek kaynak).</td><td>careery.pro, datadriven.io</td></tr>
+      <tr><td>"AI becerileri"</td><td>dbt Labs 2026 (n=363): pratisyenlerin %72'si günlük AI-destekli kodlama kullanıyor; %71'i AI halüsinasyonunun paydaşa ulaşmasından endişeli. Mülakatlarda "trust/validation" ağırlığı artıyor. Dice: ABD tech ilanlarının %67'si AI becerisi anıyor.</td><td>dbt Labs raporu, Interview Query</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>4. Mülakat formatı (ne test ediliyor)</h3>
+    <div class="two">
+      <div>
+        <h4>Data Analyst döngüsü</h4>
+        <ol>
+          <li>Recruiter screen (30 dk) — bazen sürpriz SQL sorusu</li>
+          <li>Teknik tur — canlı SQL (HackerRank/CoderPad) veya take-home; bazen pandas/istatistik</li>
+          <li>Business case — take-home (2-4 gün) veya 45 dk canlı ürün vakası. <b>Çoğu döngüyü bu tur belirliyor.</b></li>
+          <li>Hiring manager + davranışsal</li>
+        </ol>
+        <p class="small">SQL akıcılığı artık "varsayılan", fark yaratan değil. Excel/Sheets take-home'larda hâlâ çıkıyor.</p>
+      </div>
+      <div>
+        <h4>Data / Analytics Engineer döngüsü</h4>
+        <ul>
+          <li>SQL derinliği — ~%85 döngüde: window fonksiyonları, anti-join, dedup, SCD, sorgu neden yavaş</li>
+          <li>Python — ~%70: veri işleme, dosya, hata yönetimi (LeetCode-ağırlıklı değil, Meta istisna)</li>
+          <li>System design — ~%65: idempotent pipeline, geç gelen veri, maliyet</li>
+          <li>Data modeling — ~%55: grain, star schema, SCD tipleri (senior'da daha ağır)</li>
+          <li>Analytics Engineer: homework sunumu + canlı SQL + modelleme + paydaş turu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>5. Remote / global gerçekler</h3>
+    <ul>
+      <li><b>"Remote" ikili değil:</b> "Remote – US only", "Remote – EMEA", "within ±3h of CET", "anywhere". Türkiye'den gerçekçi hedef: EMEA/Avrupa saat dilimli, ya da "anywhere" + contractor.</li>
+      <li><b>İstihdam modeli:</b> Türkiye'de tüzel kişiliği olmayan şirketler EOR (Deel, Remote, Oyster, RemoFirst) veya contractor sözleşmesiyle alıyor. Contractor maliyeti şirket için düşük ($25-30/ay), bu yüzden "contractor OK" ilanlar daha açık.</li>
+      <li><b>Türkiye'den başvurulabilen ilan kaynakları:</b> Jobgether "remote from Turkey" filtresi (örnekte Ruby Labs, Deel EMEA, Oredata, Yassir); Working Nomads, Jobicy, RemoteOK, Himalayas, Arc, Remote First Jobs; Deel'in kendi kariyer sayfası (EMEA rollere açık).</li>
+      <li><b>Saat dilimi önerisi:</b> Mülakatta "4 saat günlük overlap" teklif et ve async yazılı iletişim örneği (README, analiz notu) göster. İşe alımcılar bunu özellikle değerlendiriyor.</li>
+      <li><b>Dil:</b> UK/EU ilanlarında "fluency in English (written and spoken)" zorunlu madde. Canlı case anlatımı İngilizce pratiği programa dahil.</li>
+    </ul>
+    <h4>Türkiye içi ilanlar (karşılaştırma için)</h4>
+    <p class="small">Kariyer.net / Techcareer örneklerinde tekrar eden istekler: ileri Excel (Pivot, Power Query), Power BI dashboard, SQL, tercihen Python, ERP (Logo vb.) veri çekme, KPI tasarımı. Global çekirdekle aynı, dozu Excel/Power BI'a kayık. Bu araç seti Türkiye'de hybrid rollere de açılır.</p>
+  </div>
+
+  <div class="card">
+    <h3>6. Sertifikalar — ne zaman, hangisi</h3>
+    <table>
+      <tr><th>Sertifika</th><th>Sınav ücreti</th><th>Hedef rol</th><th>Not</th></tr>
+      <tr><td>Microsoft DP-900 Azure Data Fundamentals</td><td>~$99</td><td>Analyst/DE başlangıç</td><td>Microsoft Learn yolu ücretsiz. 60 dk, 700/1000. Kolay ilk kazanım.</td></tr>
+      <tr><td>Microsoft PL-300 Power BI Data Analyst</td><td>$165</td><td>Data/BI Analyst</td><td>Microsoft ekosistemli şirketlerde en çok geçen analist sertifikası. Learn yolu ücretsiz; DataCamp track'i %50 sınav indirimi veriyor.</td></tr>
+      <tr><td>Microsoft DP-700 Fabric Data Engineer</td><td>~$165</td><td>DE (Azure)</td><td>DP-203'ün yerini aldığı yönünde kaynaklar var (doğrulanmadı; Microsoft sayfasından kontrol et).</td></tr>
+      <tr><td>AWS Certified Data Engineer – Associate (DEA-C01)</td><td>$150</td><td>DE (AWS)</td><td>65 soru / 130 dk. AWS en çok ilanda geçen cloud. 8-12 hafta hazırlık.</td></tr>
+      <tr><td>Databricks Data Engineer Associate</td><td>$200</td><td>DE (Spark/lakehouse)</td><td>İlk denemede geçme oranı düşük bildiriliyor. Databricks Academy eğitimleri ücretsiz.</td></tr>
+      <tr><td>Snowflake SnowPro Core (COF-C03)</td><td>$175</td><td>AE/DE (Snowflake)</td><td>"En hızlı kazanım" (3-6 hafta). DE'ye özel değil, platform okuryazarlığı.</td></tr>
+      <tr><td>Google Professional Data Engineer</td><td>$200</td><td>DE (GCP)</td><td>En zor olanı; BigQuery, Dataflow, Pub/Sub. 10-16 hafta.</td></tr>
+      <tr><td>dbt Analytics Engineering Certification</td><td>ücretli (fiyat doğrulanmadı)</td><td>Analytics Engineer</td><td>dbt Fundamentals rozeti ücretsiz ve yeterli başlangıç.</td></tr>
+    </table>
+    <div class="note">Sertifika seçimi hedef ilanların stack'inden gelir: ilanlarda hangi cloud geçiyorsa o. Önce DP-900 (ucuz, hızlı), sonra PL-300 (analist hedefi) mantıklı. DE sertifikaları portfolyo olmadan tek başına kapı açmıyor.</div>
+  </div>
+
+  <div class="card">
+    <h3>7. Portfolyo: işe alımcı ilk 30-47 saniyede neye bakıyor</h3>
+    <ul>
+      <li><b>3 derin proje &gt; 10 yarım proje.</b> Her proje bir case study: iş sorusu → veri → yöntem → bulgu → öneri ("so what").</li>
+      <li>README ilk okunan ve çoğu zaman tek okunan şey. Titanic/Iris/Airbnb fiyat tahmini gibi klişe projeler elenme sebebi.</li>
+      <li>DE için: uçtan uca pipeline (ingestion → transform → load → kalite kontrolü/monitoring) tek projede. Config-driven tasarım, test, idempotency.</li>
+      <li>Senin avantajın: <b>gerçek lojistik/konteyner/hasar verisi</b> (anonimleştirilmiş) ile klişe olmayan proje. Bunu programda capstone yaptım.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= KURSLAR ================= -->
+<section class="view" id="v-kurslar">
+  <h2>Kurslar ve kaynaklar</h2>
+  <div class="toolbar">
+    <span class="small">Filtre:</span>
+    <button class="btn sm" data-f="all">Hepsi</button>
+    <button class="btn sm sec" data-f="free">Ücretsiz</button>
+    <button class="btn sm sec" data-f="part">İçerik ücretsiz, sertifika ücretli</button>
+    <button class="btn sm sec" data-f="paid">Ücretli</button>
+    <select id="cfilter" style="width:auto"><option value="">Tüm konular</option><option>SQL</option><option>BI</option><option>Python</option><option>İstatistik</option><option>Modelleme</option><option>dbt/Warehouse</option><option>Orkestrasyon</option><option>Cloud/Sertifika</option><option>Genel/Program</option><option>Mülakat</option></select>
+  </div>
+  <div class="note ok"><b>Öncelik kuralı:</b> Önce ücretsiz ve etkileşimli olanı bitir, sonra sertifika gerektiren sınavı planla. "Ücretsiz" etiketi kaynak sayfasından doğrulanmış; "doğrulanmadı" yazanları kendin kontrol et.</div>
+  <div id="courses"></div>
+</section>
+
+<!-- ================= SEVİYE ================= -->
+<section class="view" id="v-seviye">
+  <h2>Seviye tespiti</h2>
+  <p class="small">Her beceri için <b>yapabildiğini kanıtlayabileceğin</b> en yüksek seviyeyi seç. Kural: "Daha önce gördüm" = 0. "Şu an, yardım almadan, 10 dakikada yaparım" = o seviye. Sonuç, başlangıç modülünü ve haftasını verir. Dürüst cevap programı kısaltır; iyimser cevap mülakatta ortaya çıkar.</p>
+  <div class="card" id="assess"></div>
+  <div class="card" id="assessout"><p class="small">Tüm maddeleri işaretleyince sonuç burada görünür.</p></div>
+  <div class="card">
+    <h3>Kanıt testi (isteğe bağlı ama önerilir)</h3>
+    <p class="small">Beyanı doğrulamak için: SQL'de 0 seçmediysen Lab → SQL Sandbox görev 1-3'ü yardımsız çöz. Python'da 0 seçmediysen Lab → Python alıştırma 1'i çalıştır. Yapamıyorsan seviyeyi düşür; program ona göre güncellenir.</p>
+  </div>
+</section>
+
+<!-- ================= MÜFREDAT ================= -->
+<section class="view" id="v-mufredat">
+  <h2>Eğitim içeriği — 13 modül (0-12)</h2>
+  <p class="small">Sıfırdan başlar. Her modül: hedef, konular, ders notu özeti, uygulama, "bitirdim" kriteri. Modül atlamak için önceki modülün kriterini lab'da göstermek gerekir. SQL modülleri bittikten sonra günlük 20 dakikalık SQL pratiği programın sonuna kadar devam eder. Her modülün sonunda <b>"Claude ile çalış"</b> promptu var; onu sohbete yapıştır, modülü birlikte işleriz.</p>
+  <div id="modules"></div>
+</section>
+
+<!-- ================= LAB ================= -->
+<section class="view" id="v-lab">
+  <h2>İnteraktif Lab</h2>
+  <div class="toolbar">
+    <button class="btn sm sec" data-l="diag">Teşhis</button>
+    <button class="btn sm" data-l="sql">SQL Sandbox</button>
+    <button class="btn sm sec" data-l="quiz">Quiz</button>
+    <button class="btn sm sec" data-l="fc">Flashcard</button>
+    <button class="btn sm sec" data-l="mock">Mock Mülakat</button>
+    <button class="btn sm sec" data-l="py">Python Alıştırmaları</button>
+    <button class="btn sm sec" data-l="prompts">Claude ile Çalış</button>
+  </div>
+
+  <!-- DIAG -->
+  <div class="labv hidden" id="l-diag">
+    <div class="card">
+      <h3>Modül teşhisi</h3>
+      <p class="small">Her modüle başlamadan önce. Cevapları kutulara yaz (bilmiyorsan "bilmiyorum" yaz, tahmin etme). Bitince <b>Cevaplarımı kopyala</b> ile al, sohbete yapıştır; değerlendirip mini dersleri ona göre seçerim. Model cevaplar gizli; kendi cevabını yazmadan açma.</p>
+      <div class="toolbar"><select id="dmod" style="width:auto"></select><button class="btn ok sm" id="dcopy">Cevaplarımı kopyala</button><button class="btn sm sec" id="dclear">Bu modülü temizle</button></div>
+      <div id="diag"></div>
+    </div>
+  </div>
+
+  <!-- SQL -->
+  <div class="labv" id="l-sql">
+    <div class="card">
+      <h3>SQL Sandbox <span class="pill">SQLite · tarayıcıda çalışır</span></h3>
+      <p class="small">Veri seti: konteyner lojistiği (depolar, müşteriler, konteynerler, sevkiyatlar, hasar raporları). Şema aşağıda. Görevleri sırayla çöz; "Kontrol et" senin sonucunu referans çözümle karşılaştırır (satır sırası önemsiz).</p>
+      <div id="sqlstatus" class="note info">SQL motoru yükleniyor…</div>
+      <details><summary>Şema</summary>
+<pre>depots(depot_id, name, country, city)
+customers(customer_id, name, segment)            -- segment: Leasing | Shipping Line | Forwarder
+containers(container_id, iso_type, size_ft, year_built, owner_customer_id)
+shipments(shipment_id, container_id, origin_depot_id, dest_depot_id, depart_date, arrive_date, status, freight_usd)
+                                                  -- status: delivered | in_transit | cancelled
+damage_reports(report_id, container_id, depot_id, report_date, component, damage_code, estimate_usd, approved)
+                                                  -- approved: 1/0 ; component: door|floor|roof|side panel|corner post|understructure</pre>
+      </details>
+      <div class="toolbar">
+        <select id="task" style="width:auto"></select>
+        <button class="btn sm sec" id="showsol">Çözümü göster</button>
+      </div>
+      <p id="taskdesc"></p>
+      <textarea class="sql" id="sqlin" spellcheck="false">SELECT * FROM depots;</textarea>
+      <div class="toolbar" style="margin-top:8px">
+        <button class="btn" id="run">Çalıştır</button>
+        <button class="btn ok" id="check">Kontrol et</button>
+        <span id="sqlmsg" class="small"></span>
+      </div>
+      <div class="result" id="sqlout"></div>
+      <pre id="solbox" class="hidden"></pre>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="labv hidden" id="l-quiz">
+    <div class="card">
+      <h3>Quiz <span class="pill" id="qscore">0 / 0</span></h3>
+      <div class="toolbar"><select id="qcat" style="width:auto"><option value="">Tüm konular</option></select><button class="btn sm sec" id="qreset">Sıfırla</button></div>
+      <div id="quiz"></div>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="labv hidden" id="l-fc">
+    <div class="card">
+      <h3>Flashcard</h3><p class="small">Karta tıkla, çevir. Mülakatta 30 saniyede tanımlayabilmen gereken kavramlar.</p>
+      <div class="grid g3" id="fcs"></div>
+    </div>
+  </div>
+
+  <!-- MOCK -->
+  <div class="labv hidden" id="l-mock">
+    <div class="card">
+      <h3>Mock mülakat</h3>
+      <p class="small">Önce sesli, İngilizce, numaralı adımlarla 2 dakikada cevapla. Sonra iskeleti aç ve kendi cevabınla karşılaştır. micro1 feedback'indeki eksik tam olarak buydu.</p>
+      <div id="mock"></div>
+    </div>
+  </div>
+
+  <!-- PYTHON -->
+  <div class="labv hidden" id="l-py">
+    <div class="card">
+      <h3>Python / pandas alıştırmaları</h3>
+      <p class="small">Tarayıcıda Python çalıştırmıyorum; kodu kendi ortamında (Jupyter/VS Code) çalıştır, beklenen çıktıyla karşılaştır. Veri setini sandbox'tan CSV olarak üretebilirsin (aşağıdaki buton).</p>
+      <div class="toolbar"><button class="btn sm sec" id="csvbtn">damage_reports CSV'sini üret</button><button class="btn sm sec" id="csvbtn2">shipments CSV'sini üret</button></div>
+      <textarea id="csvout" style="min-height:90px" readonly placeholder="CSV burada görünür; kopyalayıp dosyaya kaydet."></textarea>
+      <div id="pyex"></div>
+    </div>
+  </div>
+
+  <!-- PROMPTS -->
+  <div class="labv hidden" id="l-prompts">
+    <div class="card">
+      <h3>Claude ile çalışma promptları</h3>
+      <p class="small">Eğitimi ben vereceğim için her modülün başlatma promptu burada. Kopyala, sohbete yapıştır. Her oturumda: önce kısa teşhis quiz'i, sonra ders, sonra uygulama, sonunda sesli anlatım kontrolü.</p>
+      <div id="prompts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAM ================= -->
+<section class="view" id="v-program">
+  <h2>20 haftalık program (sıfırdan)</h2>
+  <p class="small">Haftada 12-15 saat varsayımı (hafta içi 5 × 1,5 saat + hafta sonu 5-6 saat). Seviye tespiti bir başlangıç haftası önerir; öncesindeki haftaları atlamak için ilgili modülün "bitirdim" kriterini lab'da göstermiş olman gerekir. Daha az zamanın varsa fazları uzat, sırayı bozma.</p>
+  <div class="note info" id="startnote">Seviye tespiti yapılmadı; program Hafta 1'den başlar.</div>
+  <div class="card" id="weeks"></div>
+  <div class="card">
+    <h3>Haftalık sabit rutin</h3>
+    <ul>
+      <li><b>Her gün 20 dk SQL:</b> Hafta 1-4 SQLBolt/Mode → Hafta 5+ LeetCode SQL 50 → Hafta 9+ DataLemur/StrataScratch.</li>
+      <li><b>Cuma:</b> O haftanın konusunu İngilizce, 3 dakikada, numaralı adımlarla sesli anlat; kaydet, dinle.</li>
+      <li><b>Pazar:</b> GitHub'a commit + README güncelle. Boş hafta geçmesin.</li>
+      <li><b>Hafta 9'dan itibaren:</b> Haftada 5 başvuru (hedefli, ilan beceri listesine göre özgeçmiş uyarlayarak), 1 mock mülakat (bu lab veya benimle).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= KAYNAKLAR ================= -->
+<section class="view" id="v-kaynak">
+  <h2>Kaynaklar</h2>
+  <div class="card"><h3>İlan analizleri ve piyasa</h3><ul class="srcs" id="src1"></ul></div>
+  <div class="card"><h3>Mülakat ve işe alım yorumları</h3><ul class="srcs" id="src2"></ul></div>
+  <div class="card"><h3>Sertifikalar</h3><ul class="srcs" id="src3"></ul></div>
+  <div class="card"><h3>Remote / global istihdam</h3><ul class="srcs" id="src4"></ul></div>
+  <div class="card"><h3>Kurs sayfaları</h3><ul class="srcs" id="src5"></ul></div>
+  <div class="note">Doğrulanmayan veya tek kaynaklı iddialar metinde açıkça işaretlendi: junior DE ilanlarında %67 düşüş, ghost job %27, DP-203'ün emekliye ayrılması, dbt sertifika ücreti, bazı kursların güncel fiyatı.</div>
+</section>
+
+</main>
+<footer>Agah için hazırlandı · 17 Kasım 2026 · İlerleme bu tarayıcıda saklanır (localStorage), başka cihaza taşınmaz.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.16.0/sql-asm.js"></script>
+<script>
+/* ---------- storage ---------- */
+const S={get(k,d){try{const v=localStorage.getItem('vkm:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('vkm:'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav');
+function show(v){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));S.set('tab',v);try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+(function(){const h=(location.hash||'').slice(1);const v=['ozet','piyasa','kurslar','seviye','mufredat','lab','program','kaynak'].includes(h)?h:S.get('tab','ozet');show(v)})();
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(document.getElementById('v-'+h))show(h)});
+
+/* ---------- COURSES ---------- */
+const COURSES=[
+ // SQL
+ {n:'SQLBolt',p:'sqlbolt.com',t:'free',c:'SQL',d:'Tarayıcıda etkileşimli SQL temelleri. İlk 2 gün için en hızlı başlangıç.',u:'https://sqlbolt.com'},
+ {n:'Mode SQL Tutorial',p:'Mode',t:'free',c:'SQL',d:'Gerçek analitik veri setleriyle temel→ileri (window, subquery). Analist odaklı.',u:'https://mode.com/sql-tutorial/'},
+ {n:'SQLZoo',p:'sqlzoo.net',t:'free',c:'SQL',d:'Çok lehçeli alıştırmalar. Mode sonrası tekrar için.',u:'https://sqlzoo.net'},
+ {n:'PostgreSQL Exercises',p:'pgexercises.com',t:'free',c:'SQL',d:'Join, aggregate, date, string ve recursive için zorlayıcı set. Hafta 3-4.',u:'https://pgexercises.com'},
+ {n:'LeetCode SQL 50 Study Plan',p:'LeetCode',t:'free',c:'SQL',d:'50 problem (32 kolay, 17 orta, 1 zor); MySQL/PostgreSQL/SQL Server seçilebilir. Ücretsiz planda erişilir.',u:'https://leetcode.com/studyplan/top-sql-50/'},
+ {n:'DataLemur',p:'Nick Singh',t:'part',c:'Mülakat',d:'Gerçek şirket SQL mülakat soruları; ücretsiz katman ~30-50 soru, geri kalanı ücretli.',u:'https://datalemur.com'},
+ {n:'StrataScratch',p:'StrataScratch',t:'part',c:'Mülakat',d:'1.000+ SQL/Python sorusu; ücretsiz katman ~50 soru. SQL+case kombinasyonu için.',u:'https://www.stratascratch.com'},
+ {n:'HackerRank SQL + Skills Certification',p:'HackerRank',t:'free',c:'SQL',d:'~58 soru ve ücretsiz SQL (Basic/Intermediate/Advanced) sertifikası. CV\'ye hızlı rozet.',u:'https://www.hackerrank.com/domains/sql'},
+ {n:'Kaggle Learn: Intro & Advanced SQL',p:'Kaggle',t:'free',c:'SQL',d:'BigQuery üzerinde SQL; ücretsiz sertifika. BigQuery\'ye alışmak için ideal (Modül 10 öncesi).',u:'https://www.kaggle.com/learn'},
+ // BI
+ {n:'Microsoft Learn — PL-300 öğrenme yolu',p:'Microsoft',t:'part',c:'BI',d:'Resmi Power BI Data Analyst yolu; içerik ve sandbox ücretsiz, sınav $165.',u:'https://learn.microsoft.com/credentials/certifications/power-bi-data-analyst-associate/'},
+ {n:'Microsoft Learn — Practice Assessments',p:'Microsoft',t:'free',c:'Cloud/Sertifika',d:'PL-300, DP-900, DP-700, DP-600 için ücretsiz resmi deneme sınavları.',u:'https://learn.microsoft.com/certifications/practice-assessments-for-microsoft-certifications'},
+ {n:'DataCamp — Data Analyst in Power BI track (PL-300)',p:'DataCamp',t:'paid',c:'BI',d:'50 saat, Microsoft ile hazırlanmış; bitirince PL-300 sınavına %50 indirim. İlk bölümler ücretsiz.',u:'https://www.datacamp.com/tracks/data-analyst-in-power-bi'},
+ {n:'BTK Akademi — Veri Analizi / Power BI / SQL kursları',p:'BTK (Türkçe)',t:'free',c:'BI',d:'Ücretsiz, sertifikalı (sınav ≥%70). Türkçe anlatım isteyenler için destekleyici.',u:'https://www.btkakademi.gov.tr'},
+ {n:'Tableau Public + Free Training Videos',p:'Tableau',t:'free',c:'BI',d:'İlanlarda Tableau geçiyorsa; Public sürüm ücretsiz, portfolyo yayınlanabilir.',u:'https://public.tableau.com'},
+ // Python
+ {n:'Kaggle Learn: Python, Pandas, Data Cleaning, Data Visualization',p:'Kaggle',t:'free',c:'Python',d:'Kısa, uygulamalı, ücretsiz sertifika. Modül 6\'nın omurgası.',u:'https://www.kaggle.com/learn'},
+ {n:'freeCodeCamp — Data Analysis with Python',p:'freeCodeCamp',t:'free',c:'Python',d:'NumPy/pandas/matplotlib + 5 proje. Sertifika ücretsiz olarak biliniyor; sayfadan doğrulanamadı.',u:'https://www.freecodecamp.org/learn/data-analysis-with-python/'},
+ {n:'Python for Everybody (py4e)',p:'Dr. Chuck / Coursera',t:'part',c:'Python',d:'Python sıfırsa önce bu. py4e.com\'da tamamen ücretsiz; Coursera sertifikası ücretli/financial aid.',u:'https://www.py4e.com'},
+ // İstatistik
+ {n:'Khan Academy — Statistics & Probability',p:'Khan Academy',t:'free',c:'İstatistik',d:'Dağılım, güven aralığı, hipotez testi. Modül 7 için yeterli temel.',u:'https://www.khanacademy.org/math/statistics-probability'},
+ {n:'OpenIntro Statistics (kitap, ücretsiz PDF)',p:'OpenIntro',t:'free',c:'İstatistik',d:'Üniversite düzeyi, uygulamalı. Referans kitap.',u:'https://www.openintro.org/book/os/'},
+ {n:'Udacity — A/B Testing (Google)',p:'Udacity',t:'free',c:'İstatistik',d:'Deney tasarımı ve metrik seçimi; ürün analisti mülakatları için.',u:'https://www.udacity.com/course/ab-testing--ud257'},
+ // Modelleme
+ {n:'Kimball Group — Dimensional Modeling Techniques',p:'Kimball',t:'free',c:'Modelleme',d:'Star schema, grain, SCD tiplerinin resmi özeti. Mülakat sorularının kaynağı.',u:'https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/'},
+ {n:'Learning SQL / Data Modeling — Microsoft Learn (Power BI star schema)',p:'Microsoft',t:'free',c:'Modelleme',d:'Power BI için star schema kılavuzu; PL-300 kapsamında.',u:'https://learn.microsoft.com/power-bi/guidance/star-schema'},
+ // dbt / warehouse
+ {n:'dbt Fundamentals',p:'dbt Labs',t:'free',c:'dbt/Warehouse',d:'~5 saat, ücretsiz rozet. Modelleme, source, test, dokümantasyon, deploy. Analytics Engineer kapısı.',u:'https://learn.getdbt.com'},
+ {n:'Google BigQuery Sandbox (ücretsiz, kart gerekmez)',p:'Google Cloud',t:'free',c:'dbt/Warehouse',d:'Aylık 1 TB sorgu + 10 GB depolama ücretsiz. dbt projesinin hedefi.',u:'https://cloud.google.com/bigquery/docs/sandbox'},
+ {n:'Snowflake Quickstarts + 30 günlük deneme',p:'Snowflake',t:'free',c:'dbt/Warehouse',d:'Gerçek hesapta lab; SnowPro Core hazırlığına da hizmet eder.',u:'https://quickstarts.snowflake.com'},
+ {n:'Databricks Academy — ücretsiz self-paced eğitimler',p:'Databricks',t:'free',c:'dbt/Warehouse',d:'Delta Lake / lakehouse temelleri; Community Edition ile uygulama.',u:'https://www.databricks.com/learn/training/home'},
+ {n:'Analytics Engineering with dbt (Coursera uzmanlığı)',p:'Coursera',t:'part',c:'dbt/Warehouse',d:'Uçtan uca build; audit ücretsiz, sertifika ücretli/financial aid.',u:'https://www.coursera.org/specializations/analytics-engineering-dbt'},
+ {n:'The Complete dbt Bootcamp: Zero to Hero',p:'Udemy',t:'paid',c:'dbt/Warehouse',d:'Airbnb projesiyle tam kapsam; dbt sertifikasına hazırlar. Yalnızca Fundamentals yetmezse.',u:'https://www.udemy.com/course/complete-dbt-data-build-tool-bootcamp-zero-to-hero-learn-dbt/'},
+ // Orkestrasyon
+ {n:'Data Engineering Zoomcamp',p:'DataTalks.Club',t:'free',c:'Orkestrasyon',d:'9 hafta, tamamen ücretsiz ve açık kaynak: Docker, Terraform, GCP, Kestra/Airflow, BigQuery, dbt, Spark, Kafka. Self-paced her zaman; canlı kohort yılda bir (bir kaynak Ocak 2027 diyor, doğrula). Sertifika yalnızca kohortta.',u:'https://github.com/DataTalksClub/data-engineering-zoomcamp'},
+ {n:'Astronomer Academy — Airflow 101',p:'Astronomer',t:'free',c:'Orkestrasyon',d:'Airflow\'u geliştiren ekipten ücretsiz kurslar ve rozet.',u:'https://academy.astronomer.io'},
+ {n:'Apache Airflow resmi dokümantasyon',p:'Apache',t:'free',c:'Orkestrasyon',d:'DAG yazımı, operator, scheduling. Astronomer rehberleriyle birlikte oku.',u:'https://airflow.apache.org/docs/'},
+ // Cloud / sertifika
+ {n:'Microsoft Learn — DP-900 öğrenme yolu',p:'Microsoft',t:'part',c:'Cloud/Sertifika',d:'İçerik ücretsiz, sınav ~$99 (bölgeye göre). Program hafta 12 hedefi.',u:'https://learn.microsoft.com/credentials/certifications/azure-data-fundamentals/'},
+ {n:'AWS Skill Builder — Data Engineer Associate hazırlık',p:'AWS',t:'part',c:'Cloud/Sertifika',d:'Ücretsiz dijital kurslar + ücretli pratik sınav. DEA-C01 sınavı $150.',u:'https://skillbuilder.aws'},
+ {n:'Azure ücretsiz hesap',p:'Microsoft',t:'free',c:'Cloud/Sertifika',d:'$200 kredi + ücretsiz SQL Database katmanı. Azure tarafı uygulama için.',u:'https://azure.microsoft.com/free/'},
+ // Genel programlar
+ {n:'Google Data Analytics Professional Certificate',p:'Coursera',t:'part',c:'Genel/Program',d:'8 kurs, ~6 ay. Audit ücretsiz; sertifika $49/ay veya financial aid (yaklaşık 15 gün, çoğu başvuru onaylanıyor). Senin seviyen için yavaş; sadece sertifika istersen.',u:'https://www.coursera.org/professional-certificates/google-data-analytics'},
+ {n:'IBM Data Analyst Professional Certificate',p:'Coursera',t:'part',c:'Genel/Program',d:'Excel, Cognos, SQL, Python. Audit ücretsiz; financial aid ile sertifika.',u:'https://www.coursera.org/professional-certificates/ibm-data-analyst'},
+ {n:'Dataquest — Data Analyst in Python path',p:'Dataquest',t:'paid',c:'Genel/Program',d:'Etkileşimli; zaman zaman ücretsiz haftalar açıyor. Kaggle Learn yetmezse.',u:'https://www.dataquest.io'},
+ {n:'Techcareer.net bootcamp ve workshop\'lar',p:'Techcareer (TR)',t:'free',c:'Genel/Program',d:'Etkinlik bazlı ücretsiz SQL/veri bootcamp\'leri; tarihleri takip et.',u:'https://www.techcareer.net'},
+ // Mülakat
+ {n:'Exponent — Data Analyst Interview Guide',p:'Exponent',t:'part',c:'Mülakat',d:'Döngü yapısı, SQL test formatları, case çerçeveleri. Rehber ücretsiz, kurslar ücretli.',u:'https://www.tryexponent.com/blog/data-analyst-interview-guide'},
+ {n:'Dataquest — Data Engineering Interview Q&A',p:'Dataquest',t:'free',c:'Mülakat',d:'SQL, Python, modelleme, pipeline, system design soru kategorileri.',u:'https://www.dataquest.io/blog/data-engineering-interview-questions-and-answers/'},
+ {n:'Interview Query — Analytics Engineer Interview Guide 2026',p:'Interview Query',t:'part',c:'Mülakat',d:'AE döngüsü: homework sunumu, canlı SQL, modelleme, paydaş turu.',u:'https://www.interviewquery.com/p/analytics-engineer-interview-guide'}
+];
+function renderCourses(f,c){const el=document.getElementById('courses');const tl={free:'Ücretsiz',part:'İçerik ücretsiz · sertifika/üst katman ücretli',paid:'Ücretli'};const order={free:0,part:1,paid:2};let list=COURSES.filter(x=>(f==='all'||x.t===f)&&(!c||x.c===c)).sort((a,b)=>order[a.t]-order[b.t]);el.innerHTML=list.map(x=>`<div class="card"><span class="tag ${x.t}">${tl[x.t]}</span><span class="tag">${x.c}</span><b>${x.n}</b> <span class="small">— ${x.p}</span><p style="margin:6px 0 8px">${x.d}</p><a href="${x.u}" target="_blank" rel="noopener">${x.u}</a></div>`).join('')||'<p class="small">Bu filtrede kaynak yok.</p>'}
+let cf='all';renderCourses(cf,'');
+document.querySelectorAll('#v-kurslar [data-f]').forEach(b=>b.onclick=()=>{cf=b.dataset.f;document.querySelectorAll('#v-kurslar [data-f]').forEach(x=>x.classList.toggle('sec',x!==b));renderCourses(cf,document.getElementById('cfilter').value)});
+document.getElementById('cfilter').onchange=e=>renderCourses(cf,e.target.value);
+
+/* ---------- MODULES ---------- */
+const MODULES=[
+{id:0,t:'Temeller: bilgisayar, veri, Python sözdizimi, Git',h:'12-15 saat',g:'Hiçbir araç bilgisi varsaymadan çalışma ortamını kurmak ve "tablo/satır/sütun/tip" dilini oturtmak.',
+ k:['Dosya sistemi, terminal/PowerShell temel komutları, CSV/JSON/Excel dosyası nedir, encoding','Veri tipleri: tam sayı, ondalık, metin, tarih, boolean; NULL/boş fark','Tablo mantığı: satır = kayıt, sütun = alan, anahtar; "bir satır neyi temsil ediyor"','Python kurulumu (python.org veya Anaconda), VS Code, Jupyter; değişken, liste, sözlük, döngü, fonksiyon, dosya okuma','SQLite kurulumu (DB Browser for SQLite) ve ilk veritabanı','Git kurulumu, GitHub hesabı, ilk commit/push'],
+ n:'Bu modül "biliyorum" denip atlanan ve sonradan her şeyi yavaşlatan modüldür. Ölçüt: terminalden klasör değiştirip bir CSV\'nin ilk 5 satırını Python ile ekrana basabiliyor musun, aynı CSV\'yi SQLite\'a import edip SELECT çekebiliyor musun, bunu GitHub\'a gönderebiliyor musun. Üçü de 15 dakikada oluyorsa Modül 1\'e geç.',
+ e:['Python for Everybody (py4e) bölüm 1-9 veya Kaggle Learn Python','Lab → Python sekmesinden damage_reports CSV\'sini üret, dosyaya kaydet, Python ile oku, SQLite\'a import et','GitHub\'da "veri-hazirlik" reposu aç, CSV ve ilk .py dosyasını gönder'],
+ d:'15 dakikalık üçlü test (CSV→Python→SQLite→GitHub) tamam; py4e/Kaggle Python bitmiş.',
+ p:'Modül 0 (temeller) için eğitmenim ol. Hiçbir ön bilgi varsayma. Önce 6 soruluk teşhis yap (terminal, dosya türleri, veri tipleri, Python temel sözdizimi, SQLite, Git). Zayıf olanları sırayla, her birini 10 dakikalık mini ders + 1 uygulama ile işle. Sonunda CSV→Python→SQLite→GitHub üçlü testini adım adım yaptır ve hangi adımda takıldığımı not et.'},
+{id:1,t:'SQL Temelleri → Orta',h:'12-15 saat',g:'Sıfırdan: tek tablodan çok tabloya; mülakat ekranında ilk 10 dakikayı tereddütsüz geçmek.',
+ k:['Veritabanı, tablo, şema kavramları; SELECT/WHERE/ORDER/LIMIT, NULL mantığı (NULL = NULL false)','JOIN türleri; LEFT JOIN + WHERE x IS NULL (anti-join)','GROUP BY / HAVING / COUNT(DISTINCT); CASE WHEN ile koşullu toplama','Subquery vs. CTE; EXISTS vs. IN','Tarih fonksiyonları (SQLite strftime, T-SQL DATEPART, Postgres date_trunc) — lehçe farkları'],
+ n:'Sıfırdan başlayanlar için sıra: SQLBolt (2-3 gün) → Mode Basic → sandbox görev 1-3 → Mode Intermediate → sandbox 4-5. Her sorguya "grain nedir?" diye başla: sonuç tablosunun bir satırı neyi temsil ediyor? JOIN sonrası satır patlamasını (fan-out) COUNT ile kontrol et. HAVING aggregate sonrası, WHERE öncesi filtre. CASE WHEN içinde SUM, pivot mantığının temelidir: SUM(CASE WHEN approved=1 THEN 1 ELSE 0 END)/COUNT(*) = onay oranı.',
+ e:['SQLBolt tamamı, Mode Basic+Intermediate','Lab → SQL Sandbox görev 1-5','PostgreSQL Exercises: Basic + Joins','Kaggle Learn Intro to SQL'],
+ d:'Sandbox görev 1-5 "doğru"; 10 LeetCode easy çözülmüş; her birini 1 cümleyle İngilizce açıklayabiliyorsun.',
+ p:'Modül 1 (SQL temelleri→orta) için eğitmenim ol. Önce 5 soruluk teşhis quiz\'i yap (JOIN, GROUP BY/HAVING, NULL, CASE WHEN, subquery). Sonra zayıf çıkan konuları konteyner lojistiği örnekleriyle anlat ve bana 5 alıştırma ver; cevaplarımı tek tek değerlendir. Sonunda bir soruyu İngilizce ve numaralı adımlarla sesli anlatmamı iste ve yapıyı eleştir.'},
+{id:2,t:'İleri SQL (mülakat seviyesi)',h:'10-12 saat',g:'Window fonksiyonları, dedup, top-N per group, running total, sorgu performansı. DE/AE döngüsünün %85\'i burada.',
+ k:['ROW_NUMBER vs RANK vs DENSE_RANK (beraberlik davranışı)','LAG/LEAD, SUM() OVER (ORDER BY …) running total, moving average','PARTITION BY ile top-N per group; QUALIFY (Snowflake/BigQuery)','Dedup kalıbı: ROW_NUMBER() OVER (PARTITION BY key ORDER BY updated_at DESC) = 1','Self-join, anti-join, semi-join; gap &amp; island; sessionization','EXPLAIN / execution plan okuma; index, partition, predicate pushdown; neden yavaş?','SCD Type 2 sorgulama (valid_from/valid_to, current flag)'],
+ n:'Mülakatçı "RANK ile DENSE_RANK farkı ne?" diye sorduğunda cevap: RANK beraberlikten sonra sıra atlar (1,1,3), DENSE_RANK atlamaz (1,1,2), ROW_NUMBER hiç beraberlik vermez. "Sorgu yavaş" sorusunda önce tablo boyutlarını sor, sonra plan, sonra join sırası ve filtre seçiciliği. Dedup kalıbını ezbere yazabilmelisin.',
+ e:['Lab → SQL Sandbox görev 6-10','LeetCode SQL 50 medium bloğu','DataLemur ücretsiz window soruları'],
+ d:'Sandbox 6-10 doğru; LeetCode SQL 50 tamamı; 3 window sorusunu beyaz tahtada açıklayabiliyorsun.',
+ p:'Modül 2 (ileri SQL) için eğitmenim ol. Window fonksiyonları, dedup, top-N per group, LAG/LEAD, anti-join ve sorgu performansı konularında önce 5 soruluk teşhis yap. Zayıf konuları örnekle anlat, 6 mülakat tipi problem ver, çözümlerimi canlı mülakat gibi değerlendir ("neden bu yaklaşım, alternatif ne, büyük tabloda ne olur" diye sor).'},
+{id:3,t:'Veri Modelleme (Kimball)',h:'6-8 saat',g:'Star schema tasarlayabilmek, grain ve SCD\'yi açıklayabilmek. Power BI ve dbt modüllerinin ön koşulu.',
+ k:['OLTP normalizasyonu vs. analitik denormalizasyon','Fact / dimension; grain beyanı; additive, semi-additive, non-additive ölçüler','Surrogate key, conformed dimension, date dimension','SCD Type 1/2/3; Type 2 uygulaması','Snowflake schema ne zaman; bridge table; degenerate dimension','Modern varyantlar: One Big Table, Data Vault (tanım düzeyinde)'],
+ n:'Her modelleme sorusu dört adımla çözülür: ① iş süreci ② grain ③ dimension\'lar ④ fact\'ler. Örnek: "hasar raporu" süreci, grain = bir rapor satırı, dimension = tarih, depo, konteyner, müşteri, bileşen; fact = estimate_usd, approved_flag. Mülakatta bunu sesli ve sıralı söylemek yeterli.',
+ e:['Sandbox şemasını star schema\'ya çevir (fact_damage, fact_shipment, dim_*) — kağıt üzerinde','Kimball techniques sayfasından 10 tekniği 1\'er cümleyle özetle'],
+ d:'Bir iş süreci verildiğinde 5 dakikada star schema çizip grain ve SCD kararını gerekçelendiriyorsun.',
+ p:'Modül 3 (Kimball veri modelleme) için eğitmenim ol. Star schema, grain, fact/dimension türleri, SCD tipleri konusunu konteyner hasar/sevkiyat örneğiyle anlat. Sonra bana 3 modelleme vakası ver (biri e-ticaret, biri lojistik, biri SaaS abonelik); her vakada 4 adımlı yöntemle çözüm yazayım, sen mülakatçı gibi eleştir.'},
+{id:4,t:'Excel / Google Sheets (analist hızı)',h:'4-5 saat',g:'Take-home ve canlı case\'lerde Excel ile 15 dakikada özet çıkarabilmek.',
+ k:['PivotTable, slicer; XLOOKUP/INDEX-MATCH; SUMIFS/COUNTIFS','Power Query: kaynak bağlama, unpivot, merge, tip dönüşümü','Veri doğrulama, koşullu biçimlendirme, basit grafik seçimi','Sheets: QUERY(), ARRAYFORMULA, IMPORTRANGE'],
+ n:'Analistin Excel\'i formül değil, Power Query + Pivot\'tur. Ham veriyi Power Query ile temizle, pivotla özetle, grafik seç. Mülakatta "Excel\'de nasıl yapardın?" sorusunun cevabı pivot + lookup + koşullu toplama üçlüsüdür.',
+ e:['damage_reports CSV\'sini (Lab → Python sekmesinden üret) Power Query ile yükle, depo×ay pivotu ve onay oranı hesapla','Aynı analizi Sheets QUERY() ile tekrarla'],
+ d:'Ham CSV\'den 15 dakikada pivot + 2 grafik + 3 bulgu.',
+ p:'Modül 4 (Excel/Sheets) için eğitmenim ol. Power Query, PivotTable, XLOOKUP, SUMIFS ve Sheets QUERY() konularını analist take-home senaryosuyla işle: bana bir CSV yapısı tarif et, adım adım ne yapacağımı sor, çıktılarımı değerlendir.'},
+{id:5,t:'Power BI + DAX (PL-300 kapsamı)',h:'14-16 saat',g:'Star schema üzerine ölçü yazıp 3 sayfalık dashboard kurmak; PL-300 pratik sınavında ≥%70.',
+ k:['Power Query (M) ile hazırlık; ilişkiler, kardinalite, filtre yönü','Star schema zorunluluğu; date table; rol oynayan boyutlar','DAX: measure vs calculated column; CALCULATE, FILTER, ALL, context transition','Time intelligence: TOTALYTD, SAMEPERIODLASTYEAR, DATEADD','Görsel seçimi, drill-through, bookmark, RLS temelleri','Performans: VertiPaq, kardinalite azaltma, DirectQuery vs Import'],
+ n:'DAX\'ın %80\'i tek fikir: CALCULATE filtre bağlamını değiştirir. Onay oranı = DIVIDE([Approved Reports],[Total Reports]). Geçen yıla göre = CALCULATE([Toplam], SAMEPERIODLASTYEAR(Date[Date])). Calculated column satır bağlamında, measure filtre bağlamında çalışır; mülakatta bu ayrımı sorarlar.',
+ e:['Microsoft Learn PL-300 yolunun "Model" ve "Visualize" bölümleri','Sandbox verisiyle 3 sayfalı dashboard: Operasyon özeti, Hasar analizi, Müşteri görünümü','Microsoft Practice Assessment PL-300'],
+ d:'Dashboard yayınlanmış (Power BI Service ücretsiz hesap veya PDF/ekran görüntüsü GitHub\'da); pratik sınav ≥%70.',
+ p:'Modül 5 (Power BI + DAX) için eğitmenim ol. Star schema üzerinde ilişkiler, CALCULATE/FILTER/ALL, context transition, time intelligence ve dashboard tasarımını öğret. Bana 8 DAX ölçüsü yazdır (onay oranı, aylık navlun, YoY, depo başına ortalama tahmin vb.), hatalarımı açıkla; sonra dashboard tasarımımı PL-300 kriterleriyle değerlendir.'},
+{id:6,t:'Python + pandas (temizlik, EDA, otomasyon)',h:'16-18 saat',g:'Modül 0 Python temelinin üzerine: ham CSV\'den temiz analiz tablosuna; tekrar eden raporu script\'e çevirmek.',
+ k:['Python tekrarı: liste/sözlük, fonksiyon, hata yakalama, modül import (Modül 0 yetmediyse py4e 10-13)','DataFrame temelleri; read_csv parametreleri; dtype, tarih parse','Temizlik: eksik değer stratejisi, duplicate, string normalize, outlier','groupby/agg, pivot_table, merge (join türleri, fan-out kontrolü)','Tarih serileri: resample, rolling; kategori analizi','matplotlib/seaborn ile 5 temel grafik; grafik seçim kuralları','Script\'e dönüştürme: fonksiyon, argparse, logging; Jupyter → .py'],
+ n:'pandas merge sonrası her zaman len() karşılaştır; validate="one_to_many" parametresi fan-out\'u yakalar. groupby + agg sözlüğü SQL GROUP BY\'ın karşılığı; window = transform/rolling/shift. Mülakatta "pandas ile dedup" = sort_values + drop_duplicates(subset, keep="last").',
+ e:['Lab → Python alıştırmaları 1-6','Kaggle Learn: Pandas + Data Cleaning','Portfolyo #1: hasar raporu EDA notebook\'u (iş sorusu, temizlik, 5 grafik, 3 bulgu, öneri)'],
+ d:'Notebook GitHub\'da, README\'de iş sorusu ve bulgular var; 6 alıştırma beklenen çıktıyla eşleşiyor.',
+ p:'Modül 6 (Python/pandas) için eğitmenim ol. read_csv, temizlik, groupby/agg, merge, pivot_table, zaman serisi ve grafik seçimi konularını işle. Bana 6 pandas alıştırması ver (sandbox verisi gibi lojistik veri), kodumu gözden geçir, daha idiomatik yazımı göster. Sonunda EDA notebook\'umun yapısını ve README\'sini eleştir.'},
+{id:7,t:'İstatistik ve Deney Tasarımı',h:'8-10 saat',g:'Case turunda "bu fark anlamlı mı?" sorusuna sayıyla ve varsayımlarıyla cevap vermek.',
+ k:['Tanımlayıcı istatistik; dağılım şekli; ortalama vs medyan ne zaman','Örnekleme, standart hata, güven aralığı','Hipotez testi: t-test, ki-kare, p-değeri yorumu, etki büyüklüğü','A/B testi: metrik seçimi, güç analizi, örneklem büyüklüğü, peeking problemi, Simpson paradoksu','Korelasyon vs nedensellik; basit regresyon yorumu','Analist hataları: survivorship, seçim yanlılığı, çoklu karşılaştırma'],
+ n:'Case sorusunda şablon: ① metrik ve birim ② karşılaştırma grubu ③ varyans/örneklem yeterli mi ④ test seçimi ⑤ pratik anlamlılık. "p&lt;0,05 ama etki 0,1 puan" ise iş kararı değişmez; bunu söyleyebilmek seni ayırır.',
+ e:['Khan Academy: inference ünitesi','Sandbox: iki deponun onay oranı farkı için iki-oran z-testi hesapla (Python)','Udacity A/B Testing ilk 3 ders'],
+ d:'Bir A/B senaryosunu 5 adımlı şablonla 3 dakikada anlatıyorsun; Python\'da t-test ve iki-oran testi uyguluyorsun.',
+ p:'Modül 7 (istatistik ve deney) için eğitmenim ol. Güven aralığı, hipotez testi, A/B testi tasarımı, güç analizi ve yaygın yanlılıkları analist case\'i odağıyla öğret. Bana 4 case senaryosu ver (biri lojistik operasyon, biri ürün A/B), 5 adımlı şablonla cevaplayayım; cevaplarımı mülakatçı gibi sorgula.'},
+{id:8,t:'Veri Kalitesi, Gereksinim ve İş İletişimi',h:'6-8 saat',g:'Case turunu ve take-home sunumunu geçmek; metrik tanımını savunmak.',
+ k:['Gereksinim toplama: iş sorusu → analitik soru → veri sorusu','Metrik tanımı: numerator/denominator, zaman penceresi, istisnalar; metric tree','Veri kalitesi boyutları: tamlık, tutarlılık, güncellik, tekillik; kalite kontrol sorguları','Analiz anlatısı: durum → bulgu → etki → öneri → sonraki adım (so what)','Dashboard tasarım ilkeleri; yanlış grafik seçimi örnekleri','Async iletişim: analiz notu, README, PR açıklaması (remote iş için kritik)'],
+ n:'micro1 feedback\'indeki eksik burada kapanır: her cevap numaralı, her iddia bir sayı ve kaynakla, her bulgu bir öneriyle biter. Metrik tanımında "edge case" sor: iptal edilen sevkiyat navluna dahil mi? Onaylanmamış rapor hasar maliyetine girer mi? Bu soruları önce senin sorman beklenir.',
+ e:['Portfolyo #1 notebook\'una 1 sayfalık "analiz notu" yaz (İngilizce)','Sandbox verisi için 10 kalite kontrol sorgusu yaz (negatif navlun, arrive&lt;depart, yetim konteyner…)','Lab → Mock mülakat: case soruları'],
+ d:'1 sayfalık analiz notu + 10 kalite sorgusu GitHub\'da; bir case\'i 5 dakikada İngilizce sunuyorsun.',
+ p:'Modül 8 (veri kalitesi ve iş iletişimi) için eğitmenim ol. Gereksinim toplama, metrik tanımı, kalite kontrol sorguları ve "so what" anlatı yapısını öğret. Bana 3 belirsiz iş sorusu ver, her birini analitik soruya ve metrik tanımına çevireyim; sonra bir bulgu setini 5 cümlelik yönetici özetine dönüştüreyim, sen yapıyı ve spesifikliği puanla.'},
+{id:9,t:'Git, GitHub ve Portfolyo Düzeni',h:'4-5 saat',g:'İşe alımcının 47 saniyede anlayacağı bir repo.',
+ k:['git init/add/commit/branch/merge; .gitignore; anlamlı commit mesajı','README şablonu: problem, veri, yöntem, bulgu, nasıl çalıştırılır, ekran görüntüsü','Repo yapısı: data/ (örnek), notebooks/, src/, sql/, dashboards/','GitHub Pages veya Tableau Public ile görsel çıktı','LinkedIn başlığı ve "Featured" bölümüne proje ekleme'],
+ n:'Üç proje, üç farklı yetkinlik: ① analiz (SQL+pandas+not) ② dashboard (Power BI) ③ pipeline (dbt+Airflow, hafta 14-16). Her README\'nin ilk ekranında iş sorusu ve bir görsel olsun. Klişe veri seti kullanma; anonimleştirilmiş kendi domain verin altın değerinde.',
+ e:['Portfolyo #1 ve #2\'yi şablona göre düzenle','Profil README\'si'],
+ d:'2 repo yayınlandı, README şablona uygun, LinkedIn güncel.',
+ p:'Modül 9 (Git/GitHub/portfolyo) için eğitmenim ol. Git temel akışını kısaca tekrarla, sonra README şablonunu ve repo yapısını öğret. Ben repo linkimi/README metnimi paylaşayım, sen işe alımcı gözüyle 47 saniyelik tarama yapıp ne gördüğünü ve neyin eksik olduğunu söyle.'},
+{id:10,t:'Modern Data Stack: dbt + BigQuery',h:'12-14 saat',g:'Analytics Engineer giriş seti: kaynak → staging → mart modelleri, test, dokümantasyon, Git.',
+ k:['BigQuery Sandbox kurulumu; veri yükleme; partition/cluster kavramı','dbt Core/Cloud kurulumu; project yapısı; sources, staging, intermediate, marts','ref(), Jinja, macros; incremental model; snapshots (SCD2)','Tests: unique, not_null, accepted_values, relationships; custom test','Docs ve lineage; exposures; CI düşüncesi','Semantic layer / metrics kavramı (tanım düzeyinde)'],
+ n:'dbt, SQL\'e yazılım disiplini getirir: her model bir SELECT, her modelin testi var, her şey Git\'te. Modelleme sorusu Kimball\'dan gelir (Modül 3), dbt sadece uygulama aracıdır. Mülakatta "dbt run ile dbt build farkı", "incremental nasıl çalışır", "snapshot neden" sorulur.',
+ e:['dbt Fundamentals (rozet)','Sandbox verisini BigQuery\'ye yükle, dbt ile fact_damage + dim_depot/dim_container/dim_date kur, 8 test, docs üret','Kaggle Advanced SQL (BigQuery)'],
+ d:'dbt rozeti alındı; repo\'da çalışan dbt projesi, docs ekran görüntüsü ve lineage grafiği var.',
+ p:'Modül 10 (dbt + BigQuery) için eğitmenim ol. BigQuery Sandbox kurulumundan başlayıp dbt project yapısı, sources/staging/marts, ref, tests, snapshots ve docs konularını adım adım yaptır. Hatalarımı (dbt log çıktılarını paylaşacağım) ayıkla. Sonunda "dbt run vs build", "incremental", "snapshot" mülakat sorularını sor.'},
+{id:11,t:'Orkestrasyon ve Pipeline Mühendisliği',h:'12-14 saat',g:'Airflow DAG\'ı ile günlük çalışan, idempotent, izlenen bir ETL. Data Engineer kapısının anahtarı.',
+ k:['Docker temelleri; docker compose ile Airflow/Postgres ayağa kaldırma','DAG, task, operator, sensor; schedule, catchup, backfill','Idempotency: partition overwrite, MERGE/upsert, late-arriving data','Python ETL: API/CSV ingestion, şema doğrulama, retry, logging','Data quality gate (Great Expectations / dbt test) ve alerting','Batch vs streaming (Kafka) kavramsal; Spark\'ın yeri (tanım düzeyinde)'],
+ n:'System design sorusunun iskeleti: kaynak → ingestion (batch/stream) → raw/bronze → transform (dbt/Spark) → mart → serving; her katmanda "hata olursa ne olur, tekrar çalıştırırsam çift yazar mı, geç gelen veri?" sorularına cevabın hazır olmalı. Idempotent demek: aynı gün için iki kez çalıştır, sonuç aynı.',
+ e:['DE Zoomcamp modül 1-2 (Docker, orkestrasyon) + modül 4 (dbt)','Airflow 101 (Astronomer)','Capstone: günlük DAG → CSV/API ingestion → BigQuery raw → dbt build → kalite testi → Power BI yenileme'],
+ d:'DAG en az 7 gün başarılı çalıştı; README\'de mimari diyagram ve "neden idempotent" açıklaması var.',
+ p:'Modül 11 (Airflow ve pipeline mühendisliği) için eğitmenim ol. Docker compose ile Airflow kurulumunu, DAG yazımını, idempotency kalıplarını, retry/alerting ve kalite gate\'ini adım adım yaptır. Sonra bana 2 system design sorusu sor (biri batch lojistik ETL, biri streaming tracking), cevabımı katman katman eleştir.'},
+{id:12,t:'Cloud, Sertifika Kararı ve İş Arama Sprinti',h:'10-12 saat + başvurular',g:'DP-900 (ve istersen PL-300) sınavı; 30 hedefli başvuru; 3 mock mülakat.',
+ k:['DP-900: ilişkisel/ilişkisel olmayan veri, analitik iş yükleri, Azure veri servisleri','PL-300 pratik sınavı ve sınav kaydı (hedef ilanlar Microsoft ekosistemiyse)','İlan okuma: required vs preferred; stack eşleştirme; özgeçmiş uyarlama','Remote board\'lar, EOR/contractor sözleşme temelleri, saat dilimi teklifi','Mülakat günlüğü: her tur sonrası 3 madde öğrenim'],
+ n:'Sertifika sınavına girmeden önce resmi pratik sınavda iki kez ≥%80 al. Başvuruda yalnızca <b>bu programda kanıtladığın</b> becerileri yaz: her CV satırının karşılığı bir portfolyo projesi, bir rozet/sertifika veya lab\'da geçilmiş bir görev olmalı. Kanıtı olmayan beceri CV\'ye girmez; canlı SQL turunda ortaya çıkar. Reddedilen her mülakattan micro1 gibi yazılı feedback iste; lab\'ın mock sorularını o feedback\'e göre güncelle.',
+ e:['Microsoft Learn DP-900 yolu + practice assessment','Lab → Mock mülakat tamamı, benimle 3 canlı mock','30 başvuru (haftada 5-10), takip tablosu'],
+ d:'DP-900 geçildi; 3 portfolyo projesi yayında; en az 3 ilk-tur mülakat alındı.',
+ p:'Modül 12 (sertifika ve iş arama) için koçum ol. Önce DP-900 için 20 soruluk deneme yap ve zayıf alanları çalıştır. Sonra paylaşacağım 3 ilanı required/preferred olarak ayrıştır, her biri için CV\'mde hangi satırların öne çıkacağını ve hangi portfolyo projesini bağlayacağımı söyle. Son olarak 45 dakikalık canlı mock mülakat yap: 2 SQL, 1 case, 1 modelleme, 2 davranışsal.'}
+];
+(function(){const el=document.getElementById('modules');const done=S.get('mods',{});el.innerHTML=MODULES.map(m=>`<details class="mod" id="mod${m.id}"><summary><label class="chk" style="display:inline-flex;margin:0"><input type="checkbox" data-mod="${m.id}" ${done[m.id]?'checked':''}> </label> <b>Modül ${m.id}: ${m.t}</b> <span class="pill">${m.h}</span></summary><div class="body">
+<p><b>Hedef:</b> ${m.g}</p>
+<h4>Konular</h4><ul>${m.k.map(x=>`<li>${x}</li>`).join('')}</ul>
+<h4>Ders notu özeti</h4><p>${m.n}</p>
+<h4>Uygulama</h4><ul>${m.e.map(x=>`<li>${x}</li>`).join('')}</ul>
+<p><b>"Bitirdim" kriteri:</b> ${m.d}</p>
+<h4>Claude ile çalış <button class="btn sm sec copy" data-copy="${m.id}">Promptu kopyala</button></h4><pre id="pr${m.id}">${m.p}</pre>
+</div></details>`).join('');
+el.addEventListener('change',e=>{if(e.target.dataset.mod){const d=S.get('mods',{});d[e.target.dataset.mod]=e.target.checked;S.set('mods',d);updProgress()}});
+el.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;e.preventDefault();copyText(document.getElementById('pr'+b.dataset.copy).textContent,b)});
+// prompts tab
+document.getElementById('prompts').innerHTML=MODULES.map(m=>`<details><summary>Modül ${m.id}: ${m.t} <button class="btn sm sec copy" data-copy2="${m.id}">Kopyala</button></summary><pre>${m.p}</pre></details>`).join('')+`<details><summary>Genel: haftalık ilerleme değerlendirmesi <button class="btn sm sec copy" data-copy2="w">Kopyala</button></summary><pre id="prw">Bu hafta Veri Kariyeri Hazırlık Merkezi programında Hafta N'deydim. Yaptıklarım: [liste]. Zorlandığım yer: [..]. Lütfen (1) 5 soruluk hızlı kontrol quiz'i yap, (2) zayıf noktayı 10 dakikalık mini dersle kapat, (3) gelecek hafta için programdaki planı benim hızıma göre revize et, (4) bu haftanın konusunu İngilizce 3 dakikada anlatmamı iste ve yapı/spesifiklik açısından puanla.</pre></details>`;
+document.getElementById('prompts').addEventListener('click',e=>{const b=e.target.closest('[data-copy2]');if(!b)return;e.preventDefault();const id=b.dataset.copy2;const t=id==='w'?document.getElementById('prw').textContent:MODULES.find(m=>m.id==id).p;copyText(t,b)});
+})();
+function copyText(t,b){const ok=()=>{const o=b.textContent;b.textContent='Kopyalandı';setTimeout(()=>b.textContent=o,1200)};try{navigator.clipboard.writeText(t).then(ok,()=>fallback())}catch(e){fallback()}function fallback(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}}
+
+/* ---------- LAB switching ---------- */
+document.querySelectorAll('#v-lab [data-l]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#v-lab [data-l]').forEach(x=>x.classList.toggle('sec',x!==b));document.querySelectorAll('.labv').forEach(x=>x.classList.toggle('hidden',x.id!=='l-'+b.dataset.l))});
+
+/* ---------- DIAGNOSTICS ---------- */
+const DIAG=[
+ {m:0,t:'Modül 0 — Temeller',q:[
+  {q:'Terminal: PowerShell\'de masaüstündeki <code>veri</code> klasörüne girip dosyaları listelemek için hangi iki komutu yazarsın?',a:'cd Desktop\\veri (veya cd ~\\Desktop\\veri) ve ardından ls (PowerShell\'de dir ve Get-ChildItem de aynı işi yapar).'},
+  {q:'Dosya türleri: <code>hasar.csv</code>, <code>hasar.xlsx</code>, <code>hasar.json</code> — hangileri düz metin, hangisi değil? Düz metin olmayanı Not Defteri\'nde açsan ne görürsün?',a:'csv ve json düz metindir. xlsx düz metin değildir; sıkıştırılmış (zip) XML paketidir. Not Defteri\'nde açınca anlamsız karakterler görürsün. csv virgül/noktalı virgülle ayrılmış satırlar, json süslü parantezli anahtar-değer yapısıdır.'},
+  {q:'Veri tipleri: <code>2026-11-17</code>, <code>1250.50</code>, <code>TCKU123456</code>, <code>1</code>, boş hücre — her birine tip ver. <code>1</code> için kaç farklı doğru cevap olabilir?',a:'2026-11-17 → tarih (date). 1250.50 → ondalık sayı (float/decimal). TCKU123456 → metin (string). Boş hücre → NULL (değer yok; sıfır veya boş metin değil). 1 → bağlama göre tam sayı (integer), boolean (evet/hayır) ya da metin (kod) olabilir; en az 3 doğru cevap. Tip, değere değil sütunun anlamına göre belirlenir.'},
+  {q:'Tablo mantığı: sütunlar <code>rapor_no, konteyner_no, tarih, parça, tutar</code>; aynı konteyner üç kez görünüyor. Bir satır neyi temsil eder? <code>rapor_no</code> mu <code>konteyner_no</code> mu anahtar olabilir, neden?',a:'Bir satır = bir hasar raporu (bir konteynerin belirli bir tarihteki bir hasar kaydı). Anahtar rapor_no olabilir, çünkü her satırda tektir. konteyner_no tekrar ettiği için bu tabloda anahtar olamaz; ayrı bir konteyner tablosunda anahtar olur ve burada ona bağlanan "yabancı anahtar" olur.'},
+  {q:'Python: çalıştırmadan, okuyarak — bu kod ne yazdırır?',c:'tutarlar = [1200, 350, 980]\ntoplam = 0\nfor t in tutarlar:\n    if t > 500:\n        toplam = toplam + t\nprint(toplam)',a:'2180. Döngü üç değeri sırayla gezer; 500\'den büyük olanlar (1200 ve 980) toplanır, 350 atlanır.'},
+  {q:'Git: <code>git add</code>, <code>git commit</code>, <code>git push</code> sırasıyla ne yapar (birer cümle)? Daha önce GitHub\'a dosya gönderdin mi?',a:'add: değişiklikleri bir sonraki kayda dahil edilecekler listesine (staging) koyar. commit: o listeyi mesajla birlikte yerel geçmişe kaydeder. push: yerel kayıtları uzak depoya (GitHub) gönderir.'},
+  {q:'Kurulum: bilgisayarında Python kurulu mu? VS Code var mı? (evet / hayır / bilmiyorum)',a:'Kontrol: PowerShell\'de python --version ve code --version yaz. Sürüm numarası dönüyorsa kurulu.'}
+ ]},
+ {m:1,t:'Modül 1 — SQL temelleri',q:[
+  {q:'<code>WHERE</code> ile <code>HAVING</code> farkı nedir? Birer örnek yaz.',a:'WHERE satırları gruplamadan önce filtreler; HAVING gruplanmış sonuçları (aggregate) filtreler. WHERE status <> \'cancelled\' / HAVING COUNT(*) > 5.'},
+  {q:'<code>LEFT JOIN</code> ile <code>INNER JOIN</code> arasındaki fark ne? Müşteri-konteyner örneğinde hangisi "konteyneri olmayan müşteriyi de göster"?',a:'INNER yalnızca eşleşen satırları döndürür; LEFT sol tablonun tüm satırlarını, eşleşme yoksa sağ sütunları NULL ile döndürür. Konteyneri olmayan müşteriyi görmek için LEFT JOIN.'},
+  {q:'<code>NULL = NULL</code> ifadesi doğru mu? NULL kontrolü nasıl yapılır?',a:'Hayır, sonuç bilinmeyendir (true değildir). IS NULL / IS NOT NULL kullanılır.'},
+  {q:'Depo başına onay oranını (0-1) tek sorguda nasıl hesaplarsın? Sadece yaklaşımı yaz.',a:'Koşullu toplama: SUM(CASE WHEN approved=1 THEN 1 ELSE 0 END) * 1.0 / COUNT(*), GROUP BY depo. 1.0 ile çarpmak tam sayı bölmesini engeller.'},
+  {q:'Bu sorgu ne döndürür, neden yanlış olabilir? <code>SELECT depot, COUNT(*) FROM damage_reports;</code>',a:'GROUP BY yok. Çoğu veritabanı hata verir; SQLite/MySQL tek satır döndürür ve depot için rastgele bir değer seçer. GROUP BY depot gerekir.'}
+ ]},
+ {m:2,t:'Modül 2 — İleri SQL',q:[
+  {q:'Değerler 100, 100, 90 için ROW_NUMBER, RANK, DENSE_RANK ne verir?',a:'ROW_NUMBER 1,2,3 · RANK 1,1,3 · DENSE_RANK 1,1,2.'},
+  {q:'Her konteynerin en son raporunu almak için kullandığın kalıbı yaz.',a:'ROW_NUMBER() OVER (PARTITION BY container_id ORDER BY report_date DESC, report_id DESC) AS rn, sonra WHERE rn = 1 (CTE içinde).'},
+  {q:'<code>LAG</code> ne yapar? Aylık navlun farkı için nasıl kullanılır?',a:'Aynı pencerede önceki satırın değerini getirir. freight - LAG(freight) OVER (ORDER BY ym).'},
+  {q:'Hiç raporu olmayan konteynerleri bulmanın iki yolu?',a:'LEFT JOIN damage_reports … WHERE r.report_id IS NULL, veya WHERE NOT EXISTS (SELECT 1 FROM damage_reports r WHERE r.container_id = c.container_id).'},
+  {q:'"Bu sorgu yavaş" dendiğinde ilk üç adımın?',a:'1) Tablo boyutları ve motor; 2) execution plan (filtre partition/index\'e iniyor mu); 3) join sırası ve filtre seçiciliği; sonra index/partition/pre-aggregate.'}
+ ]}
+];
+(function(){const sel=document.getElementById('dmod'),box=document.getElementById('diag');DIAG.forEach((d,i)=>{const o=document.createElement('option');o.value=i;o.textContent=d.t;sel.appendChild(o)});
+function render(){const d=DIAG[sel.value];const ans=S.get('diag'+d.m,{});box.innerHTML=d.q.map((x,i)=>`<div class="q"><b>${i+1}.</b> ${x.q}${x.c?`<pre>${x.c}</pre>`:''}<textarea data-i="${i}" placeholder="Cevabın…" style="min-height:70px;margin-top:6px">${ans[i]||''}</textarea><div style="margin-top:6px"><button class="btn sm sec" data-show="${i}">Model cevabı göster</button><div class="exp" id="dexp${i}" style="display:none;margin-top:6px"><b>Model cevap:</b> ${x.a}</div></div></div>`).join('')}
+box.addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const d=DIAG[sel.value];const a=S.get('diag'+d.m,{});a[e.target.dataset.i]=e.target.value;S.set('diag'+d.m,a)});
+box.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(!b)return;const el=document.getElementById('dexp'+b.dataset.show);el.style.display=el.style.display==='none'?'block':'none'});
+sel.onchange=render;render();
+document.getElementById('dcopy').onclick=e=>{const d=DIAG[sel.value];const a=S.get('diag'+d.m,{});const txt=`${d.t} — teşhis cevaplarım\n`+d.q.map((x,i)=>`${i+1}) ${(a[i]||'(boş)').trim()}`).join('\n')+`\n\nLütfen değerlendir: her soruya doğru/eksik/yanlış ver, zayıf konular için mini ders + 1 uygulama ile devam et.`;copyText(txt,e.target)};
+document.getElementById('dclear').onclick=()=>{const d=DIAG[sel.value];S.set('diag'+d.m,{});render()}})();
+
+/* ---------- SQL SANDBOX ---------- */
+let db=null;
+const TASKS=[
+ {t:'1. Ülke bazında depo sayısı',d:'Her ülke için depo sayısını listele. Sütunlar: country, depot_count. Çok depolu ülke en üstte.',s:`SELECT country, COUNT(*) AS depot_count FROM depots GROUP BY country ORDER BY depot_count DESC, country;`},
+ {t:'2. 2025 sevkiyat sayısı ve toplam navlun',d:'2025 yılında kalkan, iptal edilmemiş sevkiyatların sayısı ve toplam navlunu. Sütunlar: shipment_count, total_freight.',s:`SELECT COUNT(*) AS shipment_count, SUM(freight_usd) AS total_freight FROM shipments WHERE depart_date >= '2025-01-01' AND depart_date < '2026-01-01' AND status <> 'cancelled';`},
+ {t:'3. Müşteri başına konteyner sayısı (JOIN)',d:'Her müşteri için sahip olduğu konteyner sayısı; konteyneri olmayan müşteriler 0 ile görünsün. Sütunlar: name, segment, container_count.',s:`SELECT c.name, c.segment, COUNT(k.container_id) AS container_count FROM customers c LEFT JOIN containers k ON k.owner_customer_id = c.customer_id GROUP BY c.customer_id, c.name, c.segment ORDER BY container_count DESC, c.name;`},
+ {t:'4. Depo bazında onaylı hasar tahmini',d:'Onaylanmış (approved=1) raporlarda depo adına göre toplam estimate_usd. Sütunlar: depot, approved_total. Büyükten küçüğe.',s:`SELECT d.name AS depot, SUM(r.estimate_usd) AS approved_total FROM damage_reports r JOIN depots d ON d.depot_id = r.depot_id WHERE r.approved = 1 GROUP BY d.depot_id, d.name ORDER BY approved_total DESC, depot;`},
+ {t:'5. Hiç hasar raporu olmayan konteynerler (anti-join)',d:'damage_reports tablosunda hiç görünmeyen konteynerleri listele. Sütunlar: container_id, iso_type, year_built.',s:`SELECT k.container_id, k.iso_type, k.year_built FROM containers k LEFT JOIN damage_reports r ON r.container_id = k.container_id WHERE r.report_id IS NULL ORDER BY k.container_id;`},
+ {t:'6. Her konteynerin son hasar raporu (ROW_NUMBER)',d:'Her konteyner için en güncel raporu getir (aynı tarihte birden fazlaysa report_id büyük olan). Sütunlar: container_id, report_date, component, estimate_usd.',s:`WITH r AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY container_id ORDER BY report_date DESC, report_id DESC) AS rn FROM damage_reports) SELECT container_id, report_date, component, estimate_usd FROM r WHERE rn = 1 ORDER BY container_id;`},
+ {t:'7. Aylık navlun ve önceki aya göre fark (LAG)',d:'İptal edilmemiş sevkiyatlar için ay (YYYY-MM, depart_date) bazında toplam navlun ve önceki aya göre fark. Sütunlar: ym, freight, diff_prev (ilk ay için NULL).',s:`WITH m AS (SELECT strftime('%Y-%m', depart_date) AS ym, SUM(freight_usd) AS freight FROM shipments WHERE status <> 'cancelled' GROUP BY ym) SELECT ym, freight, freight - LAG(freight) OVER (ORDER BY ym) AS diff_prev FROM m ORDER BY ym;`},
+ {t:'8. Ortalamanın üzerindeki raporlar (CTE / subquery)',d:'estimate_usd değeri tüm raporların ortalamasının üzerinde olan raporlar. Sütunlar: report_id, container_id, estimate_usd. Büyükten küçüğe.',s:`SELECT report_id, container_id, estimate_usd FROM damage_reports WHERE estimate_usd > (SELECT AVG(estimate_usd) FROM damage_reports) ORDER BY estimate_usd DESC, report_id;`},
+ {t:'9. Depo başına onay oranı (koşullu toplama)',d:'Her depo için rapor sayısı ve onay oranı (0-1 arası, 2 ondalık). Sütunlar: depot, reports, approval_rate. Oran büyükten küçüğe.',s:`SELECT d.name AS depot, COUNT(*) AS reports, ROUND(1.0 * SUM(CASE WHEN r.approved = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) AS approval_rate FROM damage_reports r JOIN depots d ON d.depot_id = r.depot_id GROUP BY d.depot_id, d.name ORDER BY approval_rate DESC, depot;`},
+ {t:'10. Her depoda en pahalı 2 rapor (top-N per group)',d:'Her depo için estimate_usd en yüksek 2 rapor (beraberlikte DENSE_RANK, yani 2\'den fazla satır dönebilir). Sütunlar: depot, report_id, estimate_usd.',s:`WITH x AS (SELECT d.name AS depot, r.report_id, r.estimate_usd, DENSE_RANK() OVER (PARTITION BY r.depot_id ORDER BY r.estimate_usd DESC) AS rk FROM damage_reports r JOIN depots d ON d.depot_id = r.depot_id) SELECT depot, report_id, estimate_usd FROM x WHERE rk <= 2 ORDER BY depot, estimate_usd DESC, report_id;`},
+ {t:'Serbest çalışma',d:'İstediğin sorguyu yaz. Kontrol yok.',s:null}
+];
+function rng(seed){let s=seed;return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+function seedDB(){const r=rng(42);const q=[];
+q.push(`CREATE TABLE depots(depot_id INTEGER PRIMARY KEY,name TEXT,country TEXT,city TEXT);`);
+const dep=[['Ambarli Depot','TR','Istanbul'],['Mersin Depot','TR','Mersin'],['Izmir Alsancak','TR','Izmir'],['Rotterdam Waalhaven','NL','Rotterdam'],['Hamburg Altenwerder','DE','Hamburg'],['Conakry Off-dock','GN','Conakry'],['Jebel Ali Depot','AE','Dubai'],['Piraeus Depot','GR','Piraeus']];
+dep.forEach((d,i)=>q.push(`INSERT INTO depots VALUES(${i+1},'${d[0]}','${d[1]}','${d[2]}');`));
+q.push(`CREATE TABLE customers(customer_id INTEGER PRIMARY KEY,name TEXT,segment TEXT);`);
+const cus=[['Textainer','Leasing'],['Triton','Leasing'],['Arkas Line','Shipping Line'],['Maersk','Shipping Line'],['Kuehne+Nagel','Forwarder'],['DSV','Forwarder'],['Seaco','Leasing']];
+cus.forEach((c,i)=>q.push(`INSERT INTO customers VALUES(${i+1},'${c[0]}','${c[1]}');`));
+q.push(`CREATE TABLE containers(container_id TEXT PRIMARY KEY,iso_type TEXT,size_ft INTEGER,year_built INTEGER,owner_customer_id INTEGER);`);
+const iso=[['22G1',20],['42G1',40],['45G1',40],['45R1',40],['22R1',20],['42U1',40]];const pfx=['TCKU','TRHU','ARKU','MSKU','SEGU','CAIU'];const cont=[];
+for(let i=0;i<24;i++){const t=iso[Math.floor(r()*iso.length)];const id=pfx[i%pfx.length]+String(100000+Math.floor(r()*899999));cont.push(id);const own=i<22?1+Math.floor(r()*6):7;q.push(`INSERT INTO containers VALUES('${id}','${t[0]}',${t[1]},${2008+Math.floor(r()*17)},${own});`)}
+q.push(`CREATE TABLE shipments(shipment_id INTEGER PRIMARY KEY,container_id TEXT,origin_depot_id INTEGER,dest_depot_id INTEGER,depart_date TEXT,arrive_date TEXT,status TEXT,freight_usd REAL);`);
+const st=['delivered','delivered','delivered','delivered','in_transit','cancelled'];
+for(let i=1;i<=48;i++){const c=cont[Math.floor(r()*cont.length)];let o=1+Math.floor(r()*8),d=1+Math.floor(r()*8);if(d===o)d=(d%8)+1;const y=2024+Math.floor(r()*3);const m=1+Math.floor(r()*12);const dd=1+Math.floor(r()*27);const dep=`${y}-${String(m).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;const dur=5+Math.floor(r()*25);const ad=new Date(dep+'T00:00:00Z');ad.setUTCDate(ad.getUTCDate()+dur);const s=st[Math.floor(r()*st.length)];const arr=s==='in_transit'?'NULL':`'${ad.toISOString().slice(0,10)}'`;q.push(`INSERT INTO shipments VALUES(${i},'${c}',${o},${d},'${dep}',${arr},'${s}',${(800+Math.round(r()*3400)).toFixed(0)});`)}
+q.push(`CREATE TABLE damage_reports(report_id INTEGER PRIMARY KEY,container_id TEXT,depot_id INTEGER,report_date TEXT,component TEXT,damage_code TEXT,estimate_usd REAL,approved INTEGER);`);
+const comp=[['door','DT'],['floor','FL'],['roof','RF'],['side panel','SP'],['corner post','CP'],['understructure','US']];
+for(let i=1;i<=36;i++){const c=cont[Math.floor(r()*20)];const cp=comp[Math.floor(r()*comp.length)];const y=2024+Math.floor(r()*3);const m=1+Math.floor(r()*12);const dd=1+Math.floor(r()*27);q.push(`INSERT INTO damage_reports VALUES(${i},'${c}',${1+Math.floor(r()*8)},'${y}-${String(m).padStart(2,'0')}-${String(dd).padStart(2,'0')}','${cp[0]}','${cp[1]}${1+Math.floor(r()*3)}',${(120+Math.round(r()*2800)).toFixed(0)},${r()<0.72?1:0});`)}
+return q.join('\n')}
+function runSQL(sql){const res=db.exec(sql);return res.length?res[res.length-1]:{columns:[],values:[]}}
+function renderRes(res,el){if(!res.columns.length){el.innerHTML='<p class="small" style="padding:8px">Sonuç yok (komut çalıştı).</p>';return}el.innerHTML='<table><thead><tr>'+res.columns.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+res.values.slice(0,500).map(r=>'<tr>'+r.map(v=>`<td>${v===null?'<i class="small">NULL</i>':v}</td>`).join('')+'</tr>').join('')+'</tbody></table>'+(res.values.length>500?'<p class="small">İlk 500 satır gösterildi.</p>':'')}
+function norm(res){const idx=res.columns.map((c,i)=>i);const rows=res.values.map(r=>r.map(v=>typeof v==='number'?Math.round(v*100)/100:v));rows.sort((a,b)=>JSON.stringify(a)<JSON.stringify(b)?-1:1);return JSON.stringify({c:res.columns.map(c=>c.toLowerCase()),r:rows})}
+const taskSel=document.getElementById('task'),taskDesc=document.getElementById('taskdesc'),sqlin=document.getElementById('sqlin'),sqlout=document.getElementById('sqlout'),sqlmsg=document.getElementById('sqlmsg'),solbox=document.getElementById('solbox');
+TASKS.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t.t+(S.get('sqldone',{})[i]?' ✓':'');taskSel.appendChild(o)});
+function loadTask(){const t=TASKS[taskSel.value];taskDesc.innerHTML='<b>Görev:</b> '+t.d;solbox.classList.add('hidden');sqlmsg.textContent='';document.getElementById('check').disabled=!t.s}
+taskSel.onchange=loadTask;loadTask();
+document.getElementById('showsol').onclick=()=>{const t=TASKS[taskSel.value];if(!t.s){sqlmsg.textContent='Bu görevde çözüm yok.';return}solbox.textContent=t.s;solbox.classList.toggle('hidden')};
+document.getElementById('run').onclick=()=>{if(!db)return;try{const res=runSQL(sqlin.value);renderRes(res,sqlout);sqlmsg.textContent=res.values.length+' satır';}catch(e){sqlout.innerHTML='';sqlmsg.textContent='Hata: '+e.message}};
+document.getElementById('check').onclick=()=>{if(!db)return;const t=TASKS[taskSel.value];try{const mine=runSQL(sqlin.value);renderRes(mine,sqlout);const ref=runSQL(t.s);const okCols=norm(mine).split('"r"')[0]===norm(ref).split('"r"')[0];const okRows=JSON.stringify(JSON.parse(norm(mine)).r)===JSON.stringify(JSON.parse(norm(ref)).r);if(okCols&&okRows){sqlmsg.innerHTML='<b style="color:var(--acc2)">Doğru.</b> Satır sırası bağımsız karşılaştırıldı.';const d=S.get('sqldone',{});d[taskSel.value]=1;S.set('sqldone',d);taskSel.options[taskSel.value].textContent=t.t+' ✓';updProgress()}else if(okRows&&!okCols){sqlmsg.innerHTML='<b style="color:var(--warn)">Veri doğru, sütun adları/sırası farklı.</b> Görevdeki sütun adlarını kullan.'}else{sqlmsg.innerHTML='<b style="color:var(--bad)">Eşleşmedi.</b> Beklenen: '+ref.values.length+' satır, senin: '+mine.values.length+' satır. Grain, filtre ve NULL mantığını kontrol et.'}}catch(e){sqlmsg.textContent='Hata: '+e.message}};
+(function initDB(){const st=document.getElementById('sqlstatus');try{if(typeof initSqlJs!=='function')throw new Error('sql.js yüklenemedi');initSqlJs().then(SQL=>{db=new SQL.Database();db.run(seedDB());st.className='note ok';st.innerHTML='SQL motoru hazır. 8 depo · 7 müşteri · 24 konteyner · 48 sevkiyat · 36 hasar raporu.';}).catch(e=>{st.className='note bad';st.textContent='SQL motoru başlatılamadı: '+e.message+'. Sorguları SQLite/DB Fiddle üzerinde çalıştırabilirsin; görevler ve çözümler yine kullanılabilir.'})}catch(e){st.className='note bad';st.textContent='SQL motoru yüklenemedi (ağ/CSP). Görevler ve çözümler yine kullanılabilir.'}})();
+// CSV export
+function toCSV(table){const res=runSQL('SELECT * FROM '+table);return [res.columns.join(',')].concat(res.values.map(r=>r.map(v=>v===null?'':(''+v).includes(',')?'"'+v+'"':v).join(','))).join('\n')}
+document.getElementById('csvbtn').onclick=()=>{if(db)document.getElementById('csvout').value=toCSV('damage_reports')};
+document.getElementById('csvbtn2').onclick=()=>{if(db)document.getElementById('csvout').value=toCSV('shipments')};
+
+/* ---------- QUIZ ---------- */
+const QUIZ=[
+ {c:'SQL',q:'LEFT JOIN sonrası WHERE b.id IS NULL ne yapar?',o:['Inner join ile aynı sonucu verir','Sol tabloda olup sağda eşleşmeyen satırları döndürür (anti-join)','Sağ tabloda olup solda olmayanları döndürür','Her iki tabloda da NULL id olanları döndürür'],a:1,e:'Anti-join kalıbı. Eşleşmeyen satırlarda sağ tablo sütunları NULL gelir; filtre onları yakalar. NOT EXISTS aynı işi yapar ve NULL güvenlidir.'},
+ {c:'SQL',q:'Değerler 100,100,90 için RANK ve DENSE_RANK sırasıyla ne verir?',o:['1,1,2 ve 1,1,3','1,1,3 ve 1,1,2','1,2,3 ve 1,2,3','1,1,2 ve 1,2,3'],a:1,e:'RANK beraberlikten sonra atlar (1,1,3); DENSE_RANK atlamaz (1,1,2); ROW_NUMBER beraberlik vermez (1,2,3).'},
+ {c:'SQL',q:'HAVING ile WHERE farkı nedir?',o:['Aynıdır','WHERE gruplamadan önce satırları, HAVING gruplamadan sonra grupları filtreler','HAVING daha hızlıdır','WHERE sadece sayısal sütunlarda çalışır'],a:1,e:'HAVING aggregate sonuçlarına uygulanır: HAVING COUNT(*) > 5.'},
+ {c:'SQL',q:'Aynı anahtar için en güncel satırı tutmak (dedup) için standart kalıp hangisi?',o:['SELECT DISTINCT key','GROUP BY key ile MAX(*)','ROW_NUMBER() OVER (PARTITION BY key ORDER BY updated_at DESC) = 1','ORDER BY updated_at DESC LIMIT 1'],a:2,e:'Window + PARTITION BY, grup başına tam satırı korur. GROUP BY ile diğer sütunlar güvenle alınamaz.'},
+ {c:'SQL',q:'"Sorgu yavaş" dendiğinde ilk yapılacak?',o:['Hemen index eklemek','Tablo boyutlarını sormak ve execution plan\'a bakmak','Sorguyu Python\'a taşımak','DISTINCT eklemek'],a:1,e:'Mülakatçılar tahmin etmeden önce boyut/plan sormanı bekler. Sonra join sırası, filtre seçiciliği, index/partition.'},
+ {c:'Modelleme',q:'Star schema\'da "grain" ne demektir?',o:['Fact tablosundaki sütun sayısı','Fact tablosundaki bir satırın tam olarak neyi temsil ettiği','Dimension tablolarının derinliği','Veri ambarının toplam boyutu'],a:1,e:'Grain beyanı modellemenin ilk adımıdır; ölçülerin toplanabilirliğini ve boyutları belirler.'},
+ {c:'Modelleme',q:'Müşterinin adresi değiştiğinde eski ve yeni adresi tarih aralığıyla saklamak hangi SCD tipi?',o:['Type 0','Type 1','Type 2','Type 3'],a:2,e:'Type 2 yeni satır açar (valid_from/valid_to, is_current). Type 1 üzerine yazar, Type 3 "önceki değer" sütunu tutar.'},
+ {c:'Modelleme',q:'Hangisi semi-additive ölçüdür?',o:['Navlun tutarı','Sevkiyat adedi','Depodaki stok bakiyesi','Hasar tahmini toplamı'],a:2,e:'Bakiye/stok tarih boyunca toplanamaz (gün sonu değeri alınır) ama depo boyunca toplanabilir.'},
+ {c:'Power BI',q:'DAX\'ta measure ile calculated column arasındaki temel fark?',o:['Measure satır bağlamında, column filtre bağlamında hesaplanır','Column satır bağlamında modele yazılır; measure filtre bağlamında sorgu anında hesaplanır','Fark yoktur','Measure sadece metin döndürür'],a:1,e:'Calculated column depolama tüketir, measure dinamiktir. Toplamlar için measure tercih edilir.'},
+ {c:'Power BI',q:'CALCULATE([Toplam], ALL(Depo)) ne verir?',o:['Depo filtresini yok sayarak toplamı','Sadece seçili deponun toplamını','Hata','Depo sayısını'],a:0,e:'ALL filtre bağlamını kaldırır; pay/payda hesaplarında (oran, yüzde) temel kalıptır.'},
+ {c:'Python',q:'pandas merge sonrası satır sayısının artması neyi gösterir?',o:['Veri kaybı','Sağ tabloda anahtar tekrarı (fan-out); validate="one_to_many" ile yakalanır','Bellek hatası','Normaldir, dikkate alınmaz'],a:1,e:'Join öncesi anahtar tekilliğini kontrol et; aksi halde toplamlar şişer.'},
+ {c:'Python',q:'Her depo için ortalama tahmini sütun olarak orijinal satırlara eklemek için?',o:['df.groupby("depot").mean()','df.groupby("depot")["est"].transform("mean")','df.pivot_table()','df.apply(mean)'],a:1,e:'transform orijinal şekli korur (SQL window AVG() OVER (PARTITION BY) karşılığı).'},
+ {c:'İstatistik',q:'p = 0,03 ne anlama gelir?',o:['Sıfır hipotezinin doğru olma olasılığı %3','Sıfır hipotezi doğruysa bu kadar uç bir sonucu görme olasılığı %3','Etkinin %97 kesin olduğu','Örneklemin %3\'ünün hatalı olduğu'],a:1,e:'p-değeri H0 altında verinin olasılığıdır; H0\'ın olasılığı değildir. Etki büyüklüğünü ayrıca raporla.'},
+ {c:'İstatistik',q:'A/B testinde "peeking" problemi nedir?',o:['Kontrol grubunu görmemek','Test bitmeden sürekli sonuca bakıp anlamlı çıkınca durdurmak; yanlış pozitif oranını artırır','Örneklemi büyütmek','Metrik değiştirmek'],a:1,e:'Önceden örneklem büyüklüğü belirle veya sequential test yöntemleri kullan.'},
+ {c:'İstatistik',q:'Simpson paradoksu nedir?',o:['Küçük örneklemde varyansın büyümesi','Alt gruplarda görülen ilişkinin birleştirilince tersine dönmesi','Ortalamanın medyandan büyük olması','Korelasyonun 1 çıkması'],a:1,e:'Örn. her depoda onay oranı artarken toplamda düşebilir; depo karışımı değişmiştir. Segmentlere bak.'},
+ {c:'DE',q:'Idempotent pipeline ne demek?',o:['Çok hızlı çalışan pipeline','Aynı girdiyle tekrar çalıştırıldığında aynı sonucu üreten, çift kayıt yaratmayan pipeline','Sadece streaming pipeline','Hiç hata vermeyen pipeline'],a:1,e:'Partition overwrite veya MERGE/upsert ile sağlanır; backfill ve retry güvenli olur.'},
+ {c:'DE',q:'dbt\'de "dbt build" ile "dbt run" farkı?',o:['Aynıdır','build: run + test + snapshot + seed\'i DAG sırasında çalıştırır; run sadece modelleri materialize eder','run daha kapsamlıdır','build sadece test çalıştırır'],a:1,e:'build, bir model testi geçemezse downstream modelleri atlar.'},
+ {c:'DE',q:'ETL ile ELT farkı?',o:['Harf sırası dışında fark yok','ELT ham veriyi önce warehouse\'a yükler, dönüşümü orada (SQL/dbt) yapar; ETL dönüşümü yüklemeden önce yapar','ELT sadece streaming içindir','ETL cloud\'da çalışmaz'],a:1,e:'Modern data stack ELT ağırlıklıdır; ucuz depolama ve güçlü warehouse hesaplaması sayesinde.'},
+ {c:'DE',q:'Airflow\'da "catchup=True" ne yapar?',o:['Hataları yakalar','start_date ile bugün arasındaki geçmiş schedule aralıkları için DAG çalıştırmalarını geriye dönük tetikler','DAG\'ı hızlandırır','Logları siler'],a:1,e:'Backfill için kullanışlı; yanlışlıkla açıksa yüzlerce run tetikleyebilir.'},
+ {c:'İletişim',q:'Take-home sunumunun ilk slaytında ne olmalı?',o:['Kullanılan kütüphaneler','İş sorusu, ana bulgu ve öneri (so what)','Veri sözlüğü','Kod ekran görüntüsü'],a:1,e:'Yönetici özeti önce; yöntem ve ekler sonra. Case turunu çoğunlukla bu yapı kazanır.'},
+ {c:'İletişim',q:'"Onay oranı düştü" bulgusunu sunarken eksik olan ne?',o:['Hiçbir şey','Dönem, karşılaştırma tabanı, segment kırılımı ve olası neden/öneri','Grafik rengi','Kaynak kodu'],a:1,e:'micro1 feedback\'indeki "spesifiklik" tam olarak budur: sayı, pencere, kırılım, aksiyon.'}
+];
+(function(){const el=document.getElementById('quiz'),cat=document.getElementById('qcat');[...new Set(QUIZ.map(q=>q.c))].forEach(c=>{const o=document.createElement('option');o.textContent=c;cat.appendChild(o)});
+function render(){const f=cat.value;const ans=S.get('quiz',{});el.innerHTML=QUIZ.map((q,i)=>!f||q.c===f?`<div class="q ${ans[i]!==undefined?'done':''}" data-i="${i}"><span class="tag">${q.c}</span><b>${q.q}</b>${q.o.map((o,j)=>`<span class="opt ${ans[i]!==undefined?(j===q.a?'right':(ans[i]===j?'wrong':'')):''}" data-j="${j}">${o}</span>`).join('')}<div class="exp"><b>Açıklama:</b> ${q.e}</div></div>`:'').join('');score()}
+function score(){const ans=S.get('quiz',{});const n=Object.keys(ans).length,ok=Object.entries(ans).filter(([i,j])=>QUIZ[i].a===j).length;document.getElementById('qscore').textContent=ok+' / '+n+' doğru ('+QUIZ.length+' soru)'}
+el.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const qd=o.closest('.q');const i=+qd.dataset.i;const ans=S.get('quiz',{});if(ans[i]!==undefined)return;ans[i]=+o.dataset.j;S.set('quiz',ans);render();updProgress()});
+cat.onchange=render;document.getElementById('qreset').onclick=()=>{S.set('quiz',{});render();updProgress()};render()})();
+
+/* ---------- FLASHCARDS ---------- */
+const FC=[['Grain','Fact tablosundaki bir satırın temsil ettiği olay/seviye. Modellemenin ilk kararı.'],['Star schema','Merkezde fact, etrafında denormalize dimension tabloları. BI ve DAX için tercih edilen yapı.'],['SCD Type 2','Boyut değişikliğinde yeni satır; valid_from/valid_to/is_current ile tarihçe.'],['Surrogate key','İş anahtarından bağımsız, ambar tarafından üretilen tam sayı anahtar.'],['Window function','Satırları gruplamadan, bir pencere üzerinde hesap: ROW_NUMBER, LAG, SUM OVER.'],['Anti-join','Bir tabloda olup diğerinde olmayan satırlar: LEFT JOIN … IS NULL veya NOT EXISTS.'],['CTE','WITH ile tanımlanan geçici adlandırılmış sorgu; okunabilirlik ve çok adımlı mantık.'],['Idempotency','Tekrar çalıştırmanın sonucu değiştirmemesi; MERGE/partition overwrite ile sağlanır.'],['ELT','Yükle, sonra warehouse içinde dönüştür (dbt). Modern stack varsayılanı.'],['dbt model','Bir SELECT ifadesi; ref() ile bağımlılık, test ve doc ile birlikte.'],['Incremental model','Sadece yeni/değişen satırları işleyen dbt materyalizasyonu.'],['DAG','Yönlü döngüsüz grafik; Airflow\'da task bağımlılıkları, dbt\'de model bağımlılıkları.'],['Backfill','Geçmiş dönemler için pipeline\'ı yeniden çalıştırma.'],['Data quality dimensions','Tamlık, doğruluk, tutarlılık, güncellik, tekillik, geçerlilik.'],['CALCULATE','DAX\'ta filtre bağlamını değiştiren fonksiyon; neredeyse her ölçünün temeli.'],['Context transition','DAX\'ta satır bağlamının CALCULATE ile filtre bağlamına dönüşmesi.'],['p-değeri','H0 doğruyken gözlenen ya da daha uç sonucun olasılığı. H0\'ın olasılığı değil.'],['Güven aralığı','Tekrarlanan örneklemelerde parametreyi belirli oranda kapsayan aralık.'],['İstatistiksel güç','Gerçek bir etkiyi yakalama olasılığı; örneklem büyüklüğünü belirler.'],['Simpson paradoksu','Alt gruplardaki eğilimin birleşik veride tersine dönmesi.'],['Fan-out','Join sonrası satır çoğalması; anahtar tekrarından kaynaklanır.'],['Partitioning','Tabloyu tarih gibi bir sütuna göre fiziksel bölme; taranan veri azalır.'],['Metric tree','Üst metriğin alt bileşenlerine ayrıştırılması (örn. gelir = sevkiyat × ort. navlun).'],['So what','Her bulgunun iş etkisi ve önerisi. Case turunun puanlandığı yer.']];
+document.getElementById('fcs').innerHTML=FC.map(f=>`<div class="fc"><div class="in"><div class="s"><b>${f[0]}</b></div><div class="s b">${f[1]}</div></div></div>`).join('');
+document.getElementById('fcs').addEventListener('click',e=>{const c=e.target.closest('.fc');if(c)c.classList.toggle('f')});
+
+/* ---------- MOCK ---------- */
+const MOCK=[
+ {r:'DA',q:'Walk me through how you would investigate a sudden drop in the damage-report approval rate last month.',a:'1) Clarify the metric: approved / total reports, by report_date, which depots/customers. 2) Check data first: pipeline delay, new depot onboarded, approval status not yet updated (lag). 3) Segment: by depot, component, estimator, customer; look for mix shift (Simpson). 4) Compare base: same month last year, rolling 3 months. 5) Quantify impact in USD and name the top 2 drivers. 6) Recommend: one data fix, one process check, one follow-up metric. 7) Close with what you would monitor next week.'},
+ {r:'DA',q:'Write SQL to get each depot\'s approval rate and rank depots. Then explain how you would handle depots with very few reports.',a:'Conditional aggregation: SUM(CASE WHEN approved=1 THEN 1 ELSE 0 END)*1.0/COUNT(*), GROUP BY depot, then RANK() OVER (ORDER BY rate DESC). Small denominators: add a minimum count threshold (HAVING COUNT(*) >= 20), show counts next to rates, or use a shrinkage/Bayesian average toward the global rate. State which you chose and why.'},
+ {r:'DA',q:'How do you decide between Power BI and a Python notebook for a deliverable?',a:'1) Audience and refresh: recurring, self-serve, non-technical → BI dashboard; one-off deep dive or statistical test → notebook. 2) Data volume and model: BI needs a star schema and measures; notebook is flexible. 3) Governance: BI gives RLS and scheduled refresh. 4) Often both: notebook for analysis, dashboard for monitoring. Give an example from your own work.'},
+ {r:'DA',q:'Tell me about a time your analysis changed a decision.',a:'STAR with numbers: situation (what was assumed), task (what you measured), action (data, method, how you validated), result (decision changed, quantified effect), and what you would do differently. Keep to 2 minutes, lead with the result. Use a real operational example (depot, survey, port work) and the actual tool you used, even if it was Excel; do not claim tools you did not use.'},
+ {r:'AE/DE',q:'Design a star schema for container damage estimates and explain your grain and SCD choices.',a:'1) Process: damage estimate report. 2) Grain: one row per report line (component-level) or per report; pick and justify. 3) Dimensions: date, depot, container (SCD2 for owner changes), customer, component, surveyor. 4) Facts: estimate_usd (additive), approved_flag, labor_hours. 5) Degenerate dimension: report_id. 6) Why SCD2 on container owner: historical attribution must not change. 7) Mention conformed date dimension shared with shipments fact.'},
+ {r:'AE/DE',q:'A daily pipeline failed halfway and was re-run. How do you make sure there are no duplicates?',a:'1) Idempotent writes: partition by load_date and overwrite the partition, or MERGE on a natural/business key. 2) Make extraction deterministic per run window (start/end timestamps as parameters, not now()). 3) Add uniqueness tests (dbt unique/not_null) as a gate before publishing. 4) Separate raw (append-only, with ingestion_ts) from curated (deduped). 5) Alert on row-count anomalies vs. 7-day baseline.'},
+ {r:'AE/DE',q:'Explain the difference between dbt run, dbt test and dbt build, and when you would use incremental models.',a:'run materializes models; test runs data tests; build runs models, tests, snapshots and seeds in DAG order and skips downstream of failures. Incremental when source is large and append-mostly: define unique_key and is_incremental() filter; schedule periodic full-refresh to heal late-arriving changes.'},
+ {r:'AE/DE',q:'How would you track container GPS events in near real time and still produce a reliable daily report?',a:'1) Ingest events to a stream (Kafka/PubSub) → raw append-only table with event_ts and ingestion_ts. 2) Streaming layer for live view (latest position per container via window/dedup). 3) Batch layer nightly with watermark (e.g., process events with event_ts ≤ T-2h to absorb late data), idempotent partition rewrite. 4) Reconcile: late events trigger partition re-processing. 5) Data quality: schema checks, duplicate event_id, out-of-order ratio metric. 6) State trade-offs: freshness vs. correctness vs. cost.'},
+ {r:'AE/DE',q:'Why is this query slow? (SELECT with 4 joins and a date filter on a 2 billion row fact table)',a:'1) Ask sizes and engine. 2) Check the plan: is the date filter pushed down to a partitioned column? 3) Join order and broadcast vs shuffle for small dims. 4) Avoid functions on filter columns (CAST(date) kills partition pruning). 5) Pre-aggregate or materialize a mart; cluster on common filters. 6) Measure before/after bytes scanned.'},
+ {r:'Davranışsal',q:'How do you work with a team across time zones?',a:'Propose concrete overlap (e.g., 4 hours with CET/EST), async-first habits: written analysis notes, PR descriptions, decision logs; Loom-style recorded walkthroughs; clear SLAs for questions. Give an example from Alport/MasterTürk remote coordination.'}
+];
+document.getElementById('mock').innerHTML=MOCK.map(m=>`<details><summary><span class="tag">${m.r}</span>${m.q}</summary><p><b>Cevap iskeleti:</b> ${m.a}</p></details>`).join('');
+
+/* ---------- PYTHON EXERCISES ---------- */
+const PY=[
+ {t:'1. Yükle ve tipleri düzelt',d:'damage_reports.csv\'yi oku; report_date\'i datetime, approved\'ı bool yap. Beklenen: df.dtypes çıktısında report_date datetime64, approved bool.',s:`import pandas as pd
+df = pd.read_csv("damage_reports.csv", parse_dates=["report_date"])
+df["approved"] = df["approved"].astype(bool)
+print(df.dtypes)`},
+ {t:'2. Depo başına onay oranı',d:'Depo kimliğine göre rapor sayısı ve onay oranı; oranı büyükten küçüğe sırala. Sandbox görev 9 ile aynı sayılar çıkmalı.',s:`out = (df.groupby("depot_id")
+         .agg(reports=("report_id","count"), approval_rate=("approved","mean"))
+         .round(2)
+         .sort_values("approval_rate", ascending=False))
+print(out)`},
+ {t:'3. Son rapor (dedup)',d:'Her konteyner için en güncel raporu al. Sandbox görev 6 ile karşılaştır.',s:`last = (df.sort_values(["container_id","report_date","report_id"])
+          .drop_duplicates("container_id", keep="last")
+          [["container_id","report_date","component","estimate_usd"]])
+print(last)`},
+ {t:'4. Aylık navlun ve fark (LAG)',d:'shipments.csv ile iptal edilmemiş sevkiyatların aylık toplam navlunu ve önceki aya göre farkı. Sandbox görev 7 ile aynı.',s:`sh = pd.read_csv("shipments.csv", parse_dates=["depart_date","arrive_date"])
+m = (sh[sh.status != "cancelled"]
+      .assign(ym=lambda d: d.depart_date.dt.to_period("M"))
+      .groupby("ym")["freight_usd"].sum().to_frame("freight"))
+m["diff_prev"] = m["freight"].diff()
+print(m)`},
+ {t:'5. Grup içi karşılaştırma (transform)',d:'Her raporun kendi deposunun ortalama tahmininden sapmasını yeni sütun olarak ekle; en çok sapan 5 raporu göster.',s:`df["depot_avg"] = df.groupby("depot_id")["estimate_usd"].transform("mean")
+df["dev"] = df["estimate_usd"] - df["depot_avg"]
+print(df.nlargest(5, "dev")[["report_id","depot_id","estimate_usd","depot_avg","dev"]])`},
+ {t:'6. İki-oran testi',d:'Onay oranı en yüksek ve en düşük iki depo arasındaki fark istatistiksel olarak anlamlı mı? statsmodels proportions_ztest kullan; p-değerini ve yorumunu yaz (küçük örneklemi belirt).',s:`from statsmodels.stats.proportion import proportions_ztest
+g = df.groupby("depot_id")["approved"].agg(["sum","count","mean"]).sort_values("mean")
+lo, hi = g.iloc[0], g.iloc[-1]
+stat, p = proportions_ztest([hi["sum"], lo["sum"]], [hi["count"], lo["count"]])
+print(f"z={stat:.2f} p={p:.3f}  n={int(hi['count'])},{int(lo['count'])}")
+# Yorum: n küçükse güç düşük; p>0.05 "fark yok" demek değil, "kanıt yetersiz" demek.`}
+];
+document.getElementById('pyex').innerHTML=PY.map(p=>`<details><summary>${p.t}</summary><p>${p.d}</p><pre>${p.s.replace(/</g,'&lt;')}</pre></details>`).join('');
+
+/* ---------- PROGRAM ---------- */
+const WEEKS=[
+ [1,'Temeller I (Modül 0)',['Terminal, dosya türleri, veri tipleri','Python kurulumu + py4e 1-5 (veya Kaggle Python ilk yarı)','SQLite kurulumu, ilk CSV import','Claude: Modül 0 promptu ile teşhis']],
+ [2,'Temeller II (Modül 0)',['py4e 6-9: liste, sözlük, dosya okuma','Git + GitHub: ilk repo, commit, push','Üçlü test: CSV→Python→SQLite→GitHub (15 dk)','Flashcard: temel kavramlar']],
+ [3,'SQL sıfırdan (Modül 1)',['SQLBolt tamamı','Mode Basic','Sandbox görev 1-3','Her gün 20 dk SQL rutini kur']],
+ [4,'SQL orta (Modül 1)',['Mode Intermediate, Kaggle Intro to SQL','Sandbox 4-5','PG Exercises Basic + Joins','HackerRank SQL Basic sertifikası']],
+ [5,'İleri SQL (Modül 2)',['Window, dedup, LAG/LEAD dersleri','Sandbox 6-8','LeetCode SQL 50 başla (easy)','Cuma sesli anlatım: "RANK vs DENSE_RANK"']],
+ [6,'İleri SQL + Excel (Modül 2 + 4)',['Sandbox 9-10','LeetCode SQL 50 medium','Modül 4: Power Query + pivot alıştırması','Quiz: SQL ≥%80']],
+ [7,'Veri modelleme (Modül 3)',['Kimball 4 adım; sandbox şemasını star schema\'ya çevir','SCD tipleri; 3 modelleme vakası','Quiz: Modelleme ≥%80','Claude: Modül 3 promptu']],
+ [8,'Power BI I (Modül 5)',['Microsoft Learn PL-300 "Prepare" + "Model"','Sandbox CSV\'leri ile model kur, date table ekle','İlk 4 DAX ölçüsü','Cuma sesli anlatım: "star schema neden"']],
+ [9,'Power BI II (Modül 5)',['PL-300 "Visualize" + "Analyze"','3 sayfalı dashboard taslağı','Time intelligence ölçüleri','Microsoft Practice Assessment ilk deneme']],
+ [10,'Python/pandas I (Modül 6)',['Python tekrarı (py4e 10-13 gerekiyorsa)','Kaggle Pandas + Data Cleaning','Lab Python alıştırma 1-3','Claude: Modül 6 promptu']],
+ [11,'Python/pandas II (Modül 6)',['Lab Python 4-6','Kaggle Data Visualization','Portfolyo #1 EDA notebook taslağı','Quiz: Python']],
+ [12,'İstatistik (Modül 7)',['Khan Academy inference; t-test, iki-oran testi','A/B testi tasarımı, güç analizi','4 case senaryosu, 5 adımlı şablon','Quiz: İstatistik']],
+ [13,'İletişim + veri kalitesi (Modül 8)',['Metrik tanımları, 10 kalite sorgusu','Portfolyo #1 analiz notu (İngilizce)','Mock mülakat: DA soruları (sesli)','Başvuru rutini başlar: haftada 3-5']],
+ [14,'Portfolyo + Git (Modül 9)',['README şablonu, repo düzeni','Portfolyo #1 (analiz) ve #2 (dashboard) yayınla','LinkedIn güncelle','Claude ile 1. canlı mock (DA)']],
+ [15,'dbt + BigQuery I (Modül 10)',['BigQuery Sandbox, veri yükleme','dbt Fundamentals ilk yarısı','Kaggle Advanced SQL','DataLemur/StrataScratch rutini']],
+ [16,'dbt + BigQuery II + DP-900 (Modül 10/12)',['dbt Fundamentals rozeti','fact_damage + dim_* modelleri, 8 test, docs','DP-900 Learn yolu + practice assessment','DP-900 sınav randevusu']],
+ [17,'Airflow giriş (Modül 11)',['Docker compose ile Airflow','DE Zoomcamp modül 1-2','İlk DAG: CSV ingestion → BigQuery raw','DP-900 sınavı']],
+ [18,'Capstone (Modül 11)',['DAG: dbt build + kalite testi + alerting','Idempotency ve backfill testi','Capstone README + mimari diyagram','Claude ile 2. canlı mock (AE)']],
+ [19,'Capstone bitir + PL-300 kararı',['DAG 7 gün sorunsuz','Portfolyo #3 yayınla','PL-300 practice ≥%80 ise sınav randevusu','Mock: modelleme + case soruları']],
+ [20,'Başvuru sprinti (Modül 12)',['10 hedefli başvuru, ilan ayrıştırma','Claude ile 3. canlı mock (tam döngü)','Mülakat günlüğü; feedback iste','Sonraki 8-12 hafta planı: ileri Power BI veya DE yolu']]
+];
+(function(){const el=document.getElementById('weeks');const d=S.get('weeks',{});el.innerHTML=WEEKS.map(w=>`<div class="wk"><div class="n">Hafta ${w[0]}</div><div><b>${w[1]}</b><ul>${w[2].map((x,i)=>`<li><label class="chk"><input type="checkbox" data-w="${w[0]}-${i}" ${d[w[0]+'-'+i]?'checked':''}><span>${x}</span></label></li>`).join('')}</ul></div></div>`).join('');
+el.addEventListener('change',e=>{if(!e.target.dataset.w)return;const d=S.get('weeks',{});d[e.target.dataset.w]=e.target.checked;S.set('weeks',d);updProgress()})})();
+
+/* ---------- ASSESSMENT ---------- */
+const ASSESS=[
+ {k:'temel',n:'Bilgisayar / terminal / Git',l:['Terminal kullanmadım, Git bilmiyorum','Klasör değiştirip dosya açabilirim; Git\'i duydum','Python kurulu, VS Code/Jupyter kullanıyorum; git commit/push yaptım','Sanal ortam, .gitignore, branch/merge rahat'],m:0},
+ {k:'py',n:'Python',l:['Hiç yazmadım','Değişken/liste/döngü yazarım, dosya okumada zorlanırım','Fonksiyon yazar, CSV okur, hata ayıklarım','pandas ile groupby/merge yapar, script\'e çeviririm'],m:0},
+ {k:'sql',n:'SQL',l:['Hiç yazmadım / sadece SELECT *','WHERE, ORDER BY, basit GROUP BY yazarım; JOIN\'de zorlanırım','JOIN, GROUP BY/HAVING, CASE WHEN, subquery/CTE rahat (sandbox 1-5 çözerim)','Window fonksiyonları, dedup, anti-join, top-N rahat (sandbox 6-10 çözerim)'],m:1},
+ {k:'excel',n:'Excel / Sheets',l:['Temel formüller','SUMIFS/VLOOKUP, basit pivot','PivotTable + Power Query ile temizlik yaparım','Power Pivot/DAX veya Sheets QUERY rahat'],m:4},
+ {k:'model',n:'Veri modelleme',l:['Fact/dimension bilmiyorum','Terimleri duydum, çizemem','Star schema çizer, grain belirlerim','SCD2, conformed dimension, semi-additive ölçü açıklarım'],m:3},
+ {k:'bi',n:'Power BI / Tableau',l:['Hiç açmadım','Hazır veriyle birkaç grafik yaptım','İlişkili model + 5 DAX ölçüsü + 1 dashboard yaptım','Time intelligence, RLS, performans ayarı rahat'],m:5},
+ {k:'stat',n:'İstatistik',l:['Ortalama/medyan dışında bilmiyorum','Dağılım, standart sapma, korelasyon bilirim','Güven aralığı ve hipotez testi uygular, p-değerini doğru yorumlarım','A/B testi tasarlar, güç analizi ve yanlılıkları açıklarım'],m:7},
+ {k:'mds',n:'dbt / warehouse / Airflow',l:['Hiç kullanmadım','Kavramları biliyorum, kurmadım','dbt modeli + test yazdım veya basit DAG çalıştırdım','Incremental model, snapshot, idempotent DAG rahat'],m:10}
+];
+// her modül için başlangıç haftası
+const MOD_WEEK={0:1,1:3,2:5,3:7,4:6,5:8,6:10,7:12,8:13,9:14,10:15,11:17,12:20};
+(function(){const el=document.getElementById('assess');const v=S.get('assess',{});
+el.innerHTML='<h3>Öz değerlendirme</h3>'+ASSESS.map(a=>`<div class="q"><b>${a.n}</b>${a.l.map((t,i)=>`<label class="opt" style="display:flex;gap:8px"><input type="radio" name="as_${a.k}" value="${i}" ${v[a.k]==i?'checked':''}><span><b>${i}</b> — ${t}</span></label>`).join('')}</div>`).join('');
+el.addEventListener('change',e=>{if(!e.target.name||!e.target.name.startsWith('as_'))return;const d=S.get('assess',{});d[e.target.name.slice(3)]=+e.target.value;S.set('assess',d);calc()});
+function calc(){const d=S.get('assess',{});const out=document.getElementById('assessout');const sn=document.getElementById('startnote');if(Object.keys(d).length<ASSESS.length){out.innerHTML='<p class="small">'+Object.keys(d).length+'/'+ASSESS.length+' madde işaretlendi.</p>';return}
+// başlangıç modülü: sırayla ilk "yetersiz" modül. Modül kriteri: ilgili beceri seviyesi >= 2 ise o modül atlanabilir; sıra korunur.
+const order=[[0,['temel','py']],[1,['sql']],[2,['sql']],[3,['model']],[4,['excel']],[5,['bi']],[6,['py']],[7,['stat']],[8,[]],[9,['temel']],[10,['mds']],[11,['mds']],[12,[]]];
+const need={0:k=>d[k]>=2,1:()=>d.sql>=2,2:()=>d.sql>=3,3:()=>d.model>=2,4:()=>d.excel>=2,5:()=>d.bi>=2,6:()=>d.py>=3,7:()=>d.stat>=2,8:()=>false,9:()=>d.temel>=2,10:()=>d.mds>=2,11:()=>d.mds>=3,12:()=>false};
+let start=null;const skip=[],todo=[];for(const [m,ks] of order){let ok=m===0?(ks.every(k=>d[k]>=2)):need[m]();if(ok&&start===null)skip.push(m);else{if(start===null)start=m;todo.push(m)}}
+const wk=MOD_WEEK[start];const gaps=ASSESS.filter(a=>d[a.k]<=1).map(a=>a.n);
+out.innerHTML=`<h3>Sonuç</h3><p><b>Başlangıç modülü:</b> Modül ${start} — ${MODULES.find(m=>m.id===start).t}<br><b>Başlangıç haftası:</b> Hafta ${wk} (program ${21-wk} hafta sürer)</p>
+<p><b>Atlanabilir modüller (kanıt testini geçersen):</b> ${skip.length?skip.map(m=>'Modül '+m).join(', '):'yok'}</p>
+<p><b>Sıfır/çok düşük beyan edilen alanlar:</b> ${gaps.length?gaps.join(', '):'yok'}</p>
+<div class="note">${start===0?'Sıfırdan başlıyorsun; bu doğru bir başlangıç, programın tamamı buna göre yazıldı.':'Atladığın modüllerin "bitirdim" kriterini lab\'da bir kez göster; gösteremezsen o modülden başla.'} Sonuç yerel olarak saklandı; Program sekmesi başlangıç haftasını işaretler.</div>`;
+sn.innerHTML=`Seviye tespitine göre başlangıç: <b>Hafta ${wk}</b> (Modül ${start}). Önceki haftalar yalnızca kanıt testi geçildiyse atlanır.`;
+document.querySelectorAll('#weeks .wk').forEach((w,i)=>w.style.opacity=(i+1<wk)?'.45':'1')}
+calc();window._calcAssess=calc})();
+
+/* ---------- PROGRESS ---------- */
+function updProgress(){const w=S.get('weeks',{}),wt=WEEKS.reduce((a,x)=>a+x[2].length,0),wd=Object.values(w).filter(Boolean).length;const m=S.get('mods',{}),md=Object.values(m).filter(Boolean).length;const sq=Object.keys(S.get('sqldone',{})).length;const qz=S.get('quiz',{}),qok=Object.entries(qz).filter(([i,j])=>QUIZ[i].a===j).length;const pct=Math.round(100*(0.5*wd/wt+0.25*md/MODULES.length+0.15*sq/10+0.10*qok/QUIZ.length));document.getElementById('pbar').style.width=pct+'%';document.getElementById('ptext').textContent=`İlerleme: %${pct} · Program maddeleri ${wd}/${wt} · Modül ${md}/${MODULES.length} · SQL görevi ${sq}/10 · Quiz doğru ${qok}/${QUIZ.length}`}
+updProgress();
+
+/* ---------- SOURCES ---------- */
+const SRC={src1:[
+['Data Analyst Skills Companies Want in 2026 — 2.585 ilan analizi (InterviewStack / dev.to)','https://interviewstack.io/blog/data-analyst-skills-companies-want-2026'],
+['Data Engineer Skills Companies Want in 2026 — 6.877 ilan analizi (dev.to)','https://dev.to/gnana_6392e836fd500a957dc/data-engineer-skills-companies-want-in-2026-6877-posting-analysis-44p9'],
+['Huntr — Data Analyst Skills (120 bin+ ilan)','https://api.huntr.co/resume-skills/data-analyst'],
+['Huntr — Data Engineer Skills (120.044 ilan)','https://huntr.co/resume-skills/data-engineer'],
+['365DataScience — Data Analyst Job Market 2026 (1.000 LinkedIn ilanı)','https://365datascience.com/career-advice/the-data-analyst-job-market/'],
+['Jobstrack — Data Engineer tools Q1 2026 (500+ ilan) ve dbt Labs 2025 anketi alıntısı','https://jobstrack.io/blog/roles/data-engineer'],
+['datadriven.io — Data Engineer Skills 2026 (36.543 ilan)','https://datadriven.io/data-engineer-skills'],
+['ITJobsWatch UK — Data Engineering trends','https://www.itjobswatch.co.uk/jobs/uk/data%20engineering.do'],
+['dbt Labs — 2026 State of Analytics Engineering Report','https://www.getdbt.com/resources/state-of-analytics-engineering-2026'],
+['Infinite Lambda / Carwow / Lyst / BCB Group — UK/EU Analytics Engineer ilanları (Built In, Workable)','https://builtin.com/job/emea-i-analytics-engineer/9625267'],
+['Virtual Vocations — remote Data Analyst / Data Engineer ilan özetleri (2026)','https://www.virtualvocations.com/job/data-analyst-3311341-i.html'],
+['Kariyer.net / Techcareer — Türkiye veri analisti ilan örnekleri','https://www.techcareer.net/en/jobs/detail/veri-ve-analitik-uzman-4462644']],
+src2:[
+['Dataquest — 10 data analysis tools (r/analytics hiring manager yorumu)','https://www.dataquest.io/blog/10-data-analysis-tools-for-entry-level-analysts'],
+['Data Storyteller — What are companies actually looking for (Substack)','https://datastoryteller.substack.com/p/what-are-companies-actually-looking'],
+['CourseCareers — What employers look for in junior data analysts','https://coursecareers.com/blog-posts/what-employers-look-for-junior-data-analysts'],
+['r/dataengineering — "Why you aren\'t getting a DE job" (Tech Lead)','https://redlib.ssps.io/r/dataengineering/comments/1jegmp8/why_you_arent_getting_a_de_job/mikrvse/?context=3'],
+['r/dataengineering — "Why does every DE job require 3-5+ years"','https://redlib.ssps.io/r/dataengineering/comments/1dquupe/why_does_every_data_engineering_job_require_35'],
+['dev.to — Entry-level data engineering is gone (tek kaynak, %67 iddiası)','https://dev.to/datadriven/entry-level-data-engineering-is-gone-heres-the-proof-4d3n'],
+['Dataquest — How to become a data engineer in 2026','https://www.dataquest.io/blog/how-to-become-a-data-engineer/'],
+['Exponent — Data Analyst Interview Guide / Loop','https://www.tryexponent.com/blog/data-analyst-interview-guide'],
+['KORE1 — Data Analyst Interview Questions 2026 (hiring manager bakışı)','https://www.kore1.com/data-analyst-interview-questions-2026/'],
+['datadriven.io — Data Engineering Interview 2026: what\'s tested','https://www.datadriven.io/blog/data-engineering-interview-2026-whats-actually-tested-now'],
+['Udacity — Data Engineer Interview Questions (SQL ağırlığı)','https://www.udacity.com/blog/data-engineer-interview-questions/'],
+['LeetCode Discuss — State of Data Engineer Interviews Europe 2025','https://leetcode.com/discuss/post/7264613/state-of-data-engineer-interviews-europe-6zh6/'],
+['Interview Query — 2026 Analytics Engineering Report & interviews','https://www.interviewquery.com/p/analytics-engineering-report-2026'],
+['datadriven.io — Data Engineer Portfolio Guide','https://datadriven.io/data-engineer-portfolio'],
+['careery.pro — Data analyst portfolio projects','https://careery.pro/blog/data-analyst-careers/data-analyst-portfolio-projects']],
+src3:[
+['datadriven.io — DE certifications compared (ücret/süre)','https://datadriven.io/certifications'],
+['careery.pro — Best data engineering certifications 2026','https://careery.pro/blog/data-engineer-careers/best-data-engineering-certifications'],
+['DataCamp — Best data engineer certifications 2026','https://www.datacamp.com/blog/best-data-engineer-certifications'],
+['Readynez — DP-900 free vs paid (2026)','https://www.readynez.com/en/blog/azure-data-fundamentals-dp-900-in-2026-what-s-next-for-free-vs-paid-options/'],
+['Microsoft Learn — Practice assessments','https://learn.microsoft.com/certifications/practice-assessments-for-microsoft-certifications'],
+['Microsoft Learn — DP-300 sayfası (önkoşul, yenileme)','https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/']],
+src4:[
+['Jobgether — Remote Data jobs "from Turkey"','https://jobgether.com/remote-jobs/turkiye/data'],
+['Jobgether — Remote Data Analyst jobs from Turkey','https://jobgether.com/remote-jobs/turkiye/data-analyst'],
+['RemoFirst — Best EOR Turkey (EOR/contractor maliyetleri)','https://www.remofirst.com/post/best-employer-of-record-turkey'],
+['careery.pro — Data analyst remote jobs guide (remote türleri)','https://careery.pro/blog/data-analyst-careers/data-analyst-remote-jobs-guide'],
+['datadriven.io — Is data engineering dead? 2026 (ghost job iddiası)','https://datadriven.io/blog/is-data-engineering-dead-the-2026-job-market-reality'],
+['Working Nomads — Remote data analyst jobs','https://www.workingnomads.com/remote-data-analyst-jobs']],
+src5:[
+['DataTalks.Club — Data Engineering Zoomcamp (GitHub)','https://github.com/DataTalksClub/data-engineering-zoomcamp'],
+['dbt Learn — dbt Fundamentals','https://learn.getdbt.com'],
+['Astronomer Academy','https://academy.astronomer.io'],
+['Skillscouter — Best dbt courses 2026','https://skillscouter.com/best-dbt-courses/'],
+['DataCamp — Best platforms to learn Snowflake and dbt','https://www.datacamp.com/blog/best-online-platforms-to-learn-snowflake-and-dbt'],
+['Coursera financial aid / Google DA cert maliyet özeti','https://edubracket.com/articles/google-data-analytics-certificate-review'],
+['Boot.dev — Best SQL practice sites','https://www.boot.dev/blog/backend/best-sql-practice-sites'],
+['KDnuggets — 7 best platforms to practice SQL','https://www.kdnuggets.com/2023/01/7-best-platforms-practice-sql.html'],
+['DataCamp — Data Analyst in Power BI track (PL-300 %50 indirim)','https://www.datacamp.com/tr/tracks/data-analyst-in-power-bi'],
+['DataCamp — Top free data engineering resources','https://www.datacamp.com/blog/top-free-data-engineering-resources']]};
+Object.entries(SRC).forEach(([k,v])=>document.getElementById(k).innerHTML=v.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join(''));
+</script>
+</body>
+</html>

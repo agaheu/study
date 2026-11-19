@@ -1,0 +1,50 @@
+[
+  {
+    "id": "py01",
+    "title": "1. Yükle ve tipleri düzelt",
+    "description": "damage_reports.csv'yi oku; report_date'i datetime, approved'ı bool yap.",
+    "solution": "import pandas as pd\ndf = pd.read_csv(\"damage_reports.csv\", parse_dates=[\"report_date\"])\ndf[\"approved\"] = df[\"approved\"].astype(bool)\nprint(df.dtypes)",
+    "expectedOutputNote": "Beklenen: df.dtypes çıktısında report_date datetime64, approved bool.",
+    "moduleId": 6
+  },
+  {
+    "id": "py02",
+    "title": "2. Depo başına onay oranı",
+    "description": "Depo kimliğine göre rapor sayısı ve onay oranı; oranı büyükten küçüğe sırala.",
+    "solution": "out = (df.groupby(\"depot_id\")\n         .agg(reports=(\"report_id\",\"count\"), approval_rate=(\"approved\",\"mean\"))\n         .round(2)\n         .sort_values(\"approval_rate\", ascending=False))\nprint(out)",
+    "expectedOutputNote": "Sandbox görev 9 ile aynı sayılar çıkmalı.",
+    "moduleId": 6
+  },
+  {
+    "id": "py03",
+    "title": "3. Son rapor (dedup)",
+    "description": "Her konteyner için en güncel raporu al.",
+    "solution": "last = (df.sort_values([\"container_id\",\"report_date\",\"report_id\"])\n          .drop_duplicates(\"container_id\", keep=\"last\")\n          [[\"container_id\",\"report_date\",\"component\",\"estimate_usd\"]])\nprint(last)",
+    "expectedOutputNote": "Sandbox görev 6 ile karşılaştır.",
+    "moduleId": 6
+  },
+  {
+    "id": "py04",
+    "title": "4. Aylık navlun ve fark (LAG)",
+    "description": "shipments.csv ile iptal edilmemiş sevkiyatların aylık toplam navlunu ve önceki aya göre farkı.",
+    "solution": "sh = pd.read_csv(\"shipments.csv\", parse_dates=[\"depart_date\",\"arrive_date\"])\nm = (sh[sh.status != \"cancelled\"]\n      .assign(ym=lambda d: d.depart_date.dt.to_period(\"M\"))\n      .groupby(\"ym\")[\"freight_usd\"].sum().to_frame(\"freight\"))\nm[\"diff_prev\"] = m[\"freight\"].diff()\nprint(m)",
+    "expectedOutputNote": "Sandbox görev 7 ile aynı.",
+    "moduleId": 6
+  },
+  {
+    "id": "py05",
+    "title": "5. Grup içi karşılaştırma (transform)",
+    "description": "Her raporun kendi deposunun ortalama tahmininden sapmasını yeni sütun olarak ekle; en çok sapan 5 raporu göster.",
+    "solution": "df[\"depot_avg\"] = df.groupby(\"depot_id\")[\"estimate_usd\"].transform(\"mean\")\ndf[\"dev\"] = df[\"estimate_usd\"] - df[\"depot_avg\"]\nprint(df.nlargest(5, \"dev\")[[\"report_id\",\"depot_id\",\"estimate_usd\",\"depot_avg\",\"dev\"]])",
+    "expectedOutputNote": "",
+    "moduleId": 6
+  },
+  {
+    "id": "py06",
+    "title": "6. İki-oran testi",
+    "description": "Onay oranı en yüksek ve en düşük iki depo arasındaki fark istatistiksel olarak anlamlı mı? statsmodels proportions_ztest kullan; p-değerini ve yorumunu yaz (küçük örneklemi belirt).",
+    "solution": "from statsmodels.stats.proportion import proportions_ztest\ng = df.groupby(\"depot_id\")[\"approved\"].agg([\"sum\",\"count\",\"mean\"]).sort_values(\"mean\")\nlo, hi = g.iloc[0], g.iloc[-1]\nstat, p = proportions_ztest([hi[\"sum\"], lo[\"sum\"]], [hi[\"count\"], lo[\"count\"]])\nprint(f\"z={stat:.2f} p={p:.3f}  n={int(hi['count'])},{int(lo['count'])}\")\n# Yorum: n küçükse güç düşük; p>0.05 \"fark yok\" demek değil, \"kanıt yetersiz\" demek.",
+    "expectedOutputNote": "",
+    "moduleId": 7
+  }
+]

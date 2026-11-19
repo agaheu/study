@@ -1,0 +1,72 @@
+[
+  {
+    "id": "m01",
+    "role": "DA",
+    "question": "Walk me through how you would investigate a sudden drop in the damage-report approval rate last month.",
+    "answerSkeleton": "1) Clarify the metric: approved / total reports, by report_date, which depots/customers. 2) Check data first: pipeline delay, new depot onboarded, approval status not yet updated (lag). 3) Segment: by depot, component, estimator, customer; look for mix shift (Simpson). 4) Compare base: same month last year, rolling 3 months. 5) Quantify impact in USD and name the top 2 drivers. 6) Recommend: one data fix, one process check, one follow-up metric. 7) Close with what you would monitor next week.",
+    "moduleId": 8
+  },
+  {
+    "id": "m02",
+    "role": "DA",
+    "question": "Write SQL to get each depot's approval rate and rank depots. Then explain how you would handle depots with very few reports.",
+    "answerSkeleton": "Conditional aggregation: SUM(CASE WHEN approved=1 THEN 1 ELSE 0 END)*1.0/COUNT(*), GROUP BY depot, then RANK() OVER (ORDER BY rate DESC). Small denominators: add a minimum count threshold (HAVING COUNT(*) >= 20), show counts next to rates, or use a shrinkage/Bayesian average toward the global rate. State which you chose and why.",
+    "moduleId": 2
+  },
+  {
+    "id": "m03",
+    "role": "DA",
+    "question": "How do you decide between Power BI and a Python notebook for a deliverable?",
+    "answerSkeleton": "1) Audience and refresh: recurring, self-serve, non-technical → BI dashboard; one-off deep dive or statistical test → notebook. 2) Data volume and model: BI needs a star schema and measures; notebook is flexible. 3) Governance: BI gives RLS and scheduled refresh. 4) Often both: notebook for analysis, dashboard for monitoring. Give an example from your own work.",
+    "moduleId": 5
+  },
+  {
+    "id": "m04",
+    "role": "DA",
+    "question": "Tell me about a time your analysis changed a decision.",
+    "answerSkeleton": "STAR with numbers: situation (what was assumed), task (what you measured), action (data, method, how you validated), result (decision changed, quantified effect), and what you would do differently. Keep to 2 minutes, lead with the result. Use a real operational example (depot, survey, port work) and the actual tool you used, even if it was Excel; do not claim tools you did not use.",
+    "moduleId": 12
+  },
+  {
+    "id": "m05",
+    "role": "AE/DE",
+    "question": "Design a star schema for container damage estimates and explain your grain and SCD choices.",
+    "answerSkeleton": "1) Process: damage estimate report. 2) Grain: one row per report line (component-level) or per report; pick and justify. 3) Dimensions: date, depot, container (SCD2 for owner changes), customer, component, surveyor. 4) Facts: estimate_usd (additive), approved_flag, labor_hours. 5) Degenerate dimension: report_id. 6) Why SCD2 on container owner: historical attribution must not change. 7) Mention conformed date dimension shared with shipments fact.",
+    "moduleId": 3
+  },
+  {
+    "id": "m06",
+    "role": "AE/DE",
+    "question": "A daily pipeline failed halfway and was re-run. How do you make sure there are no duplicates?",
+    "answerSkeleton": "1) Idempotent writes: partition by load_date and overwrite the partition, or MERGE on a natural/business key. 2) Make extraction deterministic per run window (start/end timestamps as parameters, not now()). 3) Add uniqueness tests (dbt unique/not_null) as a gate before publishing. 4) Separate raw (append-only, with ingestion_ts) from curated (deduped). 5) Alert on row-count anomalies vs. 7-day baseline.",
+    "moduleId": 11
+  },
+  {
+    "id": "m07",
+    "role": "AE/DE",
+    "question": "Explain the difference between dbt run, dbt test and dbt build, and when you would use incremental models.",
+    "answerSkeleton": "run materializes models; test runs data tests; build runs models, tests, snapshots and seeds in DAG order and skips downstream of failures. Incremental when source is large and append-mostly: define unique_key and is_incremental() filter; schedule periodic full-refresh to heal late-arriving changes.",
+    "moduleId": 10
+  },
+  {
+    "id": "m08",
+    "role": "AE/DE",
+    "question": "How would you track container GPS events in near real time and still produce a reliable daily report?",
+    "answerSkeleton": "1) Ingest events to a stream (Kafka/PubSub) → raw append-only table with event_ts and ingestion_ts. 2) Streaming layer for live view (latest position per container via window/dedup). 3) Batch layer nightly with watermark (e.g., process events with event_ts ≤ T-2h to absorb late data), idempotent partition rewrite. 4) Reconcile: late events trigger partition re-processing. 5) Data quality: schema checks, duplicate event_id, out-of-order ratio metric. 6) State trade-offs: freshness vs. correctness vs. cost.",
+    "moduleId": 11
+  },
+  {
+    "id": "m09",
+    "role": "AE/DE",
+    "question": "Why is this query slow? (SELECT with 4 joins and a date filter on a 2 billion row fact table)",
+    "answerSkeleton": "1) Ask sizes and engine. 2) Check the plan: is the date filter pushed down to a partitioned column? 3) Join order and broadcast vs shuffle for small dims. 4) Avoid functions on filter columns (CAST(date) kills partition pruning). 5) Pre-aggregate or materialize a mart; cluster on common filters. 6) Measure before/after bytes scanned.",
+    "moduleId": 2
+  },
+  {
+    "id": "m10",
+    "role": "Davranışsal",
+    "question": "How do you work with a team across time zones?",
+    "answerSkeleton": "Propose concrete overlap (e.g., 4 hours with CET/EST), async-first habits: written analysis notes, PR descriptions, decision logs; Loom-style recorded walkthroughs; clear SLAs for questions. Give an example from Alport/MasterTürk remote coordination.",
+    "moduleId": 12
+  }
+]

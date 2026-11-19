@@ -1,0 +1,31 @@
+{
+  "id": 6,
+  "slug": "python-pandas",
+  "title": "Python + pandas (temizlik, EDA, otomasyon)",
+  "hours": "16-18 saat",
+  "goal": "Modül 0 Python temelinin üzerine: ham CSV'den temiz analiz tablosuna; tekrar eden raporu script'e çevirmek.",
+  "topics": [
+    "Python tekrarı: liste/sözlük, fonksiyon, hata yakalama, modül import (Modül 0 yetmediyse py4e 10-13)",
+    "DataFrame temelleri; read_csv parametreleri; dtype, tarih parse",
+    "Temizlik: eksik değer stratejisi, duplicate, string normalize, outlier",
+    "groupby/agg, pivot_table, merge (join türleri, fan-out kontrolü)",
+    "Tarih serileri: resample, rolling; kategori analizi",
+    "matplotlib/seaborn ile 5 temel grafik; grafik seçim kuralları",
+    "Script'e dönüştürme: fonksiyon, argparse, logging; Jupyter → .py"
+  ],
+  "notes": "pandas merge sonrası her zaman len() karşılaştır; validate=\"one_to_many\" parametresi fan-out'u yakalar. groupby + agg sözlüğü SQL GROUP BY'ın karşılığı; window = transform/rolling/shift. Mülakatta \"pandas ile dedup\" = sort_values + drop_duplicates(subset, keep=\"last\").",
+  "practice": [
+    "Lab → Python alıştırmaları 1-6",
+    "Kaggle Learn: Pandas + Data Cleaning",
+    "Portfolyo #1: hasar raporu EDA notebook'u (iş sorusu, temizlik, 5 grafik, 3 bulgu, öneri)"
+  ],
+  "doneCriteria": "Notebook GitHub'da, README'de iş sorusu ve bulgular var; 6 alıştırma beklenen çıktıyla eşleşiyor.",
+  "claudePrompt": "Modül 6 (Python/pandas) için eğitmenim ol. read_csv, temizlik, groupby/agg, merge, pivot_table, zaman serisi ve grafik seçimi konularını işle. Bana 6 pandas alıştırması ver (sandbox verisi gibi lojistik veri), kodumu gözden geçir, daha idiomatik yazımı göster. Sonunda EDA notebook'umun yapısını ve README'sini eleştir.",
+  "prerequisites": [
+    5
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

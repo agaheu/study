@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sql-task",
+  "title": "SQL görevi",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "description", "expectedColumns", "solution", "difficulty", "moduleId"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "expectedColumns": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "solution": { "type": "string", "minLength": 1, "description": "Referans çözüm, SQLite lehçesi" },
+    "difficulty": { "enum": ["temel", "ileri"] },
+    "moduleId": { "type": "integer", "minimum": 0 }
+  }
+}

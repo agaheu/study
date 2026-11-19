@@ -1,0 +1,23 @@
+# content/ değişiklik günlüğü
+
+Bu dosya `legacy/index.html`'den taşınan içeriğe yapılan **eklemeleri** ve **önerileri** kaydeder. Taşınan metinler birebirdir.
+
+## 2026-11-19 — v1 taşıma
+
+### Taşındı (birebir)
+- `courses.json` (41 kurs), `modules/` (13 modül), `sql-tasks.json` (10 görev), `quiz.json` (21), `flashcards.json` (24), `mock-interview.json` (10), `python-exercises.json` (6), `diagnostics/` (Modül 0, 1, 2), `assessment.json`, `program.json` (20 hafta + sabit rutinler), `sources.json` (49 link), `pages/ozet.md`, `pages/piyasa.md`.
+- `sql-seed.sql`: legacy `seedDB()` (seed 42) bir kez çalıştırıldı, çıktı sabitlendi.
+
+### Eklendi (metadata, içerik değil)
+- Her öğeye `id`; quiz/flashcard/mock/python öğelerine `moduleId`; SQL görevlerine `expectedColumns`, `difficulty`, `moduleId`; modüllere `slug`, `prerequisites`, `evidence`; kurslara `verified`/`verifyNote`; program haftalarına `moduleIds`. Eşleme kuralları `DECISIONS.md`'de.
+- Metin biçimi: legacy HTML işaretleri Markdown'a çevrildi (`<b>` → `**`, `<code>` → `` ` ``, `&amp;`/`&lt;` → karakter). Anlam değişmedi.
+
+### Eklendi (yeni metin)
+- `prompts.json` → `protocol` (Claude ile çalışma protokolü, görev tanımı 5.2'den) ve `progressReview` promptu ("İlerleme raporunu Claude'a gönder"). `weekly` promptu legacy'den birebir.
+- `site.json` → `footer`: "başka cihaza taşınmaz" ifadesi, yeni dışa aktarma özelliğine göre "taşımak için İlerleme → Dışa aktar" olarak güncellendi.
+- `python-exercises.json` → legacy açıklamalarındaki "Beklenen/Sandbox görev X ile …" cümlesi `expectedOutputNote` alanına ayrıldı (metin aynı; site ikisini art arda gösterir).
+
+### Öneriler (uygulanmadı)
+- Teşhis yalnızca Modül 0, 1, 2 için var. Modül 3–12 için teşhis dosyası eklenebilir (`content/diagnostics/NN.json`).
+- Görev tanımı 42 kurs diyor; legacy'de 41 kurs var. Eksik bir kurs varsa kaynağıyla birlikte eklenmeli.
+- Modül 3–12'nin kanıtı `manual`. Bu modüller için otomatik kontrol edilebilen lab öğeleri (ör. modelleme quiz seti) eklenirse `evidence.kind` `quiz` yapılabilir.

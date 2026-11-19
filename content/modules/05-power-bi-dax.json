@@ -1,0 +1,30 @@
+{
+  "id": 5,
+  "slug": "power-bi-dax",
+  "title": "Power BI + DAX (PL-300 kapsamı)",
+  "hours": "14-16 saat",
+  "goal": "Star schema üzerine ölçü yazıp 3 sayfalık dashboard kurmak; PL-300 pratik sınavında ≥%70.",
+  "topics": [
+    "Power Query (M) ile hazırlık; ilişkiler, kardinalite, filtre yönü",
+    "Star schema zorunluluğu; date table; rol oynayan boyutlar",
+    "DAX: measure vs calculated column; CALCULATE, FILTER, ALL, context transition",
+    "Time intelligence: TOTALYTD, SAMEPERIODLASTYEAR, DATEADD",
+    "Görsel seçimi, drill-through, bookmark, RLS temelleri",
+    "Performans: VertiPaq, kardinalite azaltma, DirectQuery vs Import"
+  ],
+  "notes": "DAX'ın %80'i tek fikir: CALCULATE filtre bağlamını değiştirir. Onay oranı = DIVIDE([Approved Reports],[Total Reports]). Geçen yıla göre = CALCULATE([Toplam], SAMEPERIODLASTYEAR(Date[Date])). Calculated column satır bağlamında, measure filtre bağlamında çalışır; mülakatta bu ayrımı sorarlar.",
+  "practice": [
+    "Microsoft Learn PL-300 yolunun \"Model\" ve \"Visualize\" bölümleri",
+    "Sandbox verisiyle 3 sayfalı dashboard: Operasyon özeti, Hasar analizi, Müşteri görünümü",
+    "Microsoft Practice Assessment PL-300"
+  ],
+  "doneCriteria": "Dashboard yayınlanmış (Power BI Service ücretsiz hesap veya PDF/ekran görüntüsü GitHub'da); pratik sınav ≥%70.",
+  "claudePrompt": "Modül 5 (Power BI + DAX) için eğitmenim ol. Star schema üzerinde ilişkiler, CALCULATE/FILTER/ALL, context transition, time intelligence ve dashboard tasarımını öğret. Bana 8 DAX ölçüsü yazdır (onay oranı, aylık navlun, YoY, depo başına ortalama tahmin vb.), hatalarımı açıkla; sonra dashboard tasarımımı PL-300 kriterleriyle değerlendir.",
+  "prerequisites": [
+    4
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

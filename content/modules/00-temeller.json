@@ -1,0 +1,28 @@
+{
+  "id": 0,
+  "slug": "temeller",
+  "title": "Temeller: bilgisayar, veri, Python sözdizimi, Git",
+  "hours": "12-15 saat",
+  "goal": "Hiçbir araç bilgisi varsaymadan çalışma ortamını kurmak ve \"tablo/satır/sütun/tip\" dilini oturtmak.",
+  "topics": [
+    "Dosya sistemi, terminal/PowerShell temel komutları, CSV/JSON/Excel dosyası nedir, encoding",
+    "Veri tipleri: tam sayı, ondalık, metin, tarih, boolean; NULL/boş fark",
+    "Tablo mantığı: satır = kayıt, sütun = alan, anahtar; \"bir satır neyi temsil ediyor\"",
+    "Python kurulumu (python.org veya Anaconda), VS Code, Jupyter; değişken, liste, sözlük, döngü, fonksiyon, dosya okuma",
+    "SQLite kurulumu (DB Browser for SQLite) ve ilk veritabanı",
+    "Git kurulumu, GitHub hesabı, ilk commit/push"
+  ],
+  "notes": "Bu modül \"biliyorum\" denip atlanan ve sonradan her şeyi yavaşlatan modüldür. Ölçüt: terminalden klasör değiştirip bir CSV'nin ilk 5 satırını Python ile ekrana basabiliyor musun, aynı CSV'yi SQLite'a import edip SELECT çekebiliyor musun, bunu GitHub'a gönderebiliyor musun. Üçü de 15 dakikada oluyorsa Modül 1'e geç.",
+  "practice": [
+    "Python for Everybody (py4e) bölüm 1-9 veya Kaggle Learn Python",
+    "Lab → Python sekmesinden damage_reports CSV'sini üret, dosyaya kaydet, Python ile oku, SQLite'a import et",
+    "GitHub'da \"veri-hazirlik\" reposu aç, CSV ve ilk .py dosyasını gönder"
+  ],
+  "doneCriteria": "15 dakikalık üçlü test (CSV→Python→SQLite→GitHub) tamam; py4e/Kaggle Python bitmiş.",
+  "claudePrompt": "Modül 0 (temeller) için eğitmenim ol. Hiçbir ön bilgi varsayma. Önce 6 soruluk teşhis yap (terminal, dosya türleri, veri tipleri, Python temel sözdizimi, SQLite, Git). Zayıf olanları sırayla, her birini 10 dakikalık mini ders + 1 uygulama ile işle. Sonunda CSV→Python→SQLite→GitHub üçlü testini adım adım yaptır ve hangi adımda takıldığımı not et.",
+  "prerequisites": [],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "skills": [
+    {
+      "key": "temel",
+      "name": "Bilgisayar / terminal / Git",
+      "levels": [
+        "Terminal kullanmadım, Git bilmiyorum",
+        "Klasör değiştirip dosya açabilirim; Git'i duydum",
+        "Python kurulu, VS Code/Jupyter kullanıyorum; git commit/push yaptım",
+        "Sanal ortam, .gitignore, branch/merge rahat"
+      ],
+      "moduleId": 0
+    },
+    {
+      "key": "py",
+      "name": "Python",
+      "levels": [
+        "Hiç yazmadım",
+        "Değişken/liste/döngü yazarım, dosya okumada zorlanırım",
+        "Fonksiyon yazar, CSV okur, hata ayıklarım",
+        "pandas ile groupby/merge yapar, script'e çeviririm"
+      ],
+      "moduleId": 0
+    },
+    {
+      "key": "sql",
+      "name": "SQL",
+      "levels": [
+        "Hiç yazmadım / sadece SELECT *",
+        "WHERE, ORDER BY, basit GROUP BY yazarım; JOIN'de zorlanırım",
+        "JOIN, GROUP BY/HAVING, CASE WHEN, subquery/CTE rahat (sandbox 1-5 çözerim)",
+        "Window fonksiyonları, dedup, anti-join, top-N rahat (sandbox 6-10 çözerim)"
+      ],
+      "moduleId": 1
+    },
+    {
+      "key": "excel",
+      "name": "Excel / Sheets",
+      "levels": [
+        "Temel formüller",
+        "SUMIFS/VLOOKUP, basit pivot",
+        "PivotTable + Power Query ile temizlik yaparım",
+        "Power Pivot/DAX veya Sheets QUERY rahat"
+      ],
+      "moduleId": 4
+    },
+    {
+      "key": "model",
+      "name": "Veri modelleme",
+      "levels": [
+        "Fact/dimension bilmiyorum",
+        "Terimleri duydum, çizemem",
+        "Star schema çizer, grain belirlerim",
+        "SCD2, conformed dimension, semi-additive ölçü açıklarım"
+      ],
+      "moduleId": 3
+    },
+    {
+      "key": "bi",
+      "name": "Power BI / Tableau",
+      "levels": [
+        "Hiç açmadım",
+        "Hazır veriyle birkaç grafik yaptım",
+        "İlişkili model + 5 DAX ölçüsü + 1 dashboard yaptım",
+        "Time intelligence, RLS, performans ayarı rahat"
+      ],
+      "moduleId": 5
+    },
+    {
+      "key": "stat",
+      "name": "İstatistik",
+      "levels": [
+        "Ortalama/medyan dışında bilmiyorum",
+        "Dağılım, standart sapma, korelasyon bilirim",
+        "Güven aralığı ve hipotez testi uygular, p-değerini doğru yorumlarım",
+        "A/B testi tasarlar, güç analizi ve yanlılıkları açıklarım"
+      ],
+      "moduleId": 7
+    },
+    {
+      "key": "mds",
+      "name": "dbt / warehouse / Airflow",
+      "levels": [
+        "Hiç kullanmadım",
+        "Kavramları biliyorum, kurmadım",
+        "dbt modeli + test yazdım veya basit DAG çalıştırdım",
+        "Incremental model, snapshot, idempotent DAG rahat"
+      ],
+      "moduleId": 10
+    }
+  ],
+  "moduleStartWeek": {
+    "0": 1,
+    "1": 3,
+    "2": 5,
+    "3": 7,
+    "4": 6,
+    "5": 8,
+    "6": 10,
+    "7": 12,
+    "8": 13,
+    "9": 14,
+    "10": 15,
+    "11": 17,
+    "12": 20
+  },
+  "rules": [
+    {
+      "moduleId": 0,
+      "requires": [
+        {
+          "skill": "temel",
+          "min": 2
+        },
+        {
+          "skill": "py",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 1,
+      "requires": [
+        {
+          "skill": "sql",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 2,
+      "requires": [
+        {
+          "skill": "sql",
+          "min": 3
+        }
+      ]
+    },
+    {
+      "moduleId": 3,
+      "requires": [
+        {
+          "skill": "model",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 4,
+      "requires": [
+        {
+          "skill": "excel",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 5,
+      "requires": [
+        {
+          "skill": "bi",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 6,
+      "requires": [
+        {
+          "skill": "py",
+          "min": 3
+        }
+      ]
+    },
+    {
+      "moduleId": 7,
+      "requires": [
+        {
+          "skill": "stat",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 8,
+      "requires": []
+    },
+    {
+      "moduleId": 9,
+      "requires": [
+        {
+          "skill": "temel",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 10,
+      "requires": [
+        {
+          "skill": "mds",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 11,
+      "requires": [
+        {
+          "skill": "mds",
+          "min": 3
+        }
+      ]
+    },
+    {
+      "moduleId": 12,
+      "requires": []
+    }
+  ]
+}
