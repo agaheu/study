@@ -101,7 +101,8 @@ export function validateContent(root = ROOT) {
       else if (m.id !== e.id || m.slug !== e.slug) errors.push(`modules/index.json: ${e.file} id/slug uyuşmuyor`);
     }
     for (const m of modules) {
-      if (!index.modules.some((e) => `modules/${e.file}` === m._file)) errors.push(`${m._file}: modules/index.json'da listelenmemiş`);
+      if (!index.modules.some((e) => `modules/${e.file}` === m._file))
+        errors.push(`${m._file}: modules/index.json'da listelenmemiş`);
     }
   }
   for (const [name, list] of Object.entries(items)) {
@@ -126,7 +127,8 @@ export function validateContent(root = ROOT) {
   }
   for (const d of diagnostics) if (!moduleIds.has(d.moduleId)) errors.push(`${d._file}: moduleId ${d.moduleId} yok`);
   const program = existsSync(join(root, 'program.json')) ? load(join(root, 'program.json')) : null;
-  for (const w of program?.weeks ?? []) for (const id of w.moduleIds) if (!moduleIds.has(id)) errors.push(`program.json: hafta ${w.n} modül ${id} yok`);
+  for (const w of program?.weeks ?? [])
+    for (const id of w.moduleIds) if (!moduleIds.has(id)) errors.push(`program.json: hafta ${w.n} modül ${id} yok`);
   const assessment = existsSync(join(root, 'assessment.json')) ? load(join(root, 'assessment.json')) : null;
   if (assessment) {
     const skills = new Set(assessment.skills.map((s) => s.key));
@@ -134,11 +136,19 @@ export function validateContent(root = ROOT) {
       if (!moduleIds.has(r.moduleId)) errors.push(`assessment.json: rule modül ${r.moduleId} yok`);
       for (const q of r.requires) if (!skills.has(q.skill)) errors.push(`assessment.json: beceri "${q.skill}" yok`);
     }
-    for (const id of moduleIds) if (!(id in assessment.moduleStartWeek)) errors.push(`assessment.json: moduleStartWeek modül ${id} eksik`);
+    for (const id of moduleIds)
+      if (!(id in assessment.moduleStartWeek)) errors.push(`assessment.json: moduleStartWeek modül ${id} eksik`);
   }
   if (!existsSync(join(root, 'sql-seed.sql'))) errors.push('sql-seed.sql eksik');
 
-  return { errors, counts: Object.fromEntries([...Object.entries(items).map(([k, v]) => [k, v.length]), ['modules', modules.length], ['diagnostics', diagnostics.length]]) };
+  return {
+    errors,
+    counts: Object.fromEntries([
+      ...Object.entries(items).map(([k, v]) => [k, v.length]),
+      ['modules', modules.length],
+      ['diagnostics', diagnostics.length],
+    ]),
+  };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

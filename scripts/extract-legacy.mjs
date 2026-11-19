@@ -173,7 +173,13 @@ export function extract() {
     skills: assess.map((a) => ({ key: a.k, name: a.n, levels: a.l, moduleId: a.m })),
     moduleStartWeek: C('MOD_WEEK'),
     rules: [
-      { moduleId: 0, requires: [{ skill: 'temel', min: 2 }, { skill: 'py', min: 2 }] },
+      {
+        moduleId: 0,
+        requires: [
+          { skill: 'temel', min: 2 },
+          { skill: 'py', min: 2 },
+        ],
+      },
       { moduleId: 1, requires: [{ skill: 'sql', min: 2 }] },
       { moduleId: 2, requires: [{ skill: 'sql', min: 3 }] },
       { moduleId: 3, requires: [{ skill: 'model', min: 2 }] },
@@ -201,8 +207,8 @@ export function extract() {
     routines: [
       '**Her gün 20 dk SQL:** Hafta 1-4 SQLBolt/Mode → Hafta 5+ LeetCode SQL 50 → Hafta 9+ DataLemur/StrataScratch.',
       '**Cuma:** O haftanın konusunu İngilizce, 3 dakikada, numaralı adımlarla sesli anlat; kaydet, dinle.',
-      '**Pazar:** GitHub\'a commit + README güncelle. Boş hafta geçmesin.',
-      '**Hafta 9\'dan itibaren:** Haftada 5 başvuru (hedefli, ilan beceri listesine göre özgeçmiş uyarlayarak), 1 mock mülakat (bu lab veya benimle).',
+      "**Pazar:** GitHub'a commit + README güncelle. Boş hafta geçmesin.",
+      "**Hafta 9'dan itibaren:** Haftada 5 başvuru (hedefli, ilan beceri listesine göre özgeçmiş uyarlayarak), 1 mock mülakat (bu lab veya benimle).",
     ],
   };
 
