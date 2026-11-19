@@ -74,28 +74,32 @@
       }
     },
     "evidence": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "kind",
-        "ref"
-      ],
-      "description": "K2: modülün 'kanıtlı tamam' sayılması için gereken lab öğeleri. manual = Claude onayı (kullanıcı tarih + not girer).",
-      "properties": {
-        "kind": {
-          "enum": [
-            "sql-tasks",
-            "quiz",
-            "manual"
-          ]
+      "description": "K2: modülün 'kanıtlı tamam' sayılması için gereken lab öğeleri. manual = Claude onayı + çıktı linki. kind 'all' = parts içindeki her koşul sağlanmalı.",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/evidencePart"
         },
-        "ref": {
-          "type": "array",
-          "items": {
-            "type": "string"
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "parts"
+          ],
+          "properties": {
+            "kind": {
+              "const": "all"
+            },
+            "parts": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/definitions/evidencePart"
+              }
+            }
           }
         }
-      }
+      ]
     },
     "draft": {
       "type": "boolean",
@@ -108,6 +112,32 @@
         "pattern": "^https://"
       },
       "description": "İçeriğin dayandığı, doğrulanmış kaynak linkleri"
+    }
+  },
+  "definitions": {
+    "evidencePart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "sql-tasks",
+            "quiz",
+            "python",
+            "manual"
+          ]
+        },
+        "ref": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

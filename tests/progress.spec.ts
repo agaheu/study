@@ -200,7 +200,7 @@ describe('Z5: çözümü görüp geçmek kanıt değil', () => {
     p.markSolutionViewed('5');
     for (const id of ['1', '2', '3', '4', '5']) p.recordSqlCheck(id, true);
     expect(moduleStatus(da.modules[1], p.tp)).not.toBe('evidenced');
-    expect(evidenceStatus(da.modules[1], p.tp).passed).toEqual(['1', '2', '3', '4']);
+    expect(evidenceStatus(da.modules[1], p.tp).parts[0].passed).toEqual(['1', '2', '3', '4']);
   });
 });
 
@@ -233,10 +233,70 @@ describe('Z2: manuel onay link ister ve denetlenir', () => {
       p.setLevel(k, v);
     expect(p.placement).toMatchObject({ declaredStart: 3, start: 0 });
     p.setManualApproval(0, { date: '2026-11-19', note: 'Modül 0 kriteri karşılandı.', link: LINK });
+    expect(p.placement?.start).toBe(0);
+    p.recordPythonCheck('py01', true);
     expect(p.placement?.start).toBe(1);
     for (const id of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']) p.recordSqlCheck(id, true);
     expect(p.placement).toMatchObject({ start: 3, startWeek: 7 });
     expect(p.tp.assessment).toMatchObject({ startModule: 3, startWeek: 7 });
+  });
+});
+
+describe('Faz 2: Python kanıtı', () => {
+  it('Modül 0 = Python alıştırma 1 + manuel onay; ikisi de gerekli', () => {
+    const p = useProgress();
+    const m0 = da.modules[0];
+    p.setManualApproval(0, { date: '2026-11-19', note: 'ok', link: LINK });
+    expect(evidenceStatus(m0, p.tp)).toMatchObject({ ok: false, needsManual: true });
+    p.recordPythonCheck('py01', true);
+    expect(evidenceStatus(m0, p.tp).ok).toBe(true);
+    p.setManualApproval(0, null);
+    expect(evidenceStatus(m0, p.tp).ok).toBe(false);
+  });
+
+  it('Modül 6 = 6 alıştırma + manuel; Modül 7 = py06-py09 + manuel', () => {
+    expect(da.modules[6].evidence).toEqual({
+      kind: 'all',
+      parts: [
+        { kind: 'python', ref: ['py01', 'py02', 'py03', 'py04', 'py05', 'py06'] },
+        { kind: 'manual', ref: [] },
+      ],
+    });
+    const p = useProgress();
+    for (const id of ['py01', 'py02', 'py03', 'py04', 'py05']) p.recordPythonCheck(id, true);
+    p.setManualApproval(6, { date: '2026-11-19', note: 'ok', link: LINK });
+    expect(moduleStatus(da.modules[6], p.tp)).not.toBe('evidenced');
+    p.recordPythonCheck('py06', true);
+    expect(moduleStatus(da.modules[6], p.tp)).toBe('evidenced');
+    expect(evidenceStatus(da.modules[7], p.tp).parts[0].passed).toEqual(['py06']);
+    expect(p.stats).toMatchObject({ pyEvidenced: 6, pyTotal: 9 });
+  });
+
+  it("Python'da da çözüm görülürse 24 saat kanıt yok", () => {
+    const p = useProgress();
+    const t0 = new Date(2026, 10, 19, 10, 0, 0);
+    p.markPythonSolutionViewed('py02', t0);
+    expect(p.recordPythonCheck('py02', true, { now: new Date(t0.getTime() + 2 * H) })).toBe(false);
+    expect(p.recordPythonCheck('py02', true, { now: new Date(t0.getTime() + 25 * H) })).toBe(true);
+  });
+
+  it('Python geçişleri birleştirmede kaybolmaz; eski dosyada python alanı yoksa boş gelir', () => {
+    const a = sample(T1);
+    a.tracks['da-ae'].python = { py01: { attempts: 2, passedAt: T1, evidenceAt: T1, solutionViewedAt: null } };
+    const b = sample(T2);
+    b.tracks['da-ae'].python = { py01: { attempts: 1, passedAt: null, evidenceAt: null, solutionViewedAt: null } };
+    expect(mergeProgress(a, b).tracks['da-ae'].python.py01).toMatchObject({ evidenceAt: T1, attempts: 2 });
+    expect(migrate({ version: 2, tracks: { 'da-ae': { program: {} } } }).tracks['da-ae'].python).toEqual({});
+  });
+
+  it('denetim işaretleri Python için de çıkar', () => {
+    const t = emptyTrackProgress();
+    t.python = {
+      py02: { attempts: 1, passedAt: T1, evidenceAt: null, solutionViewedAt: T1 },
+      py03: { attempts: 1, passedAt: T1, evidenceAt: T1, solutionViewedAt: null, pastedPass: true },
+    };
+    const codes = auditFlags(da, t).map((f) => f.code);
+    expect(codes).toEqual(expect.arrayContaining(['py-solution-viewed', 'py-pasted']));
   });
 });
 

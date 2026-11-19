@@ -121,7 +121,7 @@ function saveApproval() {
       <p v-if="status === 'self-done'" class="small">
         Beyanla “bitirdim” işaretli; kanıt olmadan seviye tespitinde bu modül atlanamaz (K2).
       </p>
-      <div v-if="m.evidence.kind === 'manual'" class="q">
+      <div v-if="ev?.needsManual" class="q">
         <b>Manuel onay</b>
         <p class="small" style="margin: 4px 0 8px">
           Bitirme kriterinin çıktısını repoya koy (notebook, dashboard PDF, dbt projesi…). Linkiyle birlikte Claude'a sun. Claude

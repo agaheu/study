@@ -5,18 +5,22 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/validate-content.mjs && vue-tsc --noEmit && vite build",
+    "build": "node scripts/validate-content.mjs && npm run pyodide && vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint . && prettier --check \"src/**/*.{ts,vue,css}\" \"scripts/**/*.mjs\" \"tests/**/*.ts\"",
     "format": "prettier --write \"src/**/*.{ts,vue,css}\" \"scripts/**/*.mjs\" \"tests/**/*.ts\"",
     "validate:content": "node scripts/validate-content.mjs",
-    "extract:legacy": "node scripts/extract-legacy.mjs && node scripts/gen-seed.mjs"
+    "extract:legacy": "node scripts/extract-legacy.mjs && node scripts/gen-seed.mjs",
+    "pyodide": "node scripts/fetch-pyodide.mjs",
+    "predev": "npm run pyodide",
+    "pretest": "npm run pyodide"
   },
   "dependencies": {
     "js-yaml": "^5.5.0",
     "markdown-it": "^15.0.3",
     "pinia": "^4.1.0",
+    "pyodide": "314.0.8",
     "sql.js": "^1.17.0",
     "vue": "^3.5.45",
     "vue-router": "^5.5.1"

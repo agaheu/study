@@ -1,0 +1,65 @@
+[
+  {
+    "id": "py07",
+    "title": "7. Ortalama mı medyan mı? (çarpıklık)",
+    "description": "damage_reports.csv'de estimate_usd için ortalamayı `mean_est`, medyanı `median_est`, çarpıklık katsayısını (pandas .skew()) `skew_est` değişkenine ata. Sonra hangisini raporlayacağını 1 cümleyle print et: sağa çarpık (pozitif çarpıklık) dağılımda ortalama genellikle medyandan büyük çıkar ve uç değerlerden etkilenir.",
+    "solution": "import pandas as pd\ndf = pd.read_csv(\"damage_reports.csv\")\nmean_est = df[\"estimate_usd\"].mean()\nmedian_est = df[\"estimate_usd\"].median()\nskew_est = df[\"estimate_usd\"].skew()\nprint(f\"ortalama={mean_est:.0f} medyan={median_est:.0f} çarpıklık={skew_est:.2f}\")\n# Yorum: çarpıklık belirgin şekilde pozitifse medyanı raporla, ortalamayı yanında ver.",
+    "expectedOutputNote": "",
+    "moduleId": 7,
+    "check": {
+      "setup": [],
+      "vars": [
+        {
+          "name": "mean_est",
+          "tolerance": 0.5
+        },
+        {
+          "name": "median_est",
+          "tolerance": 0.5
+        },
+        {
+          "name": "skew_est",
+          "tolerance": 0.01
+        }
+      ]
+    }
+  },
+  {
+    "id": "py08",
+    "title": "8. Onay oranı için %95 güven aralığı",
+    "description": "Tüm raporlarda onay oranı p̂ = onaylı rapor / toplam rapor. Standart hata SE = √(p̂·(1−p̂)/n). Normal yaklaşımla %95 güven aralığı p̂ ± 1,96·SE. Alt sınırı `ci_low`, üst sınırı `ci_high` değişkenine ata. Sonra 1 cümleyle print et: normal yaklaşımın yaygın koşulu n·p̂ ≥ 10 ve n·(1−p̂) ≥ 10; bu veride sağlanıyor mu?",
+    "solution": "import math\nimport pandas as pd\ndf = pd.read_csv(\"damage_reports.csv\")\nn = len(df)\np_hat = df[\"approved\"].mean()\nse = math.sqrt(p_hat * (1 - p_hat) / n)\nci_low, ci_high = p_hat - 1.96 * se, p_hat + 1.96 * se\nprint(f\"p̂={p_hat:.2f}  %95 GA=[{ci_low:.2f}, {ci_high:.2f}]  n={n}\")\nprint(\"n·p̂ =\", round(n * p_hat, 1), \" n·(1−p̂) =\", round(n * (1 - p_hat), 1))",
+    "expectedOutputNote": "",
+    "moduleId": 7,
+    "check": {
+      "setup": [],
+      "vars": [
+        {
+          "name": "ci_low",
+          "tolerance": 0.005
+        },
+        {
+          "name": "ci_high",
+          "tolerance": 0.005
+        }
+      ]
+    }
+  },
+  {
+    "id": "py09",
+    "title": "9. A/B testi: grup başına örneklem büyüklüğü",
+    "description": "Mevcut onay oranı p₁ = 0,70. Yeni bir kontrol listesinin bunu p₂ = 0,75'e çıkardığını göstermek istiyorsun; α = 0,05 (iki yönlü), güç = 0,80. Formül: n = (z₁ · √(2·p̄·(1−p̄)) + z₂ · √(p₁(1−p₁) + p₂(1−p₂)))² / (p₂ − p₁)²; burada p̄ = (p₁ + p₂)/2, z₁ = 1,96 (α/2 için), z₂ = 0,8416 (güç için). Sonucu yukarı yuvarla (math.ceil) ve `n_per_group` değişkenine ata. Sonra 1 cümleyle print et: bu veri setindeki rapor sayısıyla bu test yapılabilir mi?",
+    "solution": "import math\np1, p2 = 0.70, 0.75\nz1, z2 = 1.96, 0.8416\np_bar = (p1 + p2) / 2\nnum = (z1 * math.sqrt(2 * p_bar * (1 - p_bar)) + z2 * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2\nn_per_group = math.ceil(num / (p2 - p1) ** 2)\nprint(\"grup başına n =\", n_per_group)",
+    "expectedOutputNote": "",
+    "moduleId": 7,
+    "check": {
+      "setup": [],
+      "vars": [
+        {
+          "name": "n_per_group",
+          "tolerance": 2
+        }
+      ]
+    }
+  }
+]

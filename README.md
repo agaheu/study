@@ -17,7 +17,7 @@ content/ (JSON + Markdown)  →  Vite build  →  GitHub Pages
 
 - **İçerik ve kod ayrı (K5):** Tüm ders/soru/görev/kurs metni `content/` altında. Kod içinde içerik yok. Yeni içerik eklemek için: [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md).
 - **AI API yok (K4):** Öğretmenlik döngüsü "Kopyala → Claude sohbeti → değerlendirme". Her kopyalanan promptun başına `[VKM] Yol … · Modül … · Hafta … · Kanıtlı ilerleme %… · Son export: …` bağlam satırı eklenir.
-- **Kanıt (K2):** Modül atlamak için beyan yetmez. Modül 1–2 için SQL sandbox görevleri otomatik kontrol edilir; çözüm görülerek yapılan geçiş sayılmaz. Diğer modüllerde Claude'un onay cümlesi **çıktı linkiyle** modül sayfasına kaydedilir.
+- **Kanıt (K2):** Modül atlamak için beyan yetmez. SQL görevleri (Modül 1–2) ve Python/istatistik alıştırmaları (Modül 0, 6, 7) tarayıcıda otomatik kontrol edilir; çözüm görülerek yapılan geçiş sayılmaz. Diğer modüllerde Claude'un onay cümlesi **çıktı linkiyle** modül sayfasına kaydedilir.
 - **Kanıtlı ilerleme:** Ana yüzde yalnızca kanıtlı modüllerden gelir. İşaretler ve beyanlar ayrı "aktivite" satırındadır. Haftalık rapor, Claude'un denetlemesi için otomatik **denetim işaretleri** içerir.
 - **Yollar:** `content/tracks/da-ae/` (aktif) ve `content/tracks/de/` (Data Engineer; taslak, da-ae Modül 10–11 kanıtlı olunca açılır).
 - **İlerleme repo'da (K6):** Format ve birleştirme kuralları: [progress/README.md](progress/README.md).
@@ -43,6 +43,7 @@ npm run dev
 | `npm test` | Vitest birim testleri |
 | `npm run lint` | ESLint + Prettier kontrolü |
 | `npm run validate:content` | `content/` dosyalarını şemaya ve çapraz referanslara göre doğrular |
+| `npm run pyodide` | Pyodide çalışma zamanını ve paketlerini `public/pyodide/`'a koyar (sha256 doğrulamalı, `.cache/pyodide`'da önbellek). `dev`, `test`, `build` öncesi otomatik çalışır; ilk seferde internet gerekir (~42 MB) |
 | `npm run extract:legacy` | `legacy/index.html` → `content/` (da-ae yolu) + `content/sql-seed.sql` (tek seferlik, idempotent; elle düzenlenmiş içeriğin üzerine yazar) |
 
 ## Yapı
@@ -58,7 +59,7 @@ scripts/            extract-legacy, gen-seed, validate-content
 tests/              vitest
 ```
 
-Stack: Vite, Vue 3, TypeScript, Vue Router (hash mode), Pinia, sql.js (wasm siteden servis edilir, CDN yok), markdown-it, Vitest, ESLint, Prettier.
+Stack: Vite, Vue 3, TypeScript, Vue Router (hash mode), Pinia, sql.js ve Pyodide (wasm, siteden servis edilir, çalışma anında CDN yok), markdown-it, Vitest, ESLint, Prettier.
 
 ## Yayına alma (GitHub Pages)
 

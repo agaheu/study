@@ -5,7 +5,7 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'node_modules/**', 'legacy/**', 'coverage/**'] },
+  { ignores: ['dist/**', 'node_modules/**', 'legacy/**', 'coverage/**', 'public/**', '.cache/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...pluginVue.configs['flat/recommended'],

@@ -24,7 +24,21 @@
     6
   ],
   "evidence": {
-    "kind": "manual",
-    "ref": []
+    "kind": "all",
+    "parts": [
+      {
+        "kind": "python",
+        "ref": [
+          "py06",
+          "py07",
+          "py08",
+          "py09"
+        ]
+      },
+      {
+        "kind": "manual",
+        "ref": []
+      }
+    ]
   }
 }
