@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { Database } from 'sql.js';
 import { generateSeed } from '../scripts/gen-seed.mjs';
 import { getTrack } from '../src/lib/content';
-import { compare, createDb, listTables, norm, runSQL, tableCounts, toCSV } from '../src/lib/sql';
+import { compare, createDb, listTables, mismatchMessage, norm, runSQL, tableCounts, toCSV } from '../src/lib/sql';
 
 const seed = readFileSync(new URL('../content/sql-seed.sql', import.meta.url), 'utf8');
 const sqlTasks = getTrack('da-ae').sqlTasks;
@@ -65,6 +65,33 @@ describe('görevler', () => {
     const t = sqlTasks.find((x) => x.id === '1')!;
     const alias = runSQL(db, 'SELECT country, COUNT(*) AS n FROM depots GROUP BY country');
     expect(compare(alias, runSQL(db, t.solution))).toEqual({ kind: 'columns' });
+  });
+});
+
+describe('eşleşmedi mesajı', () => {
+  const ref = () => runSQL(db, sqlTasks.find((x) => x.id === '1')!.solution);
+  const msg = (sql: string) => {
+    const out = compare(runSQL(db, sql), ref());
+    if (out.kind !== 'mismatch') throw new Error('mismatch bekleniyordu: ' + out.kind);
+    return mismatchMessage(out);
+  };
+
+  it('sütunlar farklıysa beklenen ve senin sütunlarını gösterir (satır sayısı aynı olsa bile)', () => {
+    expect(msg('SELECT * FROM depots group by country;')).toBe(
+      'Eşleşmedi. Sütunlar farklı — beklenen: country, depot_count · senin: depot_id, name, country, city. Beklenen: 6 satır, senin: 6 satır.',
+    );
+  });
+
+  it('sütunlar doğruysa tutan satır sayısını söyler, değerleri göstermez', () => {
+    expect(msg("SELECT country, COUNT(*) AS depot_count FROM depots WHERE country <> 'TR' GROUP BY country")).toBe(
+      'Eşleşmedi. Sütunlar doğru; beklenen satırların 5/6 tanesi sonucunda var. Beklenen: 6 satır, senin: 5 satır. Grain, filtre ve NULL mantığını kontrol et.',
+    );
+    expect(msg('SELECT country, 1 AS depot_count FROM depots GROUP BY country')).toContain('5/6 tanesi');
+  });
+
+  it('tekrar eden satırlar bir kez sayılır', () => {
+    const out = compare({ columns: ['a'], values: [[1], [1], [1]] }, { columns: ['a'], values: [[1], [2]] });
+    expect(out).toMatchObject({ kind: 'mismatch', columnsMatch: true, matchingRows: 1 });
   });
 });
 

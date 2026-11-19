@@ -27,7 +27,35 @@ export function norm(res: Result): { c: string[]; r: SqlValue[][] } {
   return { c: res.columns.map((c) => c.toLowerCase()), r: rows };
 }
 
-export type CheckOutcome = { kind: 'ok' } | { kind: 'columns' } | { kind: 'mismatch'; expectedRows: number; actualRows: number };
+export type CheckOutcome =
+  | { kind: 'ok' }
+  | { kind: 'columns' }
+  | {
+      kind: 'mismatch';
+      expectedRows: number;
+      actualRows: number;
+      /** Lower-cased column lists; equal when only the data differs. */
+      expectedColumns: string[];
+      actualColumns: string[];
+      columnsMatch: boolean;
+      /** Rows of the reference result also found in yours (multiset, order-independent). Only meaningful when columnsMatch. */
+      matchingRows: number;
+    };
+
+function countMatchingRows(mine: SqlValue[][], ref: SqlValue[][]): number {
+  const pool = new Map<string, number>();
+  for (const r of mine) pool.set(JSON.stringify(r), (pool.get(JSON.stringify(r)) ?? 0) + 1);
+  let n = 0;
+  for (const r of ref) {
+    const k = JSON.stringify(r);
+    const left = pool.get(k) ?? 0;
+    if (left > 0) {
+      pool.set(k, left - 1);
+      n++;
+    }
+  }
+  return n;
+}
 
 export function compare(mine: Result, ref: Result): CheckOutcome {
   const a = norm(mine);
@@ -36,7 +64,30 @@ export function compare(mine: Result, ref: Result): CheckOutcome {
   const okRows = JSON.stringify(a.r) === JSON.stringify(b.r);
   if (okCols && okRows) return { kind: 'ok' };
   if (okRows) return { kind: 'columns' };
-  return { kind: 'mismatch', expectedRows: ref.values.length, actualRows: mine.values.length };
+  return {
+    kind: 'mismatch',
+    expectedRows: ref.values.length,
+    actualRows: mine.values.length,
+    expectedColumns: b.c,
+    actualColumns: a.c,
+    columnsMatch: okCols,
+    matchingRows: okCols ? countMatchingRows(a.r, b.r) : 0,
+  };
+}
+
+/** User-facing text for a failed check. Never reveals expected values, only shape. */
+export function mismatchMessage(out: Extract<CheckOutcome, { kind: 'mismatch' }>): string {
+  const rows = `Beklenen: ${out.expectedRows} satır, senin: ${out.actualRows} satır.`;
+  if (!out.columnsMatch) {
+    return (
+      `Eşleşmedi. Sütunlar farklı — beklenen: ${out.expectedColumns.join(', ') || '(yok)'} · senin: ` +
+      `${out.actualColumns.join(', ') || '(yok)'}. ${rows}`
+    );
+  }
+  return (
+    `Eşleşmedi. Sütunlar doğru; beklenen satırların ${out.matchingRows}/${out.expectedRows} tanesi sonucunda var. ${rows} ` +
+    'Grain, filtre ve NULL mantığını kontrol et.'
+  );
 }
 
 export function tableCounts(db: Database, tables: string[]): Record<string, number> {
