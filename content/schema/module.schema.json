@@ -4,28 +4,110 @@
   "title": "Modül",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "slug", "title", "hours", "goal", "topics", "notes", "practice", "doneCriteria", "claudePrompt", "prerequisites", "evidence"],
+  "required": [
+    "id",
+    "slug",
+    "title",
+    "hours",
+    "goal",
+    "topics",
+    "notes",
+    "practice",
+    "doneCriteria",
+    "claudePrompt",
+    "prerequisites",
+    "evidence"
+  ],
   "properties": {
-    "id": { "type": "integer", "minimum": 0 },
-    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "title": { "type": "string", "minLength": 1 },
-    "hours": { "type": "string", "minLength": 1 },
-    "goal": { "type": "string", "minLength": 1 },
-    "topics": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
-    "notes": { "type": "string", "description": "Markdown" },
-    "practice": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-    "doneCriteria": { "type": "string", "minLength": 1 },
-    "claudePrompt": { "type": "string", "minLength": 1 },
-    "prerequisites": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+    "id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hours": {
+      "type": "string",
+      "minLength": 1
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "type": "string",
+      "description": "Markdown"
+    },
+    "practice": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "doneCriteria": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claudePrompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
     "evidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "ref"],
+      "required": [
+        "kind",
+        "ref"
+      ],
       "description": "K2: modülün 'kanıtlı tamam' sayılması için gereken lab öğeleri. manual = Claude onayı (kullanıcı tarih + not girer).",
       "properties": {
-        "kind": { "enum": ["sql-tasks", "quiz", "manual"] },
-        "ref": { "type": "array", "items": { "type": "string" } }
+        "kind": {
+          "enum": [
+            "sql-tasks",
+            "quiz",
+            "manual"
+          ]
+        },
+        "ref": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
+    },
+    "draft": {
+      "type": "boolean",
+      "description": "Taslak içerik (kullanıcı onayı bekliyor)"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "description": "İçeriğin dayandığı, doğrulanmış kaynak linkleri"
     }
   }
 }

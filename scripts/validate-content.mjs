@@ -8,17 +8,17 @@ import { load as yamlLoad } from 'js-yaml';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'content');
 
-// Collections: base file + optional extra files in a same-named folder (e.g. quiz/*.json).
-export const COLLECTIONS = {
+// Collections: base file + optional extra files in a same-named folder (e.g. quiz.json + quiz/*.json).
+export const TRACK_COLLECTIONS = {
   quiz: 'quiz-question',
   flashcards: 'flashcard',
   'mock-interview': 'mock-question',
   'python-exercises': 'python-exercise',
   'sql-tasks': 'sql-task',
-  courses: 'course',
-  sources: 'source',
 };
-const SINGLES = { 'assessment.json': 'assessment', 'program.json': 'program', 'site.json': 'site', 'prompts.json': 'prompts' };
+export const ROOT_COLLECTIONS = { courses: 'course', sources: 'source' };
+const ROOT_SINGLES = { 'site.json': 'site', 'prompts.json': 'prompts' };
+const TRACK_SINGLES = { 'track.json': 'track', 'assessment.json': 'assessment', 'program.json': 'program' };
 
 function walk(dir) {
   return readdirSync(dir).flatMap((f) => {
@@ -33,6 +33,8 @@ export function parseFrontmatter(text) {
   return { data: yamlLoad(m[1]), body: m[2] };
 }
 
+const newTrack = () => ({ items: {}, modules: [], diagnostics: [], singles: {}, index: null });
+
 export function validateContent(root = ROOT) {
   const errors = [];
   const ajv = new Ajv({ allErrors: true });
@@ -41,20 +43,26 @@ export function validateContent(root = ROOT) {
   }
   const check = (schemaId, data, file) => {
     const v = ajv.getSchema(schemaId);
-    if (!v(data)) for (const e of v.errors) errors.push(`${file}: ${e.instancePath || '/'} ${e.message}`);
+    const ok = v(data);
+    if (!ok) for (const e of v.errors) errors.push(`${file}: ${e.instancePath || '/'} ${e.message}`);
+    return ok;
   };
-  const load = (file) => {
+  const load = (file, rel) => {
     try {
       return JSON.parse(readFileSync(file, 'utf8'));
     } catch (e) {
-      errors.push(`${relative(root, file)}: geçersiz JSON (${e.message})`);
+      errors.push(`${rel}: geçersiz JSON (${e.message})`);
       return undefined;
     }
   };
+  const collect = (bucket, name, schemaId, data, rel) => {
+    if (!Array.isArray(data)) return errors.push(`${rel}: bir dizi (array) olmalı`);
+    data.forEach((it, i) => check(schemaId, it, `${rel}[${i}]`));
+    (bucket[name] ??= []).push(...data.map((it) => ({ ...it, _file: rel })));
+  };
 
-  const items = {};
-  const modules = [];
-  const diagnostics = [];
+  const rootItems = {};
+  const tracks = {};
 
   for (const file of walk(root)) {
     const rel = relative(root, file).split('\\').join('/');
@@ -65,80 +73,133 @@ export function validateContent(root = ROOT) {
       else check('page', data, rel);
       continue;
     }
+    const parts = rel.split('/');
+    if (parts[0] === 'tracks' && parts.length >= 3) {
+      const id = parts[1];
+      const t = (tracks[id] ??= newTrack());
+      const sub = parts.slice(2);
+      const subRel = sub.join('/');
+      if (subRel === 'README.md') continue;
+      if (!subRel.endsWith('.json')) {
+        errors.push(`${rel}: beklenmeyen dosya`);
+        continue;
+      }
+      const data = load(file, rel);
+      if (data === undefined) continue;
+      const head = sub[0].replace(/\.json$/, '');
+      if (TRACK_SINGLES[subRel]) {
+        if (check(TRACK_SINGLES[subRel], data, rel)) t.singles[subRel] = data;
+      } else if (TRACK_COLLECTIONS[head] && sub.length <= 2) collect(t.items, head, TRACK_COLLECTIONS[head], data, rel);
+      else if (subRel === 'modules/index.json') {
+        if (check('module-index', data, rel)) t.index = data;
+      } else if (sub[0] === 'modules' && sub.length === 2) {
+        check('module', data, rel);
+        t.modules.push({ ...data, _file: rel, _name: sub[1] });
+      } else if (sub[0] === 'diagnostics' && sub.length === 2) {
+        check('diagnostic', data, rel);
+        t.diagnostics.push({ ...data, _file: rel });
+      } else errors.push(`${rel}: hangi şemaya ait olduğu bilinmiyor (CONTENT_AUTHORING.md'ye bak)`);
+      continue;
+    }
     if (!rel.endsWith('.json')) {
       errors.push(`${rel}: beklenmeyen dosya`);
       continue;
     }
-    const data = load(file);
+    const data = load(file, rel);
     if (data === undefined) continue;
-    const [head, ...rest] = rel.replace(/\.json$/, '').split('/');
-    if (SINGLES[rel]) check(SINGLES[rel], data, rel);
-    else if (COLLECTIONS[head] && (rest.length === 0 || rest.length === 1)) {
-      if (!Array.isArray(data)) {
-        errors.push(`${rel}: bir dizi (array) olmalı`);
-        continue;
-      }
-      data.forEach((it, i) => check(COLLECTIONS[head], it, `${rel}[${i}]`));
-      (items[head] ??= []).push(...data.map((it) => ({ ...it, _file: rel })));
-    } else if (rel === 'modules/index.json') check('module-index', data, rel);
-    else if (head === 'modules' && rest.length === 1) {
-      check('module', data, rel);
-      modules.push({ ...data, _file: rel });
-    } else if (head === 'diagnostics' && rest.length === 1) {
-      check('diagnostic', data, rel);
-      diagnostics.push({ ...data, _file: rel });
-    } else errors.push(`${rel}: hangi şemaya ait olduğu bilinmiyor (CONTENT_AUTHORING.md'ye bak)`);
+    const head = parts[0].replace(/\.json$/, '');
+    if (ROOT_SINGLES[rel]) check(ROOT_SINGLES[rel], data, rel);
+    else if (ROOT_COLLECTIONS[head] && parts.length <= 2) collect(rootItems, head, ROOT_COLLECTIONS[head], data, rel);
+    else errors.push(`${rel}: hangi şemaya ait olduğu bilinmiyor (CONTENT_AUTHORING.md'ye bak)`);
   }
 
-  // cross-reference checks
-  const index = existsSync(join(root, 'modules/index.json')) ? load(join(root, 'modules/index.json')) : null;
-  if (!index) errors.push('modules/index.json eksik');
-  const moduleIds = new Set(modules.map((m) => m.id));
-  if (index?.modules) {
-    for (const e of index.modules) {
-      const m = modules.find((x) => x._file === `modules/${e.file}`);
-      if (!m) errors.push(`modules/index.json: ${e.file} dosyası yok`);
-      else if (m.id !== e.id || m.slug !== e.slug) errors.push(`modules/index.json: ${e.file} id/slug uyuşmuyor`);
-    }
-    for (const m of modules) {
-      if (!index.modules.some((e) => `modules/${e.file}` === m._file)) errors.push(`${m._file}: modules/index.json'da listelenmemiş`);
-    }
-  }
-  for (const [name, list] of Object.entries(items)) {
+  const uniq = (list, label) => {
     const seen = new Set();
     for (const it of list) {
       const key = it.id ?? it.url;
-      if (seen.has(key)) errors.push(`${it._file}: tekrar eden id "${key}" (${name})`);
+      if (seen.has(key)) errors.push(`${it._file}: tekrar eden id "${key}" (${label})`);
       seen.add(key);
-      if (it.moduleId !== undefined && !moduleIds.has(it.moduleId)) errors.push(`${it._file}: moduleId ${it.moduleId} yok`);
     }
-  }
-  for (const q of items.quiz ?? []) {
-    if (q.answerIndex >= q.options.length) errors.push(`${q._file}: ${q.id} answerIndex seçenek sayısından büyük`);
-  }
-  const taskIds = new Set((items['sql-tasks'] ?? []).map((t) => t.id));
-  const quizIds = new Set((items.quiz ?? []).map((q) => q.id));
-  for (const m of modules) {
-    for (const p of m.prerequisites ?? []) if (!moduleIds.has(p)) errors.push(`${m._file}: prerequisite ${p} yok`);
-    const pool = m.evidence?.kind === 'sql-tasks' ? taskIds : m.evidence?.kind === 'quiz' ? quizIds : null;
-    if (pool) for (const r of m.evidence.ref) if (!pool.has(r)) errors.push(`${m._file}: evidence ref "${r}" yok`);
-    if (pool && m.evidence.ref.length === 0) errors.push(`${m._file}: evidence ref boş`);
-  }
-  for (const d of diagnostics) if (!moduleIds.has(d.moduleId)) errors.push(`${d._file}: moduleId ${d.moduleId} yok`);
-  const program = existsSync(join(root, 'program.json')) ? load(join(root, 'program.json')) : null;
-  for (const w of program?.weeks ?? []) for (const id of w.moduleIds) if (!moduleIds.has(id)) errors.push(`program.json: hafta ${w.n} modül ${id} yok`);
-  const assessment = existsSync(join(root, 'assessment.json')) ? load(join(root, 'assessment.json')) : null;
-  if (assessment) {
-    const skills = new Set(assessment.skills.map((s) => s.key));
-    for (const r of assessment.rules) {
-      if (!moduleIds.has(r.moduleId)) errors.push(`assessment.json: rule modül ${r.moduleId} yok`);
-      for (const q of r.requires) if (!skills.has(q.skill)) errors.push(`assessment.json: beceri "${q.skill}" yok`);
+  };
+  for (const [name, list] of Object.entries(rootItems)) uniq(list, name);
+
+  const counts = { tracks: {} };
+  for (const [name, list] of Object.entries(rootItems)) counts[name] = list.length;
+
+  for (const [id, t] of Object.entries(tracks)) {
+    const P = `tracks/${id}`;
+    const meta = t.singles['track.json'];
+    if (!meta) {
+      errors.push(`${P}/track.json eksik`);
+      continue;
     }
-    for (const id of moduleIds) if (!(id in assessment.moduleStartWeek)) errors.push(`assessment.json: moduleStartWeek modül ${id} eksik`);
+    if (meta.id !== id) errors.push(`${P}/track.json: id "${meta.id}" klasör adıyla ("${id}") aynı olmalı`);
+    if (!t.index) errors.push(`${P}/modules/index.json eksik`);
+    const active = meta.status === 'active';
+    if (active) {
+      if (!t.index?.modules.length) errors.push(`${P}: aktif yolda en az 1 modül olmalı`);
+      for (const f of ['assessment.json', 'program.json']) if (!t.singles[f]) errors.push(`${P}/${f} eksik (aktif yol)`);
+    }
+    const moduleIds = new Set(t.modules.map((m) => m.id));
+    for (const e of t.index?.modules ?? []) {
+      const m = t.modules.find((x) => x._name === e.file);
+      if (!m) errors.push(`${P}/modules/index.json: ${e.file} dosyası yok`);
+      else if (m.id !== e.id || m.slug !== e.slug) errors.push(`${P}/modules/index.json: ${e.file} id/slug uyuşmuyor`);
+    }
+    for (const m of t.modules) {
+      if (!t.index?.modules.some((e) => e.file === m._name)) errors.push(`${m._file}: modules/index.json'da listelenmemiş`);
+      if (active && m.draft) errors.push(`${m._file}: aktif yolda taslak modül var (önce onayla, "draft" alanını kaldır)`);
+    }
+    for (const [name, list] of Object.entries(t.items)) {
+      uniq(list, name);
+      for (const it of list) if (!moduleIds.has(it.moduleId)) errors.push(`${it._file}: moduleId ${it.moduleId} yok`);
+    }
+    for (const q of t.items.quiz ?? []) {
+      if (q.answerIndex >= q.options.length) errors.push(`${q._file}: ${q.id} answerIndex seçenek sayısından büyük`);
+    }
+    const taskIds = new Set((t.items['sql-tasks'] ?? []).map((x) => x.id));
+    const quizIds = new Set((t.items.quiz ?? []).map((q) => q.id));
+    for (const m of t.modules) {
+      for (const p of m.prerequisites ?? []) if (!moduleIds.has(p)) errors.push(`${m._file}: prerequisite ${p} yok`);
+      const pool = m.evidence?.kind === 'sql-tasks' ? taskIds : m.evidence?.kind === 'quiz' ? quizIds : null;
+      if (pool) for (const r of m.evidence.ref) if (!pool.has(r)) errors.push(`${m._file}: evidence ref "${r}" yok`);
+      if (pool && m.evidence.ref.length === 0) errors.push(`${m._file}: evidence ref boş`);
+    }
+    for (const d of t.diagnostics) if (!moduleIds.has(d.moduleId)) errors.push(`${d._file}: moduleId ${d.moduleId} yok`);
+    for (const w of t.singles['program.json']?.weeks ?? [])
+      for (const mid of w.moduleIds) if (!moduleIds.has(mid)) errors.push(`${P}/program.json: hafta ${w.n} modül ${mid} yok`);
+    const assessment = t.singles['assessment.json'];
+    if (assessment) {
+      const skills = new Set(assessment.skills.map((s) => s.key));
+      for (const r of assessment.rules) {
+        if (!moduleIds.has(r.moduleId)) errors.push(`${P}/assessment.json: rule modül ${r.moduleId} yok`);
+        for (const q of r.requires) if (!skills.has(q.skill)) errors.push(`${P}/assessment.json: beceri "${q.skill}" yok`);
+      }
+      for (const mid of moduleIds)
+        if (!(mid in assessment.moduleStartWeek)) errors.push(`${P}/assessment.json: moduleStartWeek modül ${mid} eksik`);
+    }
+    counts.tracks[id] = {
+      ...Object.fromEntries(Object.entries(t.items).map(([k, v]) => [k, v.length])),
+      modules: t.modules.length,
+      diagnostics: t.diagnostics.length,
+    };
   }
+
+  // unlock rules refer to other tracks
+  for (const [id, t] of Object.entries(tracks)) {
+    const u = t.singles['track.json']?.unlock;
+    if (!u) continue;
+    const target = tracks[u.track];
+    if (!target || u.track === id) errors.push(`tracks/${id}/track.json: unlock.track "${u.track}" geçersiz`);
+    else
+      for (const mid of u.evidencedModules)
+        if (!target.modules.some((m) => m.id === mid))
+          errors.push(`tracks/${id}/track.json: unlock modül ${mid} "${u.track}" yolunda yok`);
+  }
+  if (!Object.values(tracks).some((t) => t.singles['track.json']?.status === 'active')) errors.push('en az bir aktif yol olmalı');
   if (!existsSync(join(root, 'sql-seed.sql'))) errors.push('sql-seed.sql eksik');
 
-  return { errors, counts: Object.fromEntries([...Object.entries(items).map(([k, v]) => [k, v.length]), ['modules', modules.length], ['diagnostics', diagnostics.length]]) };
+  return { errors, counts };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -147,5 +208,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error(`validate:content — ${errors.length} hata:\n  ` + errors.join('\n  '));
     process.exit(1);
   }
-  console.log('validate:content OK', counts);
+  console.log('validate:content OK', JSON.stringify(counts));
 }

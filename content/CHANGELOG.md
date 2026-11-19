@@ -2,6 +2,16 @@
 
 Bu dosya `legacy/index.html`'den taşınan içeriğe yapılan **eklemeleri** ve **önerileri** kaydeder. Taşınan metinler birebirdir.
 
+## 2026-11-19 — Faz 1: yollar ve kanıt sıkılaştırma
+
+### Taşındı
+- Müfredata ait tüm dosyalar `content/tracks/da-ae/` altına taşındı (metin değişmedi; `tests/content.spec.ts` legacy eşitliğini yeni yolda doğrular).
+
+### Eklendi (yeni metin)
+- `tracks/da-ae/track.json`, `tracks/de/track.json` (yol başlıkları, açıklamalar, DE açılma koşulu, DE içerik üretim promptu `authoringPrompt`).
+- `tracks/de/modules/index.json`: boş. DE içeriği henüz yok, uydurulmadı.
+- `prompts.json` → `progressReview` denetim adımlarıyla yeniden yazıldı; `protocol` 3. ve 4. adım çözüm-görüldü ve link kuralına göre güncellendi.
+
 ## 2026-11-19 — v1 taşıma
 
 ### Taşındı (birebir)

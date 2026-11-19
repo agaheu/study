@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "track",
+  "title": "Öğrenme yolu (track)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "description", "status", "order"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Klasör adıyla aynı olmalı" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "status": { "enum": ["active", "draft"], "description": "draft: içerik taslak; onaylanınca active yapılır" },
+    "order": { "type": "integer" },
+    "unlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["track", "evidencedModules"],
+      "description": "Bu yol, belirtilen yoldaki modüller kanıtlı (evidenced) olunca açılır",
+      "properties": {
+        "track": { "type": "string" },
+        "evidencedModules": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 1 }
+      }
+    },
+    "authoringPrompt": { "type": "string", "description": "Claude'a içerik üretimi için verilecek prompt" }
+  }
+}
