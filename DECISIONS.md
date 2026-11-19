@@ -66,6 +66,14 @@ Kullanıcı kararları (2026-11-19): Pyodide boyutu kabul; portfolyo repoları g
 - **F-17 Progress**: `tracks.<yol>.python` (SQL görevleriyle aynı alanlar). Sürüm 2 kaldı; alan yoksa boş doldurulur.
 - **F-18 Ağ**: Bu çalışma ortamında Pyodide paketlerine erişim için kişisel `study` ortamı oluşturuldu (izinli: `cdn.jsdelivr.net`, `agaheu.github.io`). Node'un yerleşik fetch'i bu ortamda `NODE_USE_ENV_PROXY=1` ister; CI'da gerekmez.
 
+## Faz 3 (sesli anlatım, Z4)
+
+- **F-19 Yazıya dökme**: Kullanıcı kararı "ikisi de". (1) "Site dinlesin": tarayıcının Web Speech API'si (`SpeechRecognition`/`webkitSpeechRecognition`, `en-US`, sürekli). Ses tarayıcının servisinde işlenir (Chrome'da Google, Safari'de Apple); sayfa kayıttan önce bunu söyler. Sessizlikte kapanan tanıma, kullanıcı "Bitir" diyene kadar yeniden başlatılır. (2) "Klavye dikte": zamanlayıcı başlar, kullanıcı telefon klavyesinin mikrofonuyla yazar. Tarayıcı desteklemiyorsa (ör. Firefox) yalnızca (2) açıktır. Seçim `localStorage`'da hatırlanır. iOS Safari desteği bu ortamda test edilemedi.
+- **F-20 Ön kontrol**: `src/lib/speech-metrics.ts` yerel, kaba sayım yapar: kelime, kelime/dk, adım işareti (first/second/then/finally, "1)"), sayı/metrik, dolgu kelimesi (um/uh/like/you know…). İpuçları: adım < 3, sayı < 2, süre aşımı, dolgu ≥ 5. Puan veya kanıt değildir.
+- **F-21 Değerlendirme**: "Claude'a gönder" = bağlam satırı + `prompts.spokenReview` + soru/konu + ölçümler + transkript. Claude'un "Yapı X/5 · Spesifiklik Y/5" satırı sitede kaydedilir. Transkript değişince puan silinir.
+- **F-22 Cuma anlatımı**: Mock sayfasının başında, şu anki haftanın konusu için 3 dakikalık kayıt; anahtar `cuma-<hafta>` (`tracks.<yol>.mock` altında). Mock soruları 2 dakika.
+- **F-23 Kanıt**: Sesli cevaplar modül kanıtına otomatik bağlanmadı (Modül 7/8 manuel onayı Claude'un değerlendirmesine dayanır). Denetim işaretleri puansız transkriptleri ve puan ortalamasını Claude'a raporlar.
+
 ## Bilinen sınırlamalar
 
 - Lighthouse skoru bu ortamda ölçülmedi. Yapılanlar: route bazlı kod bölme; sql.js + wasm (~690 KB, gzip ~340 KB) yalnızca SQL/Python lab'ında yükleniyor. Ana JS paketi gzip ~95 KB.

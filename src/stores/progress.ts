@@ -270,7 +270,27 @@ export const useProgress = defineStore('progress', () => {
   function setMock(id: string, note: string | null) {
     const t = ensure();
     if (note === null) delete t.mock[id];
-    else t.mock[id] = { spokenAt: t.mock[id]?.spokenAt ?? isoLocal(), note };
+    else t.mock[id] = { ...t.mock[id], spokenAt: t.mock[id]?.spokenAt ?? isoLocal(), note };
+    touch();
+  }
+
+  /** Saves a spoken answer's transcript; a new transcript needs a new Claude score. */
+  function saveMockAnswer(id: string, transcript: string, durationSec: number) {
+    const t = ensure();
+    const prev = t.mock[id];
+    t.mock[id] = {
+      spokenAt: isoLocal(),
+      note: prev?.note ?? '',
+      transcript: transcript.trim(),
+      durationSec: Math.round(durationSec),
+      score: prev?.transcript === transcript.trim() ? (prev.score ?? null) : null,
+    };
+    touch();
+  }
+  function setMockScore(id: string, score: { structure: number; specificity: number; note: string } | null) {
+    const m = ensure().mock[id];
+    if (!m) return;
+    m.score = score ? { ...score, at: isoLocal() } : null;
     touch();
   }
 
@@ -378,6 +398,8 @@ export const useProgress = defineStore('progress', () => {
     resetQuiz,
     setFlashcard,
     setMock,
+    saveMockAnswer,
+    setMockScore,
     setDiagAnswer,
     markDiagCopied,
     clearDiag,

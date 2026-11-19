@@ -55,7 +55,7 @@ const moduleTitle = (id: number) => p.tc.modules.find((m) => m.id === id)?.title
             </li>
           </ul>
           <p class="small" style="margin: 4px 0 0">
-            <span>Her gün 20 dk SQL · Cuma sesli anlatım</span>
+            <span>Her gün 20 dk SQL · <RouterLink to="/lab/mock">Cuma sesli anlatım</RouterLink></span>
             <template v-if="w.moduleIds.length">
               ·
               <RouterLink v-for="id in w.moduleIds" :key="id" :to="`/modul/${id}`" style="margin-right: 6px">

@@ -144,6 +144,7 @@ export interface Prompts {
   protocol: string[];
   weekly: PromptDef;
   progressReview: PromptDef;
+  spokenReview: PromptDef;
 }
 
 export interface PageFrontmatter {

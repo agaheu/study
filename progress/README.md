@@ -61,7 +61,7 @@ Site ilerlemeyi tarayıcıda (`localStorage`) tutar. **İlerleme → Dışa akta
 | `python` | Python alıştırması id → `sqlTasks` ile aynı alanlar ve aynı kanıt kuralı (çözüm görülürse 24 saat). |
 | `quiz` | Soru id → seçilen şık (`answer`, 0'dan başlar), `correct`, `at`. |
 | `flashcards` | Kart id → `state`: `know` (biliyorum) veya `again` (tekrar). |
-| `mock` | Mock soru id → `spokenAt` (sesli anlatım yapıldı), `note` (1 satır öz not). |
+| `mock` | Mock soru id veya `cuma-<hafta>` (Cuma anlatımı) → `spokenAt`, `note` (1 satır öz not), `transcript` (yazıya dökülmüş cevap), `durationSec`, `score` (`{ structure, specificity, note, at }`: Claude'un 1–5 puanları; transkript değişince `null`). |
 | `diagnostics` | Modül id → teşhis cevapları (soru sırasıyla) ve `copiedAt` (Claude'a gönderilmek üzere kopyalandığı an). |
 | `program` | `"hafta-madde"` → `true`. Örn. `"3-1"` = Hafta 3'ün 2. maddesi. |
 

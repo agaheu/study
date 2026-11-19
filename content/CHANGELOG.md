@@ -2,6 +2,11 @@
 
 Bu dosya `legacy/index.html`'den taşınan içeriğe yapılan **eklemeleri** ve **önerileri** kaydeder. Taşınan metinler birebirdir.
 
+## 2026-11-19 — Faz 3: sesli anlatım
+
+### Eklendi (YENİ içerik — onay PR incelemesiyle)
+- `prompts.json` → `spokenReview`: sesli cevabın transkriptini Yapı/Spesifiklik (1–5) puanlaması için Claude promptu.
+
 ## 2026-11-19 — Faz 2: Python ve istatistik otomatik kontrolü
 
 ### Eklendi (YENİ içerik — kullanıcı onayı PR incelemesiyle)

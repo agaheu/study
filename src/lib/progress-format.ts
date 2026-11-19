@@ -55,9 +55,20 @@ export interface TrackProgress {
   python: Record<string, SqlTaskProgress>;
   quiz: Record<string, { answer: number; correct: boolean; at: string }>;
   flashcards: Record<string, { state: 'know' | 'again' }>;
-  mock: Record<string, { spokenAt: string; note: string }>;
+  mock: Record<string, MockProgress>;
   diagnostics: Record<string, { answers: string[]; copiedAt: string | null }>;
   program: Record<string, boolean>;
+}
+
+/** Mock question (id from content) or Friday narration (`cuma-<week>`). */
+export interface MockProgress {
+  spokenAt: string;
+  note: string;
+  /** Transcribed answer (browser speech recognition or keyboard dictation), Z4. */
+  transcript?: string;
+  durationSec?: number;
+  /** Scores Claude gave for this transcript (1–5); cleared when the transcript changes. */
+  score?: { structure: number; specificity: number; note: string; at: string } | null;
 }
 
 export interface WeeklyNote {

@@ -80,5 +80,22 @@ export function auditFlags(tc: TrackContent, tp: TrackProgress): AuditFlag[] {
     if (moduleStatus(m, tp) === 'self-done')
       flags.push({ level: 'info', code: 'self-done', text: `Modül ${m.id}: "bitirdim" beyanı var, kanıt yok.` });
   }
+  for (const [id, m] of Object.entries(tp.mock)) {
+    if (m.transcript && !m.score)
+      flags.push({
+        level: 'info',
+        code: 'mock-unscored',
+        text: `Sesli cevap ${id}: transkript kaydedildi, Claude puanı girilmedi.`,
+      });
+  }
+  const scored = Object.values(tp.mock).filter((m) => m.score);
+  if (scored.length) {
+    const avg = (k: 'structure' | 'specificity') => (scored.reduce((a, m) => a + m.score![k], 0) / scored.length).toFixed(1);
+    flags.push({
+      level: 'info',
+      code: 'mock-scores',
+      text: `Sesli cevap puan ortalaması (${scored.length} cevap): Yapı ${avg('structure')}/5 · Spesifiklik ${avg('specificity')}/5.`,
+    });
+  }
   return flags;
 }

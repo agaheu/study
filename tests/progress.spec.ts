@@ -300,6 +300,43 @@ describe('Faz 2: Python kanıtı', () => {
   });
 });
 
+describe('Faz 3: sesli cevap', () => {
+  it('transkript kaydedilir; değişince Claude puanı sıfırlanır; denetim işaretleri', () => {
+    const p = useProgress();
+    p.saveMockAnswer('m01', ' First, I would clarify the metric. ', 95.4);
+    expect(p.tp.mock.m01).toMatchObject({
+      transcript: 'First, I would clarify the metric.',
+      durationSec: 95,
+      score: null,
+      note: '',
+    });
+    expect(auditFlags(da, p.tp).map((f) => f.code)).toContain('mock-unscored');
+    p.setMockScore('m01', { structure: 3, specificity: 2, note: 'sayı yok' });
+    expect(p.tp.mock.m01.score).toMatchObject({ structure: 3, specificity: 2, note: 'sayı yok' });
+    const flags = auditFlags(da, p.tp);
+    expect(flags.map((f) => f.code)).not.toContain('mock-unscored');
+    expect(flags.find((f) => f.code === 'mock-scores')?.text).toBe(
+      'Sesli cevap puan ortalaması (1 cevap): Yapı 3.0/5 · Spesifiklik 2.0/5.',
+    );
+    p.saveMockAnswer('m01', 'First, I would clarify the metric.', 100);
+    expect(p.tp.mock.m01.score).not.toBeNull();
+    p.saveMockAnswer('m01', 'First, clarify. Second, segment by depot.', 110);
+    expect(p.tp.mock.m01.score).toBeNull();
+    p.setMock('m01', 'öz not');
+    expect(p.tp.mock.m01).toMatchObject({ note: 'öz not', transcript: 'First, clarify. Second, segment by depot.' });
+  });
+
+  it('transkript export/import ile korunur', () => {
+    const p = useProgress();
+    p.saveMockAnswer('cuma-1', 'Today I learned three things.', 170);
+    const json = p.snapshot();
+    setActivePinia(createPinia());
+    const q = useProgress();
+    q.importData(JSON.parse(json));
+    expect(q.tp.mock['cuma-1']).toMatchObject({ transcript: 'Today I learned three things.', durationSec: 170 });
+  });
+});
+
 describe('Z7: denetim işaretleri', () => {
   const at = (min: number) => new Date(Date.UTC(2026, 10, 19, 10, min)).toISOString();
 
