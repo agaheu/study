@@ -106,6 +106,7 @@ export interface Assessment {
   skills: Skill[];
   moduleStartWeek: Record<string, number>;
   rules: { moduleId: number; requires: { skill: string; min: number }[] }[];
+  evidenceHint?: string;
 }
 
 export interface Week {

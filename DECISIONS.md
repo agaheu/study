@@ -87,7 +87,7 @@ Kullanıcı kararları (2026-11-19): Pyodide boyutu kabul; portfolyo repoları g
 
 - **F-30 Kapsam**: Kullanıcı onayıyla 11 modül, 16 hafta, cloud = AWS (ilanlarda en sık geçen cloud, DEA-C01 daha ucuz). da-ae Modül 10–11 tekrar edilmez; yol, bu iki modül kanıtlı olunca açılır (F-09).
 - **F-31 Kanıt**: Tarayıcıda kontrol edilebilenler otomatik: Modül 0 = DE Python 1–2 + manuel; Modül 3 = DE SQL 1–3 + manuel; Modül 7 = DE Python 3 + manuel. Diğerleri manuel (gizli repo linki + Claude denetimi; F-04). Modül 8'in bitirme kriteri mock sesli cevap puanına dayanır ama otomatik kanıta bağlanmadı (F-23).
-- **F-32 Seviye tespiti yok**: DE yolu herkes için Modül 0'dan başlar (`assessment.json` yok; taslak yolda zorunlu değil). Yol aktif yapılırken eklenmeli (aktif yolda doğrulama zorunlu kılıyor).
+- **F-32 Seviye tespiti**: (2026-11-20 güncellendi) `tracks/de/assessment.json` eklendi: 9 beceri (Modül 0–8'e birer tane), her biri 4 seviye; beyanla atlama için seviye ≥ 2 (seviye 2 = modülün bitirme kriterini şimdi yapabilirim). Capstone (9) ve sertifika/başvuru (10) beyanla atlanamaz. Kanıt şartı (K2) aynen geçerli. Yola özel kanıt testi metni `assessment.evidenceHint` alanında (yoksa `site.json` → `intros.seviyeKanit`).
 - **F-33 Kontrol motoru**: Python kontrolüne sözlük ve liste karşılaştırması eklendi (sırasız, değerler 2 ondalık; sözlükte anahtar tipi önemli).
 - **F-34 Ağ**: Kaynak doğrulaması için `study` ortamına resmi belge alan adları eklendi (kullanıcı onayıyla).
 - **F-35 Önizleme**: Kilitli/taslak yolun modül listesi Müfredat → Öğrenme yolları altında görünür; içerik ayrıntısı PR'da incelenir.

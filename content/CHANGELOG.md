@@ -2,6 +2,11 @@
 
 Bu dosya `legacy/index.html`'den taşınan içeriğe yapılan **eklemeleri** ve **önerileri** kaydeder. Taşınan metinler birebirdir.
 
+## 2026-11-20 — Data Engineer yolu: seviye tespiti
+
+### Eklendi (YENİ içerik — onay PR incelemesiyle)
+- `tracks/de/assessment.json`: 9 beceri × 4 seviye, modül → hafta eşlemesi, atlama kuralları (seviye ≥ 2), DE'ye özel kanıt testi açıklaması (`evidenceHint`).
+
 ## 2026-11-20 — Data Engineer yolu: taslak içerik
 
 ### Eklendi (YENİ içerik, TASLAK — kullanıcı onayı PR incelemesiyle; aktif yapılana kadar `draft: true`)

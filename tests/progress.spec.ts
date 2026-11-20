@@ -405,7 +405,7 @@ describe('yollar (tracks)', () => {
     p.setActiveTrack('de');
     expect(p.activeTrack).toBe('de');
     expect(p.tc.modules.every((m) => m.draft)).toBe(true);
-    expect(p.placement).toBeNull();
+    expect(p.placement).toMatchObject({ complete: false, answered: 0, total: 9 });
     expect(p.tc.program?.weeks).toHaveLength(16);
     expect(p.contextLine()).toMatch(/^\[VKM\] Yol de · Modül 0 · Hafta 1 /);
     p.recordPythonCheck('de-py01', true);
