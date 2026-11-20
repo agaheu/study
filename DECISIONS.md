@@ -74,6 +74,15 @@ Kullanıcı kararları (2026-11-19): Pyodide boyutu kabul; portfolyo repoları g
 - **F-22 Cuma anlatımı**: Mock sayfasının başında, şu anki haftanın konusu için 3 dakikalık kayıt; anahtar `cuma-<hafta>` (`tracks.<yol>.mock` altında). Mock soruları 2 dakika.
 - **F-23 Kanıt**: Sesli cevaplar modül kanıtına otomatik bağlanmadı (Modül 7/8 manuel onayı Claude'un değerlendirmesine dayanır). Denetim işaretleri puansız transkriptleri ve puan ortalamasını Claude'a raporlar.
 
+## Faz 5 (haftalık tekrar, Z6)
+
+- **F-24 Havuz**: Aktif yoldaki kanıtlı SQL görevleri ve kontrollü Python alıştırmaları. Son doğrulamadan (`evidenceAt` veya son başarılı tekrar `lastReviewAt`) en az 7 gün geçmiş olmalı, askıda olmamalı. Manuel kanıtlar tekrara girmez (Claude denetimi kapsar).
+- **F-25 Seçim**: ISO haftası (Pazartesi başlar, yerel saat) başına bir görev, sitenin ilk açıldığı anda atanır (`ensureWeeklyReview`). Önce son tekrarında başarısız olan görev, sonra en uzun süredir doğrulanmamış olan; eşitlikte içerik sırası. Rastgelelik yok; sonuç tekrarlanabilir.
+- **F-26 Başarısızlık**: "Pes et (çözümü göster)", ya da hafta geçmeden doğru sonucu alamamak (yeni hafta açılınca "yapılmadı" sayılır). Yanlış "Kontrol et" denemeleri başarısızlık değildir; deneme sayısı kaydedilir. *Gerekçe: tatil gibi durumlarda da "yapılmadı" başarısız sayılır; bu bilinçli olarak sıkı tutuldu, unutmayı ölçmek için.*
+- **F-27 Askı**: Aynı görevde üst üste 2 başarısızlık → `suspended: true`. Kanıt sayılmaz; modül "Tekrar gerekli" (`review-needed`) olur, seviye tespitinde atlanamaz. Lab'da yeniden doğru çözülünce (son 24 saatte çözüm görülmemişse) askı kalkar. Başarılı tekrar başarısızlık sayacını sıfırlar.
+- **F-28 Tekrar ekranı**: Lab → Haftalık Tekrar. Boş editör, taslak saklanmaz, çözüm yalnızca "Pes et" ile görünür. Büyük yapıştırmadan sonra gelen geçiş denetim işareti olur.
+- **F-29 Denetim**: askıdaki görevler, son 4 haftadaki yapılmayan/pes edilen tekrarlar ve yapıştırmalı geçişler haftalık Claude raporuna girer.
+
 ## Bilinen sınırlamalar
 
 - Lighthouse skoru bu ortamda ölçülmedi. Yapılanlar: route bazlı kod bölme; sql.js + wasm (~690 KB, gzip ~340 KB) yalnızca SQL/Python lab'ında yükleniyor. Ana JS paketi gzip ~95 KB.

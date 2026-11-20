@@ -20,6 +20,20 @@ export interface EvidenceStatus {
   manualMissingLink: boolean;
 }
 
+/** Evidence that is not suspended by failed weekly reviews (Z6). */
+const live = (t: { evidenceAt: string | null; suspended?: boolean } | undefined) => !!t?.evidenceAt && !t.suspended;
+
+/** Items whose evidence is suspended by failed weekly reviews. */
+export function suspendedItems(m: Module, p: TrackProgress): string[] {
+  return evidenceParts(m).flatMap((d) =>
+    d.kind === 'sql-tasks'
+      ? d.ref.filter((id) => p.sqlTasks[id]?.suspended)
+      : d.kind === 'python'
+        ? d.ref.filter((id) => p.python[id]?.suspended)
+        : [],
+  );
+}
+
 export function evidenceParts(m: Module): EvidencePartDef[] {
   return m.evidence.kind === 'all' ? m.evidence.parts : [m.evidence];
 }
@@ -30,11 +44,7 @@ export function evidenceStatus(m: Module, p: TrackProgress): EvidenceStatus {
   const parts = evidenceParts(m).map((d): EvidencePartStatus => {
     if (d.kind === 'manual') return { kind: 'manual', required: [], passed: [], ok: linked };
     const passed = d.ref.filter((id) =>
-      d.kind === 'sql-tasks'
-        ? !!p.sqlTasks[id]?.evidenceAt
-        : d.kind === 'python'
-          ? !!p.python[id]?.evidenceAt
-          : !!p.quiz[id]?.correct,
+      d.kind === 'sql-tasks' ? live(p.sqlTasks[id]) : d.kind === 'python' ? live(p.python[id]) : !!p.quiz[id]?.correct,
     );
     return { kind: d.kind, required: d.ref, passed, ok: passed.length === d.ref.length };
   });
@@ -50,6 +60,7 @@ export function evidenceStatus(m: Module, p: TrackProgress): EvidenceStatus {
 
 export function moduleStatus(m: Module, p: TrackProgress): ModuleStatus {
   if (evidenceStatus(m, p).ok) return 'evidenced';
+  if (suspendedItems(m, p).length) return 'review-needed';
   return p.modules[m.id]?.status ?? 'not-started';
 }
 
@@ -58,6 +69,7 @@ export const STATUS_LABEL: Record<ModuleStatus, string> = {
   'in-progress': 'Devam ediyor',
   'self-done': 'Bitirdim (beyan)',
   evidenced: 'Kanıtlı tamam',
+  'review-needed': 'Tekrar gerekli',
 };
 
 export const PART_LABEL: Record<EvidencePartDef['kind'], string> = {

@@ -645,6 +645,10 @@ footer {
   background: #dfe9ff;
   color: #0b3f9c;
 }
+.status.review-needed {
+  background: #fdeeec;
+  color: var(--bad);
+}
 .status.evidenced {
   background: #e3f6ed;
   color: var(--free);

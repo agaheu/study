@@ -57,12 +57,13 @@ Site ilerlemeyi tarayıcıda (`localStorage`) tutar. **İlerleme → Dışa akta
 | `assessment` | Seviye tespiti. Beceri anahtarları 0–3 arası seviye. `startModule`/`startWeek`: **kanıt kontrolünden sonraki** başlangıç (K2). `takenAt`: sonucun hesaplandığı an. Yapılmadıysa `null`. |
 | `modules` | Modül id → `status` (`not-started`, `in-progress`, `self-done`), `practiceDone` (işaretlenen uygulama maddeleri, 0'dan başlar), `manualApproval`. **`evidenced` dosyada tutulmaz**; kanıt koşulundan hesaplanır. |
 | `modules.*.manualApproval` | `date`, `note` (Claude'un onay cümlesi), `link` (çıktının https linki; **zorunlu**, yoksa kanıt sayılmaz), `auditedAt` (haftalık değerlendirmede Claude'un denetiminden geçtiği an; onay düzenlenince `null` olur). |
-| `sqlTasks` | Görev id → `attempts` ("Kontrol et" sayısı), `passedAt` (ilk doğru sonuç), `evidenceAt` (kanıt sayılan ilk doğru sonuç), `solutionViewedAt` (son "Çözümü göster" anı). İsteğe bağlı denetim işaretleri: `pastedPass` (kanıt geçişi büyük bir yapıştırmadan hemen sonra geldi), `fromV1` (v1 dosyasından geldi; çözüme bakılıp bakılmadığı bilinmiyor). |
+| `sqlTasks` | Görev id → `attempts` ("Kontrol et" sayısı), `passedAt` (ilk doğru sonuç), `evidenceAt` (kanıt sayılan ilk doğru sonuç), `solutionViewedAt` (son "Çözümü göster" anı). Haftalık tekrar alanları (isteğe bağlı): `lastReviewAt` (son başarılı tekrar), `reviewFails` (üst üste başarısız tekrar), `suspended` (2 başarısızlıktan sonra kanıt askıda). İsteğe bağlı denetim işaretleri: `pastedPass` (kanıt geçişi büyük bir yapıştırmadan hemen sonra geldi), `fromV1` (v1 dosyasından geldi; çözüme bakılıp bakılmadığı bilinmiyor). |
 | `python` | Python alıştırması id → `sqlTasks` ile aynı alanlar ve aynı kanıt kuralı (çözüm görülürse 24 saat). |
 | `quiz` | Soru id → seçilen şık (`answer`, 0'dan başlar), `correct`, `at`. |
 | `flashcards` | Kart id → `state`: `know` (biliyorum) veya `again` (tekrar). |
 | `mock` | Mock soru id veya `cuma-<hafta>` (Cuma anlatımı) → `spokenAt`, `note` (1 satır öz not), `transcript` (yazıya dökülmüş cevap), `durationSec`, `score` (`{ structure, specificity, note, at }`: Claude'un 1–5 puanları; transkript değişince `null`). |
 | `diagnostics` | Modül id → teşhis cevapları (soru sırasıyla) ve `copiedAt` (Claude'a gönderilmek üzere kopyalandığı an). |
+| `reviews` | ISO hafta (`2026-W47`) → haftalık tekrar: `kind` (`sqlTasks`/`python`), `id`, `assignedAt`, `status` (`pending`, `passed`, `failed` = pes edildi, `missed` = hafta bitti), `attempts`, `doneAt`, isteğe bağlı `gaveUp`, `pasted`. |
 | `program` | `"hafta-madde"` → `true`. Örn. `"3-1"` = Hafta 3'ün 2. maddesi. |
 
 Id'ler `content/tracks/<yol>/` dosyalarındaki `id` alanlarıdır (ör. `q01` → `content/tracks/da-ae/quiz.json`).
@@ -76,6 +77,8 @@ Id'ler `content/tracks/<yol>/` dosyalarındaki `id` alanlarıdır (ör. `q01` �
 - `all`: `parts` içindeki her koşul sağlanmalı (ör. Modül 6 = 6 Python alıştırması + manuel onay).
 - `quiz`: `ref` listesindeki tüm soruların `correct` değeri `true`.
 - `manual`: `manualApproval` dolu **ve** `link` geçerli bir `https://` adresi.
+
+SQL/Python görevi `suspended: true` ise kanıt sayılmaz; modül "Tekrar gerekli" görünür.
 
 SQL ve Python'da `evidenceAt` yalnızca şu durumda yazılır: çözüm hiç görülmedi, ya da son "Çözümü göster"den en az 24 saat sonra doğru sonuç alındı. Çözüm görülünce editör taslağı silinir ve bekleme süresince saklanmaz.
 
