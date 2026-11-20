@@ -68,6 +68,25 @@ describe('görevler', () => {
   });
 });
 
+describe('DE yolu SQL görevleri (taslak)', () => {
+  const de = getTrack('de').sqlTasks;
+  it('3 görev', () => expect(de.map((t) => t.id)).toEqual(['de1', 'de2', 'de3']));
+  it.each(de.map((t) => [t.id, t] as const))('%s çalışır, sütunlar beklenenle aynı, sonuç boş değil', (_id, t) => {
+    const res = runSQL(db, t.solution);
+    expect(res.columns).toEqual(t.expectedColumns);
+    expect(res.values.length).toBeGreaterThan(0);
+  });
+  it('de1 gerçekten boşluklu seriler içerir (konteyner sayısından fazla satır)', () => {
+    const rows = runSQL(db, de[0].solution).values;
+    expect(new Set(rows.map((r) => r[0])).size).toBeLessThan(rows.length);
+  });
+  it('de3: her konteynerin son kaydında valid_to NULL', () => {
+    const rows = runSQL(db, de[2].solution).values;
+    const last = new Map(rows.map((r) => [r[0], r[3]]));
+    expect([...last.values()].every((v) => v === null)).toBe(true);
+  });
+});
+
 describe('eşleşmedi mesajı', () => {
   const ref = () => runSQL(db, sqlTasks.find((x) => x.id === '1')!.solution);
   const msg = (sql: string) => {

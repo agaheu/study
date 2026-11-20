@@ -1,0 +1,49 @@
+{
+  "id": 3,
+  "slug": "modelleme-depolama",
+  "title": "DE için modelleme ve depolama",
+  "hours": "12-15 saat",
+  "goal": "Büyük veride doğru dosya biçimi, partition ve tarihçe (SCD2) tasarımı; bunu SQL'de kurabilmek.",
+  "topics": [
+    "Satır vs sütun bazlı depolama; Parquet neden analitik için iyi",
+    "Partition ve clustering: taranan veriyi azaltmak, küçük dosya problemi",
+    "Lakehouse kavramı: tablo biçimleri (Delta Lake, Apache Iceberg) ve ACID",
+    "SCD Type 2'yi olay verisinden üretmek (geçerlilik aralığı, LEAD)",
+    "Gaps & islands ve sessionization kalıpları",
+    "Data Vault ve One Big Table (tanım düzeyinde, ne zaman)"
+  ],
+  "notes": "DE mülakatında modelleme sorusu analist versiyonundan bir adım ileridir: \"bu tabloyu nasıl partitionlarsın, tarihçeyi nasıl tutarsın, sorgu neden 2 milyar satırı tarıyor?\" Lab'daki üç SQL görevi DE mülakatlarında sık geçen kalıpları çalıştırır: **gaps & islands** (kesintisiz dönemler), **sessionization** (olayları oturumlara bölmek) ve olay verisinden **SCD2 tarihçesi** üretmek.",
+  "practice": [
+    "Lab → SQL: DE görev 1-3 (gaps & islands, sessionization, SCD2)",
+    "Modül 2'deki S3 verisini tarih bazlı partitionla, Athena'da taranan veri miktarını partition öncesi/sonrası karşılaştır",
+    "Delta Lake ve Iceberg'i 1 sayfada karşılaştır (kendi cümlelerinle)"
+  ],
+  "doneCriteria": "Üç DE SQL görevi lab'da kanıtlı; partition öncesi/sonrası taranan veri karşılaştırması ve tablo biçimi karşılaştırması repoda.",
+  "claudePrompt": "DE yolu Modül 3 (modelleme ve depolama) için eğitmenim ol. Parquet, partition/clustering, küçük dosya problemi, Delta/Iceberg ve SCD2 konularını işle. Bana konteyner hareket verisi için bir lakehouse tablo tasarımı yaptır (grain, partition anahtarı, tarihçe) ve mülakatçı gibi sorgula: \"günde 50 milyon olay gelirse ne değişir?\"",
+  "prerequisites": [
+    2
+  ],
+  "evidence": {
+    "kind": "all",
+    "parts": [
+      {
+        "kind": "sql-tasks",
+        "ref": [
+          "de1",
+          "de2",
+          "de3"
+        ]
+      },
+      {
+        "kind": "manual",
+        "ref": []
+      }
+    ]
+  },
+  "draft": true,
+  "sources": [
+    "https://parquet.apache.org/docs/",
+    "https://iceberg.apache.org/docs/latest/",
+    "https://docs.delta.io/index.html"
+  ]
+}

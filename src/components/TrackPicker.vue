@@ -53,6 +53,16 @@ const unlockRows = (m: TrackMeta) => {
         </button>
         <CopyButton v-if="t.meta.authoringPrompt" :text="t.meta.authoringPrompt" label="İçerik üretim promptunu kopyala" />
       </div>
+      <details v-if="t.meta.id !== p.activeTrack && t.modules.length" style="margin-top: 8px">
+        <summary>Modülleri önizle ({{ t.modules.length }}{{ t.modules.some((m) => m.draft) ? ', taslak' : '' }})</summary>
+        <ol start="0" class="small" style="margin: 6px 0 0">
+          <li v-for="m in t.modules" :key="m.id">
+            <b>{{ m.title }}</b> <span class="pill">{{ m.hours }}</span>
+            <div>{{ m.goal }}</div>
+          </li>
+        </ol>
+        <p v-if="t.program" class="small" style="margin: 6px 0 0">Program: {{ t.program.weeks.length }} hafta.</p>
+      </details>
       <p v-if="t.meta.id !== p.activeTrack && !t.modules.length" class="small" style="margin: 6px 0 0">
         Henüz modül yok; içerik Claude ile taslak olarak üretilip onaylandıktan sonra eklenecek.
       </p>

@@ -1,0 +1,36 @@
+{
+  "id": 4,
+  "slug": "spark",
+  "title": "Spark ile toplu işleme",
+  "hours": "24-30 saat",
+  "goal": "PySpark ile büyük veriyi dönüştürmek; yavaş işin sebebini (shuffle, skew, partition) bulabilmek.",
+  "topics": [
+    "Spark mimarisi: driver, executor, lazy evaluation, transformation vs action",
+    "DataFrame API ve Spark SQL",
+    "Partition sayısı, shuffle, wide vs narrow transformation",
+    "Join stratejileri: broadcast join, sort-merge join; veri çarpıklığı (skew)",
+    "Spark UI okuma: stage, task süresi dağılımı",
+    "Yerelde (Docker) veya Databricks ortamında çalıştırma"
+  ],
+  "notes": "Spark, teknoloji odaklı DE ilanlarında sık geçiyor (piyasa notları: %43; Databricks %29). Mülakatta sorulan genelde API değil, **performans nedenidir**: \"bir task diğerlerinden 10 kat uzun sürüyor\" sorusunun cevabı skew ve shuffle'dır. Bu modülde aynı dönüşümü önce pandas sonra PySpark ile yazıp farkı görürsün.",
+  "practice": [
+    "Modül 3 verisini PySpark ile dönüştür (aylık özet + SCD2), Parquet olarak yaz",
+    "Bilerek çarpık (skewed) bir join kur, Spark UI'da gör, broadcast veya salting ile düzelt",
+    "DE Zoomcamp batch (Spark) modülü"
+  ],
+  "doneCriteria": "PySpark işi repoda çalışıyor; skew deneyinin önce/sonra Spark UI ekran görüntüleri ve 1 paragraflık açıklaması README'de.",
+  "claudePrompt": "DE yolu Modül 4 (Spark) için eğitmenim ol. Spark mimarisi, lazy evaluation, shuffle, join stratejileri ve skew konularını örnekle anlat. Kodumu ve Spark UI ekran görüntülerimi paylaşınca darboğazı birlikte bulalım; sonunda \"bu iş neden yavaş?\" tarzı 3 mülakat sorusu sor.",
+  "prerequisites": [
+    3
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  },
+  "draft": true,
+  "sources": [
+    "https://spark.apache.org/docs/latest/api/python/index.html",
+    "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+    "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+  ]
+}

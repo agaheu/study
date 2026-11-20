@@ -1,0 +1,36 @@
+{
+  "id": 1,
+  "slug": "docker-git-ci",
+  "title": "Docker, Git akışı ve CI",
+  "hours": "12-15 saat",
+  "goal": "Pipeline kodunu her makinede aynı çalışan bir konteynere koymak ve her push'ta otomatik test ettirmek.",
+  "topics": [
+    "Docker: image, container, Dockerfile, katman önbelleği",
+    "docker compose ile birden fazla servis (ör. Postgres + uygulama)",
+    "Ortam değişkenleri ve gizli bilgilerin (secret) koda girmemesi",
+    "Git akışı: branch, pull request, kod incelemesi, anlamlı commit",
+    "GitHub Actions: her push'ta lint + test; başarısız testte merge yok",
+    "Makefile veya script ile tek komutla çalıştırma"
+  ],
+  "notes": "Data engineer'ın teslim ettiği şey bir notebook değil, **başkasının makinesinde de çalışan** bir servistir. Docker bunu garanti eder, CI ise bozulan kodun ana dala girmesini engeller. Bu modülde Modül 0'daki paketi konteynere koyup her push'ta test ettiriyorsun; sonraki tüm modüller bu iskeletin üzerine kurulur.",
+  "practice": [
+    "Modül 0 paketine Dockerfile ve docker-compose.yml ekle (Postgres'e yükleme dahil)",
+    "GitHub Actions ile her push'ta pytest çalıştır",
+    "README'ye \"tek komutla çalıştır\" bölümü yaz"
+  ],
+  "doneCriteria": "Repo'da Dockerfile + compose çalışıyor, CI son commit'te yeşil; README'deki tek komut temiz bir makinede sonucu üretiyor.",
+  "claudePrompt": "DE yolu Modül 1 (Docker, Git, CI) için eğitmenim ol. Docker image/container farkını, compose ile çok servisli yapıyı ve GitHub Actions ile test otomasyonunu adım adım yaptır. Dockerfile'ımı ve workflow dosyamı paylaşınca güvenlik (secret), önbellek ve tekrarlanabilirlik açısından eleştir.",
+  "prerequisites": [
+    0
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  },
+  "draft": true,
+  "sources": [
+    "https://docs.docker.com/compose/",
+    "https://docs.github.com/en/actions",
+    "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+  ]
+}

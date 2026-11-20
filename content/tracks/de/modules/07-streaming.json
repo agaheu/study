@@ -1,0 +1,47 @@
+{
+  "id": 7,
+  "slug": "streaming",
+  "title": "Streaming temelleri",
+  "hours": "24-30 saat",
+  "goal": "Olay akışını doğru işlemek: Kafka kavramları, olay zamanı, watermark, geç gelen veri.",
+  "topics": [
+    "Kafka: topic, partition, offset, consumer group, retention",
+    "Teslim garantileri: at-most-once, at-least-once, exactly-once (kavram)",
+    "Olay zamanı vs işlem zamanı; pencereler (tumbling, sliding, session)",
+    "Watermark ve geç gelen veri: bekle, at veya düzelt",
+    "Batch mi streaming mi: tazelik, doğruluk ve maliyet dengesi",
+    "Yerelde Kafka (Docker) ile küçük üretici/tüketici"
+  ],
+  "notes": "Piyasa notlarında Kafka streaming rollerinde geçiyor (teknoloji örnekleminde %31). Streaming'in zor kısmı araç değil **zamandır**: olaylar sırasız gelir ve \"bu pencere bitti mi?\" sorusu watermark ile cevaplanır. Lab'daki alıştırma bunu saf Python ile modeller: geç olayları say, pencereleri olay zamanına göre doldur.",
+  "practice": [
+    "Lab → Python: DE alıştırma 3 (olay zamanı, watermark, geç veri)",
+    "Docker ile Kafka (veya uyumlu bir broker) kur; shipments olaylarını üret, tüketici ile aylık sayımları güncelle",
+    "DE Zoomcamp streaming modülü"
+  ],
+  "doneCriteria": "DE Python alıştırma 3 lab'da kanıtlı; Kafka üretici/tüketici örneği repoda, geç veri politikası README'de açıklanmış.",
+  "claudePrompt": "DE yolu Modül 7 (streaming) için eğitmenim ol. Kafka kavramlarını, teslim garantilerini, olay zamanı/işlem zamanı farkını, pencereleri ve watermark'ı örnekle anlat. Sonra \"konteyner GPS olaylarından gerçek zamanlı panel + güvenilir günlük rapor\" senaryosunu katman katman tasarlat ve geç gelen veri politikamı sorgula.",
+  "prerequisites": [
+    6
+  ],
+  "evidence": {
+    "kind": "all",
+    "parts": [
+      {
+        "kind": "python",
+        "ref": [
+          "de-py03"
+        ]
+      },
+      {
+        "kind": "manual",
+        "ref": []
+      }
+    ]
+  },
+  "draft": true,
+  "sources": [
+    "https://kafka.apache.org/documentation/",
+    "https://www.oreilly.com/radar/the-world-beyond-batch-streaming-101/",
+    "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+  ]
+}

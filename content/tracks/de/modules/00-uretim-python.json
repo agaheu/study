@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "uretim-python",
+  "title": "Üretim kalitesinde Python",
+  "hours": "24-30 saat",
+  "goal": "Notebook Python'undan pipeline Python'una geçmek: test edilen, loglayan, hatayı yöneten, tekrar çalıştırılabilir kod.",
+  "topics": [
+    "Proje yapısı: paket, modül, sanal ortam (venv), bağımlılık sabitleme (requirements / pyproject)",
+    "pytest ile birim testi; fixture; veri dönüşüm fonksiyonlarını test etmek",
+    "logging: seviye, format; print yerine log",
+    "Hata yönetimi: özel exception, retry (üstel bekleme), kısmi başarısızlık",
+    "API'den veri çekme: sayfalama, rate limit, zaman aşımı; requests",
+    "Dosya biçimleri: CSV, JSON (satır bazlı JSON), Parquet; pandas'sız satır satır işleme (csv modülü)",
+    "İdempotent yükleme: aynı girdiyle tekrar çalışınca aynı sonuç (upsert, partition overwrite)"
+  ],
+  "notes": "Analist Python'u ile DE Python'u arasındaki fark, kodun **tekrar ve gözetimsiz çalışmasıdır**: her fonksiyon test edilir, her hata loglanır, her yükleme tekrar çalıştırıldığında çift kayıt yaratmaz. Mülakatta Python turu genellikle veri işleme, dosya ve hata yönetimi üzerinedir (piyasa notlarındaki ~%70 döngü verisi). Lab'daki iki alıştırma bu iki kası çalıştırır: pandas'sız toplulaştırma ve idempotent upsert.",
+  "practice": [
+    "Lab → Python: DE alıştırma 1 (pandas'sız toplulaştırma) ve 2 (idempotent upsert)",
+    "Kendi ortamında: shipments.csv'yi okuyan, temizleyen ve Parquet'e yazan küçük bir paket; en az 5 pytest testi",
+    "Aynı script'e logging ve retry ekle; bilerek hata üret, logda gör"
+  ],
+  "doneCriteria": "İki DE Python alıştırması lab'da kanıtlı; paket repoda, testler geçiyor, README'de nasıl çalıştırılacağı yazıyor.",
+  "claudePrompt": "DE yolu Modül 0 (üretim kalitesinde Python) için eğitmenim ol. Önce 5 soruluk teşhis yap (proje yapısı, pytest, logging, retry, idempotency). Sonra shipments.csv benzeri bir veriyle küçük bir ETL paketi kurdur: fonksiyonları ayır, pytest testleri yazdır, logging ve retry ekle. Kodumu kıdemli bir data engineer gibi gözden geçir; özellikle tekrar çalıştırıldığında çift kayıt oluşup oluşmadığını sor.",
+  "prerequisites": [],
+  "evidence": {
+    "kind": "all",
+    "parts": [
+      {
+        "kind": "python",
+        "ref": [
+          "de-py01",
+          "de-py02"
+        ]
+      },
+      {
+        "kind": "manual",
+        "ref": []
+      }
+    ]
+  },
+  "draft": true,
+  "sources": [
+    "https://docs.pytest.org/en/stable/",
+    "https://docs.python.org/3/library/logging.html",
+    "https://requests.readthedocs.io/en/latest/",
+    "https://parquet.apache.org/docs/"
+  ]
+}

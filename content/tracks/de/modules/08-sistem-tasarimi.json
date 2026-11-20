@@ -1,0 +1,33 @@
+{
+  "id": 8,
+  "slug": "sistem-tasarimi",
+  "title": "Veri sistemleri tasarımı (mülakat)",
+  "hours": "12-15 saat",
+  "goal": "System design turunda bir veri platformunu katman katman, gerekçeleriyle ve İngilizce anlatabilmek.",
+  "topics": [
+    "Çerçeve: gereksinim → hacim/tazelik → kaynak → ingestion → depolama → dönüşüm → servis → kalite/izleme",
+    "İdempotency, geç veri, yeniden işleme (reprocessing)",
+    "Maliyet ve ölçek: partition, dosya boyutu, hesaplama türü",
+    "Ödünleşim (trade-off) cümleleri: tazelik vs doğruluk vs maliyet",
+    "Çizim: kutular + oklar + her okta veri biçimi ve sıklık"
+  ],
+  "notes": "Piyasa notlarına göre DE döngülerinin ~%65'inde system design turu var. Puanı getiren doğru araç adı değil, **sorulara önce gereksinim sorarak başlamak** ve her katmanda \"hata olursa ne olur?\" demektir. Bu modülde Lab → Mock'taki DE sorularını sesli cevaplayıp Claude'a puanlatırsın.",
+  "practice": [
+    "Lab → Mock: DE sistem tasarımı soruları (sesli, 2 dakika, Claude puanı)",
+    "Kendi capstone fikrinin 1 sayfalık tasarım dokümanı (kutu-ok diyagramı + trade-off'lar)"
+  ],
+  "doneCriteria": "DE mock sorularının hepsi sesli cevaplanmış ve Claude puanı ≥ 3/5 (yapı ve spesifiklik); tasarım dokümanı repoda.",
+  "claudePrompt": "DE yolu Modül 8 (sistem tasarımı) için mülakatçım ol. Bana bir veri platformu tasarım sorusu sor (lojistik alanından), cevabımı \"gereksinim → hacim → katmanlar → hata senaryoları → maliyet\" sırasıyla iste. Her katmanda \"neden bu, alternatifi ne, ölçek 100 katına çıkarsa?\" diye sorgula ve sonunda yapı/spesifiklik puanı ver.",
+  "prerequisites": [
+    7
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  },
+  "draft": true,
+  "sources": [
+    "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+    "https://www.oreilly.com/radar/the-world-beyond-batch-streaming-101/"
+  ]
+}

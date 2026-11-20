@@ -66,6 +66,27 @@ def _vkm_rows(df):
     rows.sort(key=lambda r: json.dumps(r, default=str))
     return rows
 
+def _vkm_items(x):
+    if isinstance(x, dict):
+        rows = [[_vkm_cell(k), _vkm_cell(v)] for k, v in x.items()]
+    else:
+        rows = [[_vkm_cell(v)] for v in x]
+    rows.sort(key=lambda r: json.dumps(r, default=str))
+    return rows
+
+def _vkm_hits(a, b):
+    pool = {}
+    for r in a:
+        k = json.dumps(r, default=str)
+        pool[k] = pool.get(k, 0) + 1
+    hit = 0
+    for r in b:
+        k = json.dumps(r, default=str)
+        if pool.get(k, 0) > 0:
+            pool[k] -= 1
+            hit += 1
+    return hit
+
 def _vkm_compare(user, ref, spec_json):
     spec = json.loads(spec_json)
     problems = []
@@ -86,6 +107,17 @@ def _vkm_compare(user, ref, spec_json):
             problems.append("Referans çözümde \x60" + name + "\x60 yok (içerik hatası).")
             continue
         r0 = options[0]
+        if isinstance(r0, dict) or isinstance(r0, (list, tuple, set)):
+            kind = "sözlük" if isinstance(r0, dict) else "liste"
+            if isinstance(r0, dict) != isinstance(u, dict) or not isinstance(u, (dict, list, tuple, set)):
+                problems.append("\x60" + name + "\x60 bir " + kind + " olmalı, " + type(u).__name__ + " bulundu.")
+                continue
+            a, b = _vkm_items(u), _vkm_items(r0)
+            if a != b:
+                hit = _vkm_hits(a, b)
+                unit = "anahtar" if kind == "sözlük" else "eleman"
+                problems.append("\x60" + name + "\x60 eşleşmedi: beklenen " + str(len(b)) + " " + unit + ", senin " + str(len(a)) + "; " + str(hit) + " tanesi tutuyor.")
+            continue
         if _vkm_is_num(r0):
             if not _vkm_is_num(u):
                 problems.append("\x60" + name + "\x60 bir sayı olmalı, " + type(u).__name__ + " bulundu.")

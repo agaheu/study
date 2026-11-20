@@ -392,16 +392,25 @@ describe('yollar (tracks)', () => {
     expect(p.trackUnlocked(getTrack('de').meta)).toBe(false);
   });
 
-  it('de, da-ae Modül 10 ve 11 kanıtlı olunca açılır; modülü olmadığı için yine de etkinleştirilemez', () => {
+  it('de kilitliyken etkinleştirilemez; da-ae Modül 10 ve 11 kanıtlı olunca açılır ve taslak olarak etkinleşir', () => {
     const p = useProgress();
     const de = getTrack('de').meta;
+    p.setActiveTrack('de');
+    expect(p.activeTrack).toBe('da-ae');
     p.setManualApproval(10, { date: '2026-11-19', note: 'ok', link: LINK });
     expect(p.trackUnlocked(de)).toBe(false);
     p.setManualApproval(11, { date: '2026-11-19', note: 'ok', link: LINK });
     expect(p.trackUnlocked(de)).toBe(true);
-    expect(p.canActivate(de)).toBe(false);
+    expect(p.canActivate(de)).toBe(true);
     p.setActiveTrack('de');
-    expect(p.activeTrack).toBe('da-ae');
+    expect(p.activeTrack).toBe('de');
+    expect(p.tc.modules.every((m) => m.draft)).toBe(true);
+    expect(p.placement).toBeNull();
+    expect(p.tc.program?.weeks).toHaveLength(16);
+    expect(p.contextLine()).toMatch(/^\[VKM\] Yol de · Modül 0 · Hafta 1 /);
+    p.recordPythonCheck('de-py01', true);
+    expect(p.data.tracks.de.python['de-py01'].evidenceAt).toBeTruthy();
+    expect(p.data.tracks['da-ae'].python['de-py01']).toBeUndefined();
   });
 
   it('bağlam satırı formatı', () => {

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "de1",
+    "title": "DE 1. Kesintisiz sevkiyat yılları (gaps & islands)",
+    "description": "İptal edilmemiş sevkiyatlarda, her konteynerin sevkiyat yaptığı yılları (depart_date yılı) kesintisiz serilere ayır: ardışık yıllar tek seri sayılır, aradaki boş yıl yeni seri başlatır. Sütunlar: container_id, start_year, end_year, years. İpucu: yıl − ROW_NUMBER() seri boyunca sabit kalır.",
+    "expectedColumns": [
+      "container_id",
+      "start_year",
+      "end_year",
+      "years"
+    ],
+    "solution": "WITH y AS (SELECT DISTINCT container_id, CAST(strftime('%Y', depart_date) AS INTEGER) AS yr FROM shipments WHERE status <> 'cancelled'), g AS (SELECT container_id, yr, yr - ROW_NUMBER() OVER (PARTITION BY container_id ORDER BY yr) AS grp FROM y) SELECT container_id, MIN(yr) AS start_year, MAX(yr) AS end_year, COUNT(*) AS years FROM g GROUP BY container_id, grp ORDER BY container_id, start_year;",
+    "difficulty": "ileri",
+    "moduleId": 3
+  },
+  {
+    "id": "de2",
+    "title": "DE 2. Sevkiyat oturumları (sessionization)",
+    "description": "Her konteynerin sevkiyatlarını kalkış tarihine göre sırala (eşitlikte shipment_id). İlk sevkiyat ve bir öncekinden 180 günden fazla sonra kalkan sevkiyat yeni bir \"oturum\" başlatır. Konteyner başına oturum sayısı ve toplam sevkiyat sayısı. Sütunlar: container_id, sessions, shipments.",
+    "expectedColumns": [
+      "container_id",
+      "sessions",
+      "shipments"
+    ],
+    "solution": "WITH s AS (SELECT container_id, depart_date, LAG(depart_date) OVER (PARTITION BY container_id ORDER BY depart_date, shipment_id) AS prev FROM shipments), f AS (SELECT container_id, CASE WHEN prev IS NULL OR julianday(depart_date) - julianday(prev) > 180 THEN 1 ELSE 0 END AS new_session FROM s) SELECT container_id, SUM(new_session) AS sessions, COUNT(*) AS shipments FROM f GROUP BY container_id ORDER BY sessions DESC, container_id;",
+    "difficulty": "ileri",
+    "moduleId": 3
+  },
+  {
+    "id": "de3",
+    "title": "DE 3. Konum tarihçesi (olay verisinden SCD2)",
+    "description": "Teslim edilmiş (delivered) sevkiyatlardan her konteynerin hangi depoda hangi tarihten itibaren bulunduğunun tarihçesini üret: varış deposu (dest_depot_id) ve varış tarihi geçerlilik başlangıcıdır; bitiş, aynı konteynerin bir sonraki varış tarihidir (son kayıt için NULL). Eşit tarihte shipment_id sırası. Sütunlar: container_id, depot_id, valid_from, valid_to.",
+    "expectedColumns": [
+      "container_id",
+      "depot_id",
+      "valid_from",
+      "valid_to"
+    ],
+    "solution": "WITH a AS (SELECT container_id, dest_depot_id AS depot_id, arrive_date AS valid_from, shipment_id FROM shipments WHERE status = 'delivered') SELECT container_id, depot_id, valid_from, LEAD(valid_from) OVER (PARTITION BY container_id ORDER BY valid_from, shipment_id) AS valid_to FROM a ORDER BY container_id, valid_from;",
+    "difficulty": "ileri",
+    "moduleId": 3
+  }
+]

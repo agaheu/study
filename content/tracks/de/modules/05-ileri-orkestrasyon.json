@@ -1,0 +1,34 @@
+{
+  "id": 5,
+  "slug": "ileri-orkestrasyon",
+  "title": "İleri orkestrasyon",
+  "hours": "12-15 saat",
+  "goal": "Airflow girişinin (da-ae Modül 11) üzerine: backfill, sensör, dinamik DAG ve DAG testleri ile güvenilir zamanlama.",
+  "topics": [
+    "Backfill ve catchup; geçmiş dönemleri güvenle yeniden çalıştırmak",
+    "Sensor ve dış bağımlılık bekleme; zaman aşımı",
+    "Dinamik DAG / dynamic task mapping",
+    "DAG testleri ve iyi uygulamalar (top-level kodda ağır iş yok)",
+    "Uyarı (alerting) ve SLA kavramı",
+    "Alternatifler: Prefect, Dagster, Kestra (kavramsal karşılaştırma)"
+  ],
+  "notes": "Orkestratörün işi zamanlamak değil, **hata olduğunda ne olacağını** tanımlamaktır: retry, backfill, alarm. Airflow'un kendi \"Best Practices\" sayfası iki şeyi öne çıkarır: DAG dosyasında operatör ve bağımlılık tanımı dışında top-level kod yazmamak, ve görevleri veritabanı işlemi (transaction) gibi düşünmek: her yeniden çalıştırmada aynı sonucu üretmeli (INSERT yerine UPSERT, belirli bir partition'a okuma/yazma). Bu modülde Modül 0-4 parçalarını tek DAG'da birleştirirsin.",
+  "practice": [
+    "Modül 0-4 adımlarını tek bir Airflow DAG'ında birleştir (ingestion → S3 → Spark/Athena)",
+    "Bir haftalık backfill'i iki kez çalıştır; çift kayıt olmadığını göster",
+    "DAG için en az 2 test (import hatası yok, görev sayısı/bağımlılık doğru)"
+  ],
+  "doneCriteria": "DAG repoda, testleri CI'da çalışıyor; iki kez çalıştırılan backfill sonucu aynı (kanıt: satır sayıları README'de).",
+  "claudePrompt": "DE yolu Modül 5 (ileri orkestrasyon) için eğitmenim ol. Backfill, catchup, sensor, dynamic task mapping, DAG testleri ve alerting konularını işle. DAG kodumu paylaşınca Airflow best practices açısından eleştir ve \"pipeline yarıda kaldı, tekrar çalıştırdım, ne olur?\" senaryosunu adım adım sorgula.",
+  "prerequisites": [
+    4
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  },
+  "draft": true,
+  "sources": [
+    "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+  ]
+}

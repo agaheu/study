@@ -1,0 +1,35 @@
+{
+  "id": 6,
+  "slug": "veri-kalitesi-gozlem",
+  "title": "Veri kalitesi ve gözlemlenebilirlik",
+  "hours": "12-15 saat",
+  "goal": "Pipeline'a kalite kapısı koymak: kötü veri yayınlanmadan durdurulsun, sorun olduğunda haber gelsin.",
+  "topics": [
+    "Kalite boyutları: tamlık, tekillik, geçerlilik, tutarlılık, güncellik",
+    "dbt testleri (unique, not_null, accepted_values, relationships) ve custom test",
+    "Great Expectations ile beklenti tanımları (kavram ve küçük örnek)",
+    "Veri sözleşmesi (data contract): üretici ve tüketici arasında şema anlaşması",
+    "Gözlemlenebilirlik: satır sayısı, tazelik (freshness), dağılım değişimi; alarm eşiği",
+    "Lineage: bir hatanın hangi raporları etkilediğini bulmak"
+  ],
+  "notes": "Piyasa notlarında data quality, DE ilanlarının %43'ünde geçiyor. Kalite kontrolü pipeline'ın sonunda değil **yayından önce** olmalı: test başarısızsa downstream tablolar güncellenmez. da-ae Modül 8'deki kalite sorguları burada otomatik kapıya dönüşür.",
+  "practice": [
+    "Modül 5 DAG'ına kalite kapısı ekle (dbt test veya Great Expectations); başarısızsa yayın durur",
+    "Satır sayısı ve tazelik için basit bir izleme + alarm (ör. e-posta/Slack webhook)",
+    "Bir şema değişikliğini bilerek boz; kapının yakaladığını göster"
+  ],
+  "doneCriteria": "Kalite kapısı DAG'da çalışıyor; bilerek bozulan veride yayının durduğu ve alarmın geldiği kanıtlarıyla README'de.",
+  "claudePrompt": "DE yolu Modül 6 (veri kalitesi ve gözlemlenebilirlik) için eğitmenim ol. Kalite boyutları, dbt testleri, Great Expectations, veri sözleşmesi ve freshness izleme konularını işle. Pipeline'ım için hangi testlerin hangi katmanda olması gerektiğini birlikte tasarlayalım; sonra bir \"gece yarısı alarmı\" senaryosunda adım adım ne yapacağımı sor.",
+  "prerequisites": [
+    5
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  },
+  "draft": true,
+  "sources": [
+    "https://docs.getdbt.com/docs/build/data-tests",
+    "https://docs.greatexpectations.io/docs/home/"
+  ]
+}
