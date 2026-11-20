@@ -1,0 +1,40 @@
+{
+  "id": 2,
+  "slug": "aws-temelleri",
+  "title": "AWS: depolama, yetki, sunucusuz işleme",
+  "hours": "24-30 saat",
+  "goal": "Bir pipeline'ı AWS üzerinde kurabilecek kadar S3, IAM, Glue, Athena ve Lambda bilmek; maliyeti kontrol altında tutmak.",
+  "topics": [
+    "Hesap güvenliği: root kullanıcı, MFA, IAM kullanıcı/rol, en az yetki ilkesi",
+    "S3: bucket, prefix (klasör mantığı), depolama sınıfları, lifecycle kuralı",
+    "Glue Data Catalog ve crawler; Glue job (Spark tabanlı) kavramı",
+    "Athena ile S3'teki Parquet üzerinde SQL; partition ile taranan veriyi azaltmak",
+    "Lambda ile olay tetikli küçük işler (ör. S3'e dosya gelince)",
+    "Maliyet: AWS Budgets ile bütçe alarmı; kullanılmayan kaynağı silme"
+  ],
+  "notes": "Piyasa notlarında AWS, DE ilanlarında en sık geçen cloud (%44). Bu modülün hedefi tüm servisleri öğrenmek değil, **tek bir uçtan uca akış** kurmak: dosya S3'e gelir, katalog güncellenir, Athena ile sorgulanır. Hesabı açar açmaz MFA ve bütçe alarmı kur; ücretsiz kullanım koşulları değişebildiği için güncel koşulları AWS'nin kendi sayfasından kontrol et. AWS Certified Data Engineer – Associate (DEA-C01) sınavı Modül 10'da değerlendirilir.",
+  "practice": [
+    "AWS hesabı: MFA, IAM kullanıcısı, bütçe alarmı",
+    "Modül 0 çıktısını (Parquet) S3'e yükle, Glue crawler ile kataloğa al, Athena ile sorgula",
+    "S3'e dosya gelince çalışan bir Lambda (ör. satır sayısını loglayan)"
+  ],
+  "doneCriteria": "S3 → Glue Catalog → Athena akışı çalışıyor; IAM rolü en az yetkiyle tanımlı; bütçe alarmı kurulu; adımlar ve maliyet notu README'de.",
+  "claudePrompt": "DE yolu Modül 2 (AWS) için eğitmenim ol. Önce hesap güvenliği ve bütçe alarmını kontrol et. Sonra S3, IAM rolleri, Glue Data Catalog, Athena ve Lambda ile küçük bir akış kurdur; her adımda neden bu servis, neye mal olur ve hangi yetki gerekir diye sor. Sonunda DEA-C01 tarzı 10 soruluk bir kontrol yap.",
+  "prerequisites": [
+    1
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  },
+  "draft": true,
+  "sources": [
+    "https://aws.amazon.com/certification/certified-data-engineer-associate/",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+    "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+    "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  ]
+}

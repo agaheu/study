@@ -1,0 +1,218 @@
+{
+  "weeks": [
+    {
+      "n": 1,
+      "title": "Üretim Python I (Modül 0)",
+      "items": [
+        "Proje yapısı, venv, bağımlılık sabitleme",
+        "pytest ile ilk testler",
+        "Lab → Python DE alıştırma 1",
+        "Claude: Modül 0 promptu"
+      ],
+      "moduleIds": [
+        0
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Üretim Python II (Modül 0)",
+      "items": [
+        "logging, retry, hata yönetimi",
+        "API sayfalama ve Parquet",
+        "Lab → Python DE alıştırma 2 (idempotent upsert)",
+        "Cuma sesli anlatım: \"idempotency nedir\""
+      ],
+      "moduleIds": [
+        0
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Docker, Git, CI (Modül 1)",
+      "items": [
+        "Dockerfile ve compose",
+        "GitHub Actions ile test",
+        "Paketi konteynerde çalıştır",
+        "Claude: Modül 1 promptu"
+      ],
+      "moduleIds": [
+        1
+      ]
+    },
+    {
+      "n": 4,
+      "title": "AWS I (Modül 2)",
+      "items": [
+        "Hesap güvenliği: MFA, IAM, bütçe alarmı",
+        "S3 ve lifecycle",
+        "Parquet'i S3'e yükle",
+        "Claude: Modül 2 promptu"
+      ],
+      "moduleIds": [
+        2
+      ]
+    },
+    {
+      "n": 5,
+      "title": "AWS II (Modül 2)",
+      "items": [
+        "Glue Data Catalog ve crawler",
+        "Athena ile sorgu, partition etkisi",
+        "S3 tetikli Lambda",
+        "DEA-C01 konu listesini incele"
+      ],
+      "moduleIds": [
+        2
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Modelleme ve depolama (Modül 3)",
+      "items": [
+        "Lab → SQL DE görev 1-3",
+        "Partition öncesi/sonrası taranan veri",
+        "Delta vs Iceberg karşılaştırması",
+        "Cuma sesli anlatım: \"SCD2 nasıl üretilir\""
+      ],
+      "moduleIds": [
+        3
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Spark I (Modül 4)",
+      "items": [
+        "Spark mimarisi, DataFrame API",
+        "PySpark ile aylık özet",
+        "DE Zoomcamp batch modülü",
+        "Claude: Modül 4 promptu"
+      ],
+      "moduleIds": [
+        4
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Spark II (Modül 4)",
+      "items": [
+        "Shuffle, join stratejileri",
+        "Skew deneyi ve düzeltme",
+        "Spark UI okuma",
+        "Cuma sesli anlatım: \"bu Spark işi neden yavaş\""
+      ],
+      "moduleIds": [
+        4
+      ]
+    },
+    {
+      "n": 9,
+      "title": "İleri orkestrasyon (Modül 5)",
+      "items": [
+        "Tek DAG'da birleştirme",
+        "Backfill iki kez: çift kayıt yok",
+        "DAG testleri",
+        "Claude: Modül 5 promptu"
+      ],
+      "moduleIds": [
+        5
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Veri kalitesi (Modül 6)",
+      "items": [
+        "Kalite kapısı (dbt test / Great Expectations)",
+        "Freshness ve satır sayısı alarmı",
+        "Bilerek bozulan veri senaryosu",
+        "Claude: Modül 6 promptu"
+      ],
+      "moduleIds": [
+        6
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Streaming I (Modül 7)",
+      "items": [
+        "Kafka kavramları, teslim garantileri",
+        "Olay zamanı, pencereler, watermark",
+        "Lab → Python DE alıştırma 3",
+        "Claude: Modül 7 promptu"
+      ],
+      "moduleIds": [
+        7
+      ]
+    },
+    {
+      "n": 12,
+      "title": "Streaming II (Modül 7)",
+      "items": [
+        "Docker ile Kafka üretici/tüketici",
+        "Geç veri politikası",
+        "DE Zoomcamp streaming modülü",
+        "Cuma sesli anlatım: \"batch mi streaming mi\""
+      ],
+      "moduleIds": [
+        7
+      ]
+    },
+    {
+      "n": 13,
+      "title": "Sistem tasarımı (Modül 8)",
+      "items": [
+        "Tasarım çerçevesi ve trade-off cümleleri",
+        "Lab → Mock DE soruları (sesli)",
+        "Capstone tasarım dokümanı",
+        "Claude ile 1. canlı system design mock"
+      ],
+      "moduleIds": [
+        8
+      ]
+    },
+    {
+      "n": 14,
+      "title": "Capstone I (Modül 9)",
+      "items": [
+        "Parçaları tek repoda birleştir",
+        "CI ve DAG çalışıyor",
+        "README taslağı + mimari diyagram",
+        "Cuma sesli anlatım: \"projemi anlat\""
+      ],
+      "moduleIds": [
+        9
+      ]
+    },
+    {
+      "n": 15,
+      "title": "Capstone II (Modül 9)",
+      "items": [
+        "DAG 7 gün başarılı",
+        "Backfill ve hata senaryosu belgesi",
+        "README son hali",
+        "Claude: Modül 9 denetimi"
+      ],
+      "moduleIds": [
+        9
+      ]
+    },
+    {
+      "n": 16,
+      "title": "Sertifika ve başvuru (Modül 10)",
+      "items": [
+        "10 ilan analizi, sertifika kararı",
+        "Resmi deneme sınavı",
+        "10 hedefli başvuru",
+        "Claude ile tam DE mock (45 dk)"
+      ],
+      "moduleIds": [
+        10
+      ]
+    }
+  ],
+  "routines": [
+    "**Her gün 20 dk SQL:** DE mülakatlarında SQL turu en sık geçen tur; window, gaps & islands, dedup kalıplarını canlı tut.",
+    "**Cuma:** O haftanın konusunu İngilizce, 3 dakikada, numaralı adımlarla sesli anlat (Lab → Mock → Cuma anlatımı).",
+    "**Her hafta 1 system design sorusu:** Lab → Mock'taki DE sorularından biri, sesli, Claude puanıyla.",
+    "**Pazar:** GitHub'a commit + README güncelle; İlerleme → Dışa aktar."
+  ]
+}

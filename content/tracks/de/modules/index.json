@@ -1,3 +1,59 @@
 {
-  "modules": []
+  "modules": [
+    {
+      "id": 0,
+      "slug": "uretim-python",
+      "file": "00-uretim-python.json"
+    },
+    {
+      "id": 1,
+      "slug": "docker-git-ci",
+      "file": "01-docker-git-ci.json"
+    },
+    {
+      "id": 2,
+      "slug": "aws-temelleri",
+      "file": "02-aws-temelleri.json"
+    },
+    {
+      "id": 3,
+      "slug": "modelleme-depolama",
+      "file": "03-modelleme-depolama.json"
+    },
+    {
+      "id": 4,
+      "slug": "spark",
+      "file": "04-spark.json"
+    },
+    {
+      "id": 5,
+      "slug": "ileri-orkestrasyon",
+      "file": "05-ileri-orkestrasyon.json"
+    },
+    {
+      "id": 6,
+      "slug": "veri-kalitesi-gozlem",
+      "file": "06-veri-kalitesi-gozlem.json"
+    },
+    {
+      "id": 7,
+      "slug": "streaming",
+      "file": "07-streaming.json"
+    },
+    {
+      "id": 8,
+      "slug": "sistem-tasarimi",
+      "file": "08-sistem-tasarimi.json"
+    },
+    {
+      "id": 9,
+      "slug": "capstone",
+      "file": "09-capstone.json"
+    },
+    {
+      "id": 10,
+      "slug": "sertifika-basvuru",
+      "file": "10-sertifika-basvuru.json"
+    }
+  ]
 }

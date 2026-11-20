@@ -1,0 +1,30 @@
+[
+  {
+    "id": "m-de-01",
+    "role": "DE",
+    "question": "Design a daily batch pipeline that loads container event files from S3 into a warehouse. How do you make reruns safe?",
+    "answerSkeleton": "1) Clarify volume, file arrival pattern and freshness need. 2) Land raw files unchanged in a dated S3 prefix (immutable raw layer). 3) Transform per run window (date parameter, not now()). 4) Write curated data with partition overwrite or MERGE on a business key, so a rerun replaces instead of appending. 5) Quality gate before publishing (row counts, uniqueness). 6) Orchestrator retries with backoff; backfill = rerun past dates. 7) Monitor freshness and row-count anomalies; alert the owner.",
+    "moduleId": 8
+  },
+  {
+    "id": "m-de-02",
+    "role": "DE",
+    "question": "Your Spark job is slow and one task runs ten times longer than the others. What do you check and how do you fix it?",
+    "answerSkeleton": "1) Confirm in the Spark UI: one stage, task duration and input size skewed. 2) Find the skewed key (count by join/group key). 3) If one side is small, broadcast join. 4) Otherwise salt the hot key or use adaptive query execution skew handling if available. 5) Check partition count and file sizes (too few large or too many tiny). 6) Re-measure before/after and keep the change that reduces the longest task.",
+    "moduleId": 4
+  },
+  {
+    "id": "m-de-03",
+    "role": "DE",
+    "question": "How do you decide between batch and streaming for a new use case?",
+    "answerSkeleton": "1) Ask the real freshness requirement and what decision depends on it. 2) Ask volume and event ordering (late, out-of-order data). 3) Streaming cost: always-on compute, harder testing, state and reprocessing. 4) Often micro-batch (e.g. every 5–15 minutes) meets the need at lower cost. 5) If both are needed: stream for the live view, batch for the corrected daily truth. 6) State the trade-off: freshness vs correctness vs cost, and pick.",
+    "moduleId": 8
+  },
+  {
+    "id": "m-de-04",
+    "role": "DE",
+    "question": "Walk me through how you would add data quality checks and alerting to an existing pipeline.",
+    "answerSkeleton": "1) List consumers and what breaks them (schema, nulls, duplicates, late data). 2) Tests at each layer: schema/contract at ingestion, uniqueness/not-null/relationships after transform. 3) Block publishing on failure (quality gate), keep the last good version. 4) Monitor freshness, row counts and distribution shifts against a baseline. 5) Route alerts to an owner with a runbook; avoid noisy alerts. 6) Review incidents and add a test for each one.",
+    "moduleId": 8
+  }
+]

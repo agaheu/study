@@ -1,0 +1,33 @@
+{
+  "id": 9,
+  "slug": "capstone",
+  "title": "Capstone: uçtan uca pipeline",
+  "hours": "24-30 saat",
+  "goal": "Portfolyonun DE projesi: gerçek bir akışı baştan sona, test ve izlemeyle birlikte kurmak.",
+  "topics": [
+    "Kapsam: veri alımı (API/dosya) → S3 (ham) → dönüşüm (Spark veya dbt) → warehouse/Athena → kalite kapısı → orkestrasyon → CI",
+    "README: iş sorusu, mimari diyagram, nasıl çalıştırılır, idempotency açıklaması, maliyet notu",
+    "Yeniden çalıştırma ve backfill testi",
+    "İzleme: satır sayısı, tazelik, başarısız görev alarmı",
+    "Kısıtlar ve sonraki adımlar (dürüst bölüm)"
+  ],
+  "notes": "Piyasa notlarındaki portfolyo kuralı DE için de geçerli: **tek derin proje** on yarım projeden iyidir; işe alımcı önce README'ye bakar. Repo gizli kalacağı için kanıt, Claude'un link üzerinden denetimi ve README kalitesidir; mülakatta ekran paylaşımıyla göstereceğin şekilde hazırla. Klişe veri seti yerine lojistik/konteyner domain verini (anonimleştirilmiş) kullan.",
+  "practice": [
+    "Modül 0-7 parçalarını tek repoda birleştir",
+    "DAG en az 7 gün başarılı çalışsın; bir backfill ve bir bilinçli hata senaryosu belgelensin",
+    "README'yi işe alımcı gözüyle 47 saniyede okunacak hale getir"
+  ],
+  "doneCriteria": "Capstone repo: CI yeşil, DAG 7 gün başarılı, README'de mimari diyagram + idempotency + maliyet; Claude denetimi geçti.",
+  "claudePrompt": "DE yolu Modül 9 (capstone) için teknik lider gibi davran. Repo linkimi ve README'mi paylaşacağım: mimariyi, idempotency'yi, testleri ve izlemeyi denetle; eksikleri öncelik sırasıyla listele. Sonra 10 dakikalık bir \"projeni anlat\" mülakatı yap ve cevaplarımı yapı/spesifiklik açısından puanla.",
+  "prerequisites": [
+    8
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  },
+  "draft": true,
+  "sources": [
+    "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+  ]
+}

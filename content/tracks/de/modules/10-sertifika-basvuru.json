@@ -1,0 +1,34 @@
+{
+  "id": 10,
+  "slug": "sertifika-basvuru",
+  "title": "Sertifika kararı ve DE başvuru sprinti",
+  "hours": "12-15 saat + başvurular",
+  "goal": "Hedef ilanlara göre sertifika kararı vermek ve DE mülakat döngüsüne hazır başvurmak.",
+  "topics": [
+    "Sertifika seçimi ilanların stack'inden: AWS DEA-C01 (bu yolun varsayılanı), Databricks Data Engineer Associate, GCP Professional Data Engineer",
+    "Resmi sınav sayfasından güncel ücret, süre ve konu dağılımını kontrol et",
+    "DE mülakat döngüsü: SQL derinliği, Python, system design, modelleme",
+    "CV'de yalnızca kanıtlı beceriler: her satırın karşılığı bir lab kanıtı, repo veya sertifika",
+    "Başvuru takibi ve her mülakattan yazılı geri bildirim isteme"
+  ],
+  "notes": "Piyasa notlarındaki sertifika tablosu: AWS DEA-C01 $150 (65 soru / 130 dk), Databricks DE Associate $200, Google PDE $200. AWS (150 USD, 65 soru, 130 dk) ve Databricks ($200) bilgileri 2026-11-20'de resmi sayfalardan kontrol edildi; fiyatlar değişebilir, sınava kaydolmadan önce tekrar bak. Sertifika portfolyonun yerini tutmaz, eleme filtresinde yardımcı olur. Başvuruda \"junior DE\" ilanları az olduğu için komşu rollere (analytics engineer, data platform) de bak.",
+  "practice": [
+    "Hedef 10 ilanı required/preferred olarak ayrıştır; en sık geçen cloud ve araçları say",
+    "Seçilen sertifikanın resmi deneme sınavı; iki kez ≥%80 olmadan sınava girme",
+    "Lab → Mock DE soruları + Claude ile 2 canlı mock"
+  ],
+  "doneCriteria": "Sertifika kararı ilan analiziyle gerekçelendirilmiş; deneme sınavı iki kez ≥%80; en az 10 hedefli başvuru ve takip tablosu.",
+  "claudePrompt": "DE yolu Modül 10 için koçum ol. Paylaşacağım 5 DE ilanını required/preferred olarak ayrıştır ve sertifika kararımı gerekçelendir. Sonra 45 dakikalık bir DE mock mülakatı yap: 2 SQL (window/gaps & islands), 1 Python veri işleme, 1 system design, 1 davranışsal; her bölümü puanla.",
+  "prerequisites": [
+    9
+  ],
+  "evidence": {
+    "kind": "manual",
+    "ref": []
+  },
+  "draft": true,
+  "sources": [
+    "https://aws.amazon.com/certification/certified-data-engineer-associate/",
+    "https://www.databricks.com/learn/certification/data-engineer-associate"
+  ]
+}

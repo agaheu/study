@@ -17,7 +17,7 @@ const sel = computed({
   get: () => d.value.moduleId,
   set: (v: number) => router.replace(`/lab/teshis/${v}`),
 });
-const answers = computed(() => p.tp.diagnostics[d.value.moduleId]?.answers ?? []);
+const answers = computed(() => (d.value ? (p.tp.diagnostics[d.value.moduleId]?.answers ?? []) : []));
 const shown = reactive<Record<string, boolean>>({});
 const copyText = () => formatDiagnosticAnswers(d.value, answers.value);
 function clear() {
@@ -26,7 +26,10 @@ function clear() {
 </script>
 
 <template>
-  <div class="card">
+  <p v-if="!d" class="note info">
+    Bu yolda henüz teşhis yok. Modül promptuyla Claude'dan teşhis isteyebilirsin (Lab → Claude ile Çalış).
+  </p>
+  <div v-else class="card">
     <h3>Modül teşhisi</h3>
     <p class="small"><Md :src="site.intros.labDiag" /></p>
     <div class="toolbar">

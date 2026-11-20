@@ -83,6 +83,15 @@ Kullanıcı kararları (2026-11-19): Pyodide boyutu kabul; portfolyo repoları g
 - **F-28 Tekrar ekranı**: Lab → Haftalık Tekrar. Boş editör, taslak saklanmaz, çözüm yalnızca "Pes et" ile görünür. Büyük yapıştırmadan sonra gelen geçiş denetim işareti olur.
 - **F-29 Denetim**: askıdaki görevler, son 4 haftadaki yapılmayan/pes edilen tekrarlar ve yapıştırmalı geçişler haftalık Claude raporuna girer.
 
+## Data Engineer yolu (taslak, 2026-11-20)
+
+- **F-30 Kapsam**: Kullanıcı onayıyla 11 modül, 16 hafta, cloud = AWS (ilanlarda en sık geçen cloud, DEA-C01 daha ucuz). da-ae Modül 10–11 tekrar edilmez; yol, bu iki modül kanıtlı olunca açılır (F-09).
+- **F-31 Kanıt**: Tarayıcıda kontrol edilebilenler otomatik: Modül 0 = DE Python 1–2 + manuel; Modül 3 = DE SQL 1–3 + manuel; Modül 7 = DE Python 3 + manuel. Diğerleri manuel (gizli repo linki + Claude denetimi; F-04). Modül 8'in bitirme kriteri mock sesli cevap puanına dayanır ama otomatik kanıta bağlanmadı (F-23).
+- **F-32 Seviye tespiti yok**: DE yolu herkes için Modül 0'dan başlar (`assessment.json` yok; taslak yolda zorunlu değil). Yol aktif yapılırken eklenmeli (aktif yolda doğrulama zorunlu kılıyor).
+- **F-33 Kontrol motoru**: Python kontrolüne sözlük ve liste karşılaştırması eklendi (sırasız, değerler 2 ondalık; sözlükte anahtar tipi önemli).
+- **F-34 Ağ**: Kaynak doğrulaması için `study` ortamına resmi belge alan adları eklendi (kullanıcı onayıyla).
+- **F-35 Önizleme**: Kilitli/taslak yolun modül listesi Müfredat → Öğrenme yolları altında görünür; içerik ayrıntısı PR'da incelenir.
+
 ## Bilinen sınırlamalar
 
 - Lighthouse skoru bu ortamda ölçülmedi. Yapılanlar: route bazlı kod bölme; sql.js + wasm (~690 KB, gzip ~340 KB) yalnızca SQL/Python lab'ında yükleniyor. Ana JS paketi gzip ~95 KB.

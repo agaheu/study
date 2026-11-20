@@ -21,6 +21,40 @@ beforeAll(async () => {
 
 const check = (id: string, code: string) => checkExercise(py, code, checkSpec(byId(id), exercises)!);
 
+const deEx = getTrack('de').pythonExercises;
+const checkDe = (id: string, code: string) =>
+  checkExercise(
+    py,
+    code,
+    checkSpec(
+      deEx.find((e) => e.id === id)!,
+      deEx,
+    )!,
+  );
+
+describe('DE yolu Python alıştırmaları (taslak)', () => {
+  it.each(deEx.map((e) => [e.id] as const))('%s referans çözümü kendi kontrolünü geçer', async (id) => {
+    const r = await checkDe(id, deEx.find((e) => e.id === id)!.solution);
+    expect(r).toMatchObject({ ok: true, problems: [], error: null });
+  });
+
+  it('sözlük karşılaştırması: anahtar tipi ve değerler; liste karşılaştırması sırasız', async () => {
+    const strKeys = await checkDe(
+      'de-py01',
+      'import csv\ntotals = {}\nfor r in csv.DictReader(open("shipments.csv")):\n    if r["status"] != "cancelled":\n        totals[r["origin_depot_id"]] = totals.get(r["origin_depot_id"], 0) + float(r["freight_usd"])',
+    );
+    expect(strKeys.problems[0]).toMatch(/^`totals` eşleşmedi: beklenen 8 anahtar, senin 8; 0 tanesi tutuyor\.$/);
+    const notDict = await checkDe('de-py01', 'totals = [1, 2]');
+    expect(notDict.problems[0]).toBe('`totals` bir sözlük olmalı, list bulundu.');
+    const appendTwice = await checkDe(
+      'de-py02',
+      'import csv\nrows = list(csv.DictReader(open("shipments.csv")))\nstate = rows + rows\nn_rows = len(state)\ntotal_freight = sum(float(r["freight_usd"]) for r in state)',
+    );
+    expect(appendTwice.ok).toBe(false);
+    expect(appendTwice.problems.join(' ')).toContain('`n_rows` = 96 beklenen değerle eşleşmedi');
+  });
+});
+
 describe('Python alıştırmaları: otomatik kontrol', () => {
   it('9 alıştırmanın hepsinde kontrol tanımlı', () => {
     expect(exercises.map((e) => e.id)).toEqual(['py01', 'py02', 'py03', 'py04', 'py05', 'py06', 'py07', 'py08', 'py09']);

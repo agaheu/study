@@ -1,0 +1,59 @@
+[
+  {
+    "id": "de-py01",
+    "title": "DE 1. pandas'sız toplulaştırma",
+    "description": "pandas kullanmadan, csv modülüyle shipments.csv'yi satır satır oku. İptal edilmemiş (status ≠ cancelled) sevkiyatlar için çıkış deposu başına toplam navlunu `totals` sözlüğüne yaz: anahtar origin_depot_id (int), değer freight_usd toplamı (float).",
+    "solution": "import csv\nfrom collections import defaultdict\ntotals = defaultdict(float)\nwith open(\"shipments.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        if row[\"status\"] != \"cancelled\":\n            totals[int(row[\"origin_depot_id\"])] += float(row[\"freight_usd\"])\ntotals = dict(totals)\nprint(totals)",
+    "expectedOutputNote": "",
+    "moduleId": 0,
+    "check": {
+      "setup": [],
+      "vars": [
+        {
+          "name": "totals"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-py02",
+    "title": "DE 2. İdempotent yükleme (upsert)",
+    "description": "`upsert(state, rows, key)` fonksiyonu yaz: rows içindeki her kaydı key alanına göre state sözlüğüne yazar; aynı anahtar tekrar gelirse yenisi eskisinin yerine geçer. shipments.csv satırlarını (csv.DictReader) aynı state'e iki kez yükle; bu, yarıda kalıp yeniden çalıştırılan bir pipeline'ı taklit eder. Sonra kayıt sayısını `n_rows`, state'teki toplam navlunu (freight_usd) `total_freight` değişkenine ata. Fonksiyon idempotentse ikinci yükleme sonucu değiştirmez.",
+    "solution": "import csv\n\ndef upsert(state, rows, key):\n    for r in rows:\n        state[r[key]] = r\n    return state\n\nwith open(\"shipments.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\nstate = {}\nupsert(state, rows, \"shipment_id\")\nupsert(state, rows, \"shipment_id\")\nn_rows = len(state)\ntotal_freight = sum(float(r[\"freight_usd\"]) for r in state.values())\nprint(n_rows, total_freight)",
+    "expectedOutputNote": "",
+    "moduleId": 0,
+    "check": {
+      "setup": [],
+      "vars": [
+        {
+          "name": "n_rows",
+          "tolerance": 0
+        },
+        {
+          "name": "total_freight",
+          "tolerance": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-py03",
+    "title": "DE 3. Olay zamanı, watermark ve geç veri",
+    "description": "shipments.csv satırlarını dosyadaki sırayla bir olay akışı gibi işle; olay zamanı = depart_date. Her olayda watermark = o ana kadar görülen en büyük olay zamanı − 30 gün (ilk olayda watermark yok). Olay zamanı watermark'tan önceyse olay \"geç\" sayılır ve atılır; değilse kabul edilir. Her olaydan sonra en büyük olay zamanını güncelle. Atılan olay sayısını `late_count`, kabul edilen olayların aylık (YYYY-MM) sayılarını `window_counts` sözlüğüne yaz.",
+    "solution": "import csv\nfrom datetime import date, timedelta\nlate_count = 0\nwindow_counts = {}\nmax_seen = None\nwith open(\"shipments.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        t = date.fromisoformat(row[\"depart_date\"])\n        if max_seen is not None and t < max_seen - timedelta(days=30):\n            late_count += 1\n        else:\n            key = t.strftime(\"%Y-%m\")\n            window_counts[key] = window_counts.get(key, 0) + 1\n        max_seen = t if max_seen is None else max(max_seen, t)\nprint(\"geç:\", late_count, \"kabul:\", sum(window_counts.values()))",
+    "expectedOutputNote": "",
+    "moduleId": 7,
+    "check": {
+      "setup": [],
+      "vars": [
+        {
+          "name": "late_count",
+          "tolerance": 0
+        },
+        {
+          "name": "window_counts"
+        }
+      ]
+    }
+  }
+]

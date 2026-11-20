@@ -2,6 +2,19 @@
 
 Bu dosya `legacy/index.html`'den taşınan içeriğe yapılan **eklemeleri** ve **önerileri** kaydeder. Taşınan metinler birebirdir.
 
+## 2026-11-20 — Data Engineer yolu: taslak içerik
+
+### Eklendi (YENİ içerik, TASLAK — kullanıcı onayı PR incelemesiyle; aktif yapılana kadar `draft: true`)
+- `tracks/de/modules/`: 11 modül (Üretim Python, Docker/Git/CI, AWS, modelleme ve depolama, Spark, ileri orkestrasyon, veri kalitesi, streaming, sistem tasarımı, capstone, sertifika ve başvuru). Kullanıcı kararları: cloud = AWS, 16 hafta.
+- `tracks/de/program.json`: 16 haftalık program + sabit rutinler.
+- `tracks/de/sql-tasks.json`: 3 otomatik kontrollü SQL görevi (gaps & islands, sessionization, olay verisinden SCD2).
+- `tracks/de/python-exercises.json`: 3 otomatik kontrollü Python alıştırması (pandas'sız toplulaştırma, idempotent upsert, olay zamanı/watermark/geç veri).
+- `tracks/de/mock-interview.json`: 4 İngilizce system design sorusu ve cevap iskeleti.
+
+### Kaynaklar
+- Modüllerdeki `sources` linklerinin hepsi 2026-11-20'de açılıp sayfa başlığıyla doğrulandı. Açılamayanlar (Arrow Parquet sayfası 404; Prefect ve Dagster başka alan adına yönleniyor) eklenmedi; Prefect/Dagster/Kestra metinde yalnızca kavram düzeyinde adıyla geçiyor.
+- Kontrol edilen iddialar: AWS DEA-C01 (150 USD, 65 soru, 130 dk), Databricks Data Engineer Associate ($200), Airflow Best Practices (top-level kod, görevlerin her yeniden çalıştırmada aynı sonucu üretmesi / UPSERT). Piyasa yüzdeleri mevcut `pages/piyasa.md`'den alındı (yeni rakam yok). Google PDE ücreti ($200) piyasa notlarından; bu turda doğrulanmadı.
+
 ## 2026-11-19 — Faz 3: sesli anlatım
 
 ### Eklendi (YENİ içerik — onay PR incelemesiyle)
