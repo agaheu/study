@@ -1,0 +1,208 @@
+{
+  "skills": [
+    {
+      "key": "py",
+      "name": "Üretim Python (test, logging, retry, idempotent yükleme)",
+      "moduleId": 0,
+      "levels": [
+        "Notebook dışında Python yazmadım",
+        "Script yazarım ama test, logging veya retry kullanmadım",
+        "pytest testli, loglayan, hata yöneten küçük bir ETL paketi yazdım; yeniden çalıştırınca çift kayıt üretmez",
+        "Paketleme, bağımlılık sabitleme, API sayfalama/rate limit ve kısmi başarısızlık yönetimi rahat"
+      ]
+    },
+    {
+      "key": "ops",
+      "name": "Docker, Git akışı, CI",
+      "moduleId": 1,
+      "levels": [
+        "Docker kullanmadım",
+        "Hazır bir image çalıştırdım",
+        "Dockerfile + docker compose yazdım; GitHub Actions ile her push'ta test çalıştırıyorum",
+        "Image boyutu/önbellek optimizasyonu, secret yönetimi, branch koruması ve PR akışı rahat"
+      ]
+    },
+    {
+      "key": "aws",
+      "name": "AWS (S3, IAM, Glue, Athena, Lambda)",
+      "moduleId": 2,
+      "levels": [
+        "AWS hesabım yok / kullanmadım",
+        "Konsolda S3'e dosya yükledim",
+        "S3 → Glue Data Catalog → Athena akışını kurdum; IAM rolünü en az yetkiyle tanımladım, bütçe alarmım var",
+        "Lambda tetikleyicileri, Glue job, partition ile maliyet optimizasyonu rahat; DEA-C01 konularını biliyorum"
+      ]
+    },
+    {
+      "key": "model",
+      "name": "DE modelleme ve depolama (Parquet, partition, SCD2, lakehouse)",
+      "moduleId": 3,
+      "levels": [
+        "Parquet ve partition kavramlarını bilmiyorum",
+        "Terimleri duydum",
+        "Gaps & islands, sessionization ve olay verisinden SCD2 sorgularını yazarım; partition'ın taranan veriye etkisini ölçtüm",
+        "Delta/Iceberg, küçük dosya problemi ve büyük ölçekte tarihçe tasarımını açıklarım"
+      ]
+    },
+    {
+      "key": "spark",
+      "name": "Spark / PySpark",
+      "moduleId": 4,
+      "levels": [
+        "Spark kullanmadım",
+        "Bir tutorial'da PySpark çalıştırdım",
+        "PySpark ile dönüşüm yazdım; Spark UI'da shuffle ve skew'i görüp düzelttim",
+        "Join stratejileri, partition ayarı ve performans tuning rahat"
+      ]
+    },
+    {
+      "key": "orch",
+      "name": "İleri orkestrasyon (Airflow)",
+      "moduleId": 5,
+      "levels": [
+        "Airflow'u yalnızca giriş düzeyinde biliyorum (da-ae Modül 11)",
+        "Birkaç görevli DAG yazdım",
+        "Backfill'i iki kez çalıştırıp çift kayıt olmadığını gösterdim; DAG testlerim CI'da çalışıyor",
+        "Sensor, dynamic task mapping, alerting ve SLA tasarımı rahat"
+      ]
+    },
+    {
+      "key": "dq",
+      "name": "Veri kalitesi ve gözlemlenebilirlik",
+      "moduleId": 6,
+      "levels": [
+        "Pipeline'da kalite testi kullanmadım",
+        "Birkaç dbt testi yazdım",
+        "Yayından önce çalışan kalite kapısı ve freshness/satır sayısı alarmı kurdum",
+        "Veri sözleşmesi, lineage ve gürültüsüz alarm tasarımı rahat"
+      ]
+    },
+    {
+      "key": "stream",
+      "name": "Streaming (Kafka, olay zamanı, watermark)",
+      "moduleId": 7,
+      "levels": [
+        "Streaming kullanmadım",
+        "Kafka kavramlarını (topic, partition, offset) biliyorum",
+        "Kafka üretici/tüketici kurdum; olay zamanı, watermark ve geç veri politikasını uyguladım",
+        "Teslim garantileri, durum (state) ve yeniden işleme tasarımını açıklarım"
+      ]
+    },
+    {
+      "key": "design",
+      "name": "Veri sistemleri tasarımı (mülakat)",
+      "moduleId": 8,
+      "levels": [
+        "System design sorusu cevaplamadım",
+        "Katmanları sayarım ama gerekçelendiremem",
+        "Bir veri platformunu gereksinim → katmanlar → hata senaryoları → maliyet sırasıyla İngilizce anlatırım (mock puanı ≥ 3/5)",
+        "Trade-off'ları ölçekle birlikte savunurum; canlı mock'ta tutarlı ≥ 4/5"
+      ]
+    }
+  ],
+  "moduleStartWeek": {
+    "0": 1,
+    "1": 3,
+    "2": 4,
+    "3": 6,
+    "4": 7,
+    "5": 9,
+    "6": 10,
+    "7": 11,
+    "8": 13,
+    "9": 14,
+    "10": 16
+  },
+  "rules": [
+    {
+      "moduleId": 0,
+      "requires": [
+        {
+          "skill": "py",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 1,
+      "requires": [
+        {
+          "skill": "ops",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 2,
+      "requires": [
+        {
+          "skill": "aws",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 3,
+      "requires": [
+        {
+          "skill": "model",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 4,
+      "requires": [
+        {
+          "skill": "spark",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 5,
+      "requires": [
+        {
+          "skill": "orch",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 6,
+      "requires": [
+        {
+          "skill": "dq",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 7,
+      "requires": [
+        {
+          "skill": "stream",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 8,
+      "requires": [
+        {
+          "skill": "design",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "moduleId": 9,
+      "requires": []
+    },
+    {
+      "moduleId": 10,
+      "requires": []
+    }
+  ],
+  "evidenceHint": "Beyanı doğrulamak için: Python'da 2+ seçtiysen Lab → Python'da DE alıştırma 1-2'yi yardımsız çöz; modellemede 2+ seçtiysen Lab → SQL'de DE görev 1-3'ü çöz. Diğer modüller için bitirme kriterinin çıktısını (repo linki) Claude'a sun ve onayı modül sayfasına kaydet. Kanıt yoksa modül atlanamaz."
+}

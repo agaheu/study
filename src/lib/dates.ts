@@ -29,3 +29,18 @@ export function isoWeekKey(d: Date = new Date()): string {
   const week = 1 + Math.round(((t.getTime() - firstThu.getTime()) / 86400000 - 3 + ((firstThu.getDay() + 6) % 7)) / 7);
   return `${t.getFullYear()}-W${p2(week)}`;
 }
+
+/** Turkish ablative suffix for a number as read aloud: 0'dan, 1'den, 3'ten, 6'dan, 10'dan, 12'den. */
+export function ablative(n: number): string {
+  const last = (
+    n % 10 === 0 && n !== 0
+      ? n % 100 === 0
+        ? 'yüz'
+        : ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'][(n % 100) / 10]
+      : ['sıfır', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'][n % 10]
+  ) as string;
+  const vowels = last.match(/[aeıioöuü]/g) ?? ['e'];
+  const back = 'aıou'.includes(vowels[vowels.length - 1]);
+  const hard = /[çfhkpsşt]$/.test(last);
+  return `'${hard ? 't' : 'd'}${back ? 'a' : 'e'}n`;
+}

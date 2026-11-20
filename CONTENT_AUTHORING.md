@@ -22,7 +22,7 @@ Sitedeki her metin `content/` klasöründeki JSON veya Markdown dosyalarından g
 | Modül teşhisi | `content/tracks/<yol>/diagnostics/NN.json` (NN = modül no, 2 hane) | `diagnostic` |
 | Yeni modül | `content/tracks/<yol>/modules/NN-slug.json` **+** aynı klasördeki `index.json`'a satır | `module`, `module-index` |
 | Haftalık program | `content/tracks/<yol>/program.json` | `program` |
-| Seviye tespiti | `content/tracks/<yol>/assessment.json` | `assessment` |
+| Seviye tespiti (beceriler, atlama kuralları, isteğe bağlı `evidenceHint`) | `content/tracks/<yol>/assessment.json` | `assessment` |
 | Yol bilgisi (başlık, durum, açılma koşulu) | `content/tracks/<yol>/track.json` | `track` |
 | Özet / Piyasa sayfası | `content/pages/ozet.md`, `piyasa.md` (frontmatter + Markdown) | `page` |
 | Sayfa giriş metinleri, başlık | `content/site.json` | `site` |

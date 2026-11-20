@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import EvidencePanel from '../components/EvidencePanel.vue';
 import Md from '../components/Md.vue';
 import { site } from '../lib/content';
+import { ablative } from '../lib/dates';
 import { evidenceStatus } from '../lib/evidence';
 import { useProgress } from '../stores/progress';
 
@@ -58,7 +59,7 @@ const evidenceRows = computed(() =>
         </p>
         <p v-if="r.declaredStart !== r.start" class="small">
           Beyana göre başlangıç Modül {{ r.declaredStart }} / Hafta {{ r.declaredStartWeek }} olurdu; kanıtı olmayan modüller
-          atlanamadığı için Modül {{ r.start }}'den başlıyorsun.
+          atlanamadığı için Modül {{ r.start }}{{ ablative(r.start) }} başlıyorsun.
         </p>
         <p>
           <b>Atlanabilir modüller (kanıt testini geçersen):</b>
@@ -74,7 +75,7 @@ const evidenceRows = computed(() =>
 
     <div class="card">
       <h3>Kanıt testi</h3>
-      <p class="small"><Md :src="site.intros.seviyeKanit" /></p>
+      <p class="small"><Md :src="assessment.evidenceHint ?? site.intros.seviyeKanit" /></p>
       <p class="small">
         Kural (K2): modül atlamak için beyan yetmez. Kanıt = ilgili SQL görevlerinin ve Python alıştırmalarının lab'da çözüme
         bakmadan “geçti” olması ya da Claude onayının çıktı linkiyle birlikte modül sayfasına kaydedilmesi.
