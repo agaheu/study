@@ -7,8 +7,8 @@ export const V1_TRACK = 'da-ae';
 /** A pass after seeing the solution counts as evidence only after this delay (Z5). */
 export const SOLUTION_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 
-export type ModuleStatus = 'not-started' | 'in-progress' | 'self-done' | 'evidenced';
-export type StoredModuleStatus = Exclude<ModuleStatus, 'evidenced'>;
+export type ModuleStatus = 'not-started' | 'in-progress' | 'self-done' | 'evidenced' | 'review-needed';
+export type StoredModuleStatus = Exclude<ModuleStatus, 'evidenced' | 'review-needed'>;
 
 export interface ManualApproval {
   date: string;
@@ -38,6 +38,28 @@ export interface SqlTaskProgress {
   pastedPass?: boolean;
   /** Pass imported from a v1 file; whether the solution was seen is unknown (audit signal only). */
   fromV1?: boolean;
+  /** Z6: last successful weekly review. */
+  lastReviewAt?: string | null;
+  /** Z6: consecutive failed weekly reviews; 2 → evidence suspended. */
+  reviewFails?: number;
+  /** Z6: evidence suspended until the task is solved again in the lab (Z5 rules apply). */
+  suspended?: boolean;
+}
+
+export type ReviewKind = 'sqlTasks' | 'python';
+
+/** Z6: the review assigned for one ISO week. */
+export interface WeeklyReview {
+  kind: ReviewKind;
+  id: string;
+  assignedAt: string;
+  status: 'pending' | 'passed' | 'failed' | 'missed';
+  attempts: number;
+  doneAt: string | null;
+  /** Gave up and looked at the solution. */
+  gaveUp?: boolean;
+  /** The pass came right after a large paste (audit signal). */
+  pasted?: boolean;
 }
 
 export interface AssessmentProgress {
@@ -58,6 +80,8 @@ export interface TrackProgress {
   mock: Record<string, MockProgress>;
   diagnostics: Record<string, { answers: string[]; copiedAt: string | null }>;
   program: Record<string, boolean>;
+  /** ISO week (2026-W47) → weekly review (Z6). */
+  reviews: Record<string, WeeklyReview>;
 }
 
 /** Mock question (id from content) or Friday narration (`cuma-<week>`). */
@@ -87,7 +111,7 @@ export interface ProgressData {
   weeklyNotes: WeeklyNote[];
 }
 
-const MAP_KEYS = ['modules', 'sqlTasks', 'python', 'quiz', 'flashcards', 'mock', 'diagnostics', 'program'] as const;
+const MAP_KEYS = ['modules', 'sqlTasks', 'python', 'quiz', 'flashcards', 'mock', 'diagnostics', 'program', 'reviews'] as const;
 const TASK_KEYS = ['sqlTasks', 'python'] as const;
 
 export function emptyTrackProgress(): TrackProgress {
@@ -101,6 +125,7 @@ export function emptyTrackProgress(): TrackProgress {
     mock: {},
     diagnostics: {},
     program: {},
+    reviews: {},
   };
 }
 
@@ -112,6 +137,14 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object
 const str = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
 
 export const isHttpsLink = (s: string | null | undefined): boolean => !!s && /^https:\/\/\S+\.\S+/.test(s.trim());
+
+function reviewFields(r: Record<string, unknown>): Pick<SqlTaskProgress, 'lastReviewAt' | 'reviewFails' | 'suspended'> {
+  return {
+    ...(str(r.lastReviewAt) ? { lastReviewAt: str(r.lastReviewAt) } : {}),
+    ...(Number(r.reviewFails) > 0 ? { reviewFails: Number(r.reviewFails) } : {}),
+    ...(r.suspended ? { suspended: true } : {}),
+  };
+}
 
 function normalizeTrack(raw: Record<string, unknown>, fromV1: boolean): TrackProgress {
   const t = emptyTrackProgress();
@@ -140,6 +173,7 @@ function normalizeTrack(raw: Record<string, unknown>, fromV1: boolean): TrackPro
         solutionViewedAt: str(raw2.solutionViewedAt),
         ...(raw2.pastedPass ? { pastedPass: true } : {}),
         ...(v1Pass || raw2.fromV1 ? { fromV1: true } : {}),
+        ...reviewFields(raw2),
       };
     }
   }
@@ -196,6 +230,7 @@ function mergeTrack(win: TrackProgress | undefined, lose: TrackProgress | undefi
         solutionViewedAt: maxIso(x.solutionViewedAt, y.solutionViewedAt),
         ...(x.pastedPass || y.pastedPass ? { pastedPass: true } : {}),
         ...(x.fromV1 || y.fromV1 ? { fromV1: true } : {}),
+        ...reviewFields((y.lastReviewAt ?? '') > (x.lastReviewAt ?? '') ? { ...y } : { ...x }),
       };
     }
   }

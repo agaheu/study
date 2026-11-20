@@ -19,3 +19,13 @@ export function dayLocal(d: Date = new Date()): string {
 export function shortDate(iso: string | null | undefined): string {
   return iso ? iso.slice(0, 10) : '—';
 }
+
+/** ISO 8601 week key in local time, e.g. 2026-W47 (weeks start on Monday). */
+export function isoWeekKey(d: Date = new Date()): string {
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const day = (t.getDay() + 6) % 7; // Monday = 0
+  t.setDate(t.getDate() - day + 3); // Thursday of this week decides the year
+  const firstThu = new Date(t.getFullYear(), 0, 4);
+  const week = 1 + Math.round(((t.getTime() - firstThu.getTime()) / 86400000 - 3 + ((firstThu.getDay() + 6) % 7)) / 7);
+  return `${t.getFullYear()}-W${p2(week)}`;
+}

@@ -80,6 +80,37 @@ export function auditFlags(tc: TrackContent, tp: TrackProgress): AuditFlag[] {
     if (moduleStatus(m, tp) === 'self-done')
       flags.push({ level: 'info', code: 'self-done', text: `Modül ${m.id}: "bitirdim" beyanı var, kanıt yok.` });
   }
+  // Z6: weekly reviews
+  const titleOf = (kind: 'sqlTasks' | 'python', id: string) =>
+    (kind === 'sqlTasks' ? tc.sqlTasks : tc.pythonExercises).find((x) => x.id === id)?.title ?? id;
+  for (const kind of ['sqlTasks', 'python'] as const) {
+    for (const [id, t] of Object.entries(tp[kind])) {
+      if (t.suspended)
+        flags.push({
+          level: 'warn',
+          code: 'review-suspended',
+          text: `"${titleOf(kind, id)}": haftalık tekrarda üst üste ${t.reviewFails ?? 2} kez başarısız; kanıt askıya alındı (lab'da yeniden çözülmeli).`,
+        });
+    }
+  }
+  const weeks = Object.keys(tp.reviews ?? {})
+    .sort()
+    .slice(-4);
+  for (const w of weeks) {
+    const r = tp.reviews[w];
+    const name = `"${titleOf(r.kind, r.id)}"`;
+    if (r.status === 'missed')
+      flags.push({ level: 'warn', code: 'review-missed', text: `${w} tekrarı (${name}) yapılmadı; başarısız sayıldı.` });
+    else if (r.status === 'failed')
+      flags.push({ level: 'warn', code: 'review-failed', text: `${w} tekrarında (${name}) pes edildi; başarısız sayıldı.` });
+    else if (r.status === 'passed' && r.pasted)
+      flags.push({
+        level: 'warn',
+        code: 'review-pasted',
+        text: `${w} tekrarı (${name}) büyük bir yapıştırmadan hemen sonra geçildi.`,
+      });
+  }
+
   for (const [id, m] of Object.entries(tp.mock)) {
     if (m.transcript && !m.score)
       flags.push({

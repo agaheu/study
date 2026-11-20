@@ -48,6 +48,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: 'Python' },
       },
       {
+        path: 'tekrar',
+        name: 'lab-tekrar',
+        component: () => import('./pages/LabTekrar.vue'),
+        meta: { title: 'Haftalık tekrar' },
+      },
+      {
         path: 'promptlar',
         name: 'lab-promptlar',
         component: () => import('./pages/LabPromptlar.vue'),

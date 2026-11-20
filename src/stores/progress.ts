@@ -2,7 +2,8 @@ import { defineStore } from 'pinia';
 import { computed, ref, watch } from 'vue';
 import { getTrack, tracks, type TrackContent } from '../lib/content';
 import { auditFlags } from '../lib/audit';
-import { dayLocal, isoLocal } from '../lib/dates';
+import { dayLocal, isoLocal, isoWeekKey } from '../lib/dates';
+import { applyReviewOutcome, pickReview } from '../lib/spaced';
 import { evidencedPercent, evidenceParts, evidenceStatus, moduleStatus } from '../lib/evidence';
 import { place, type PlacementResult } from '../lib/placement';
 import {
@@ -230,6 +231,9 @@ export const useProgress = defineStore('progress', () => {
       if (!t.evidenceAt && passCountsAsEvidence(t, now)) {
         t.evidenceAt = isoLocal(now);
         if (opts.pasted) t.pastedPass = true;
+      } else if (t.suspended && passCountsAsEvidence(t, now)) {
+        // Z6: solving a suspended task again (solution not seen in 24h) lifts the suspension
+        applyReviewOutcome(t, true, isoLocal(now));
       }
     }
     const partKind = kind === 'sqlTasks' ? 'sql-tasks' : 'python';
@@ -239,6 +243,71 @@ export const useProgress = defineStore('progress', () => {
     touch();
     return !!t.evidenceAt;
   }
+  // ---- Z6: weekly review ----
+  /** Closes earlier weeks' pending reviews as missed (counted as a failure), then assigns this week's task. */
+  function ensureWeeklyReview(now: Date = new Date()) {
+    if (!tc.value.modules.length) return;
+    const week = isoWeekKey(now);
+    const existing = tp.value.reviews ?? {};
+    let changed = false;
+    for (const [w, r] of Object.entries(existing)) {
+      if (w < week && r.status === 'pending') {
+        const t = ensure();
+        t.reviews[w] = { ...r, status: 'missed', doneAt: isoLocal(now) };
+        const task = t[r.kind][r.id];
+        if (task) applyReviewOutcome(task, false, isoLocal(now));
+        changed = true;
+      }
+    }
+    if (!existing[week]) {
+      const c = pickReview(tc.value, tp.value, now);
+      if (c) {
+        ensure().reviews[week] = {
+          kind: c.kind,
+          id: c.id,
+          assignedAt: isoLocal(now),
+          status: 'pending',
+          attempts: 0,
+          doneAt: null,
+        };
+        changed = true;
+      }
+    }
+    if (changed) touch();
+  }
+  const currentReview = computed(() => {
+    const week = isoWeekKey();
+    const r = tp.value.reviews?.[week];
+    return r ? { week, ...r } : null;
+  });
+  function recordReviewCheck(passed: boolean, opts: { pasted?: boolean; now?: Date } = {}) {
+    const now = opts.now ?? new Date();
+    const week = isoWeekKey(now);
+    const r = ensure().reviews[week];
+    if (!r || r.status !== 'pending') return;
+    r.attempts += 1;
+    if (passed) {
+      r.status = 'passed';
+      r.doneAt = isoLocal(now);
+      if (opts.pasted) r.pasted = true;
+      const task = ensure()[r.kind][r.id];
+      if (task) applyReviewOutcome(task, true, isoLocal(now));
+    }
+    touch();
+  }
+  /** Giving up shows the solution and counts as a failed review. */
+  function giveUpReview(now: Date = new Date()) {
+    const week = isoWeekKey(now);
+    const r = ensure().reviews[week];
+    if (!r || r.status !== 'pending') return;
+    r.status = 'failed';
+    r.gaveUp = true;
+    r.doneAt = isoLocal(now);
+    const task = ensure()[r.kind][r.id];
+    if (task) applyReviewOutcome(task, false, isoLocal(now));
+    touch();
+  }
+
   const markSolutionViewed = (taskId: string, now?: Date) => markViewed('sqlTasks', taskId, now);
   const recordSqlCheck = (taskId: string, passed: boolean, opts: { pasted?: boolean; now?: Date } = {}) =>
     recordCheck('sqlTasks', taskId, passed, opts);
@@ -390,6 +459,10 @@ export const useProgress = defineStore('progress', () => {
     togglePractice,
     setManualApproval,
     markAudited,
+    ensureWeeklyReview,
+    currentReview,
+    recordReviewCheck,
+    giveUpReview,
     markSolutionViewed,
     recordSqlCheck,
     markPythonSolutionViewed,

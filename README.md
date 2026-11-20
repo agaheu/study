@@ -18,6 +18,7 @@ content/ (JSON + Markdown)  →  Vite build  →  GitHub Pages
 - **İçerik ve kod ayrı (K5):** Tüm ders/soru/görev/kurs metni `content/` altında. Kod içinde içerik yok. Yeni içerik eklemek için: [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md).
 - **AI API yok (K4):** Öğretmenlik döngüsü "Kopyala → Claude sohbeti → değerlendirme". Her kopyalanan promptun başına `[VKM] Yol … · Modül … · Hafta … · Kanıtlı ilerleme %… · Son export: …` bağlam satırı eklenir.
 - **Kanıt (K2):** Modül atlamak için beyan yetmez. SQL görevleri (Modül 1–2) ve Python/istatistik alıştırmaları (Modül 0, 6, 7) tarayıcıda otomatik kontrol edilir; çözüm görülerek yapılan geçiş sayılmaz. Diğer modüllerde Claude'un onay cümlesi **çıktı linkiyle** modül sayfasına kaydedilir.
+- **Haftalık tekrar:** Her hafta kanıtlı bir SQL/Python görevi boş editörde yeniden çözülür; üst üste 2 başarısızlık kanıtı askıya alır (Lab → Haftalık Tekrar).
 - **Kanıtlı ilerleme:** Ana yüzde yalnızca kanıtlı modüllerden gelir. İşaretler ve beyanlar ayrı "aktivite" satırındadır. Haftalık rapor, Claude'un denetlemesi için otomatik **denetim işaretleri** içerir.
 - **Yollar:** `content/tracks/da-ae/` (aktif) ve `content/tracks/de/` (Data Engineer; taslak, da-ae Modül 10–11 kanıtlı olunca açılır).
 - **İlerleme repo'da (K6):** Format ve birleştirme kuralları: [progress/README.md](progress/README.md).
