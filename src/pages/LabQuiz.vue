@@ -35,7 +35,7 @@ function reset() {
       Quiz <span class="pill">{{ correct }} / {{ answered.length }} doğru ({{ quiz.length }} soru)</span>
     </h3>
     <div class="toolbar">
-      <label class="hidden" for="qcat">Kategori</label>
+      <label class="sr-only" for="qcat">Kategori</label>
       <select id="qcat" v-model="cat" class="auto">
         <option value="">Tüm konular</option>
         <option v-for="c in categories" :key="c">{{ c }}</option>

@@ -193,7 +193,7 @@ const mark = (id: string) => {
       <pre class="scroll">{{ site.sqlSchema }}</pre>
     </details>
     <div class="toolbar" style="margin-top: 10px">
-      <label class="hidden" for="task">Görev</label>
+      <label class="sr-only" for="task">Görev</label>
       <select id="task" v-model="taskId" class="auto">
         <option v-for="t in sqlTasks" :key="t.id" :value="t.id">{{ t.title }}{{ mark(t.id) }}</option>
         <option :value="FREE">Serbest çalışma</option>
@@ -213,7 +213,7 @@ const mark = (id: string) => {
       Bu görevin çözümünü gördün. Kanıt için {{ fmt(coolUntil) }} sonrasında boş editörde yeniden çöz; o zamana kadar editör
       taslağı saklanmaz.
     </p>
-    <label class="hidden" for="sqlin">SQL</label>
+    <label class="sr-only" for="sqlin">SQL</label>
     <textarea
       id="sqlin"
       v-model="sql"
@@ -241,14 +241,14 @@ const mark = (id: string) => {
   <div class="card">
     <h3>CSV dışa aktar</h3>
     <div class="toolbar">
-      <label class="hidden" for="csvt">Tablo</label>
+      <label class="sr-only" for="csvt">Tablo</label>
       <select id="csvt" v-model="csvTable" class="auto">
         <option v-for="t in tables" :key="t" :value="t">{{ t }}</option>
       </select>
       <button type="button" class="btn sm sec" :disabled="!db" @click="makeCsv">CSV metnini üret</button>
       <button type="button" class="btn sm sec" :disabled="!db" @click="downloadCsv">CSV indir</button>
     </div>
-    <label class="hidden" for="csvout">CSV</label>
+    <label class="sr-only" for="csvout">CSV</label>
     <textarea
       id="csvout"
       :value="csv"

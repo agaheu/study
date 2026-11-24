@@ -212,7 +212,7 @@ async function make(table: string, download = false) {
 
     <div v-if="ex" class="stack">
       <div class="toolbar" style="margin: 10px 0 0">
-        <label class="hidden" for="pyex">Alıştırma</label>
+        <label class="sr-only" for="pyex">Alıştırma</label>
         <select id="pyex" v-model="exId" class="auto">
           <option v-for="x in exercises" :key="x.id" :value="x.id">{{ x.title }}{{ mark(x.id) }}</option>
         </select>
@@ -236,7 +236,7 @@ async function make(table: string, download = false) {
         Bu alıştırmanın çözümünü gördün. Kanıt için {{ fmt(coolUntil) }} sonrasında boş editörde yeniden çöz; o zamana kadar
         editör taslağı saklanmaz.
       </p>
-      <label class="hidden" for="pycode">Python kodu</label>
+      <label class="sr-only" for="pycode">Python kodu</label>
       <textarea
         id="pycode"
         v-model="code"
@@ -277,7 +277,7 @@ async function make(table: string, download = false) {
       <button type="button" class="btn sm sec" @click="make('shipments', true)">shipments.csv indir</button>
     </div>
     <p v-if="csvErr" class="msg-bad">{{ csvErr }}</p>
-    <label class="hidden" for="pycsv">CSV</label>
+    <label class="sr-only" for="pycsv">CSV</label>
     <textarea
       id="pycsv"
       :value="csv"

@@ -94,7 +94,7 @@ Kullanıcı kararları (2026-11-19): Pyodide boyutu kabul; portfolyo repoları g
 
 ## Bilinen sınırlamalar
 
-- Lighthouse skoru bu ortamda ölçülmedi. Yapılanlar: route bazlı kod bölme; sql.js + wasm (~690 KB, gzip ~340 KB) yalnızca SQL/Python lab'ında yükleniyor. Ana JS paketi gzip ~95 KB.
+- **Lighthouse (2026-11-24, Lighthouse 12.8.2, mobil varsayılan ayarlar: yavaşlatılmış 4G + CPU, canlı site)**: Ana sayfa performans 95, SQL Sandbox 96, Python 99, Müfredat 99 (hedef ≥ 85). En iyi uygulamalar ve SEO 100. SQL sayfası sql.js wasm dahil 518 KB, ana sayfa 157 KB. Pyodide (~21 MB) yalnızca "Python'u başlat" ile indiği için ölçüme girmez. Erişilebilirlik ölçümünde bulunan sorunlar düzeltildi (form etiketleri `display:none` ile gizliydi → `sr-only`; metin içi linkler altı çizili; başlık sırası; flashcard erişilebilir adı; kaynak linklerinde dokunma alanı); düzeltme sonrası 17 sayfanın hepsi 100 (yerel build).
 - GitHub Pages'in açık olması gerekir (Settings → Pages → Source: **GitHub Actions**). Özel (private) repoda Pages ücretli plan ister (K7 ile çelişir); repo public olmalı.
 
 ## Öneriler (uygulanmadı)

@@ -36,7 +36,7 @@ const counts = () => ({
           type="button"
           class="fc"
           :class="{ f: flipped[f.id] }"
-          :aria-label="flipped[f.id] ? `${f.term}: ${f.definition}` : `${f.term} — çevirmek için dokun`"
+          :aria-pressed="!!flipped[f.id]"
           @click="flipped[f.id] = !flipped[f.id]"
         >
           <div class="in">

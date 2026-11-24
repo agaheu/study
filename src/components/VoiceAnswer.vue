@@ -158,7 +158,7 @@ function saveScore() {
       <span v-if="running && mode === 'browser'" class="small">dinleniyor…</span>
     </div>
     <p v-if="error" class="msg-bad" role="status" style="margin: 0">{{ error }}</p>
-    <label class="hidden" :for="`va-${id}`">Cevabın (transkript)</label>
+    <label class="sr-only" :for="`va-${id}`">Cevabın (transkript)</label>
     <textarea
       :id="`va-${id}`"
       v-model="text"
@@ -196,7 +196,7 @@ function saveScore() {
           <option v-for="n in 5" :key="n" :value="n">{{ n }}/5</option>
         </select>
       </div>
-      <label class="hidden" :for="`sn-${id}`">Claude'un notu</label>
+      <label class="sr-only" :for="`sn-${id}`">Claude'un notu</label>
       <input
         :id="`sn-${id}`"
         v-model="sNote"

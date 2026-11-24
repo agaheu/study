@@ -148,7 +148,7 @@ const history = computed(() =>
         <code v-for="v in pyEx.check.vars" :key="v.name" style="margin-right: 4px">{{ v.name }}</code>
       </p>
       <template v-if="review.status === 'pending'">
-        <label class="hidden" for="rvcode">Kod</label>
+        <label class="sr-only" for="rvcode">Kod</label>
         <textarea
           id="rvcode"
           v-model="code"

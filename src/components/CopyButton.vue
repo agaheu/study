@@ -32,5 +32,5 @@ async function onClick() {
   <button type="button" class="btn sm" :class="variant" @click="onClick">
     {{ state === 'ok' ? 'Kopyalandı' : state === 'fail' ? 'Kopyalanamadı' : label }}
   </button>
-  <span class="hidden" aria-live="polite">{{ state === 'ok' ? 'Panoya kopyalandı' : '' }}</span>
+  <span class="sr-only" aria-live="polite">{{ state === 'ok' ? 'Panoya kopyalandı' : '' }}</span>
 </template>

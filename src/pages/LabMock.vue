@@ -63,7 +63,7 @@ const withTranscript = computed(() => mockQuestions.filter((q) => p.tp.mock[q.id
           <span v-if="p.tp.mock[m.id]" class="small">({{ shortDate(p.tp.mock[m.id].spokenAt) }})</span>
         </span>
       </label>
-      <label class="hidden" :for="`mn-${m.id}`">Öz not</label>
+      <label class="sr-only" :for="`mn-${m.id}`">Öz not</label>
       <input
         :id="`mn-${m.id}`"
         v-model="notes[m.id]"
