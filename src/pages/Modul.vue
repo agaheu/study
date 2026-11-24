@@ -77,13 +77,13 @@ function saveApproval() {
 
     <div class="card">
       <p style="margin-top: 0"><b>Hedef:</b> {{ m.goal }}</p>
-      <h4>Konular</h4>
+      <h3 class="h4">Konular</h3>
       <ul>
         <li v-for="(k, i) in m.topics" :key="i">{{ k }}</li>
       </ul>
-      <h4>Ders notu özeti</h4>
+      <h3 class="h4">Ders notu özeti</h3>
       <Md :src="m.notes" mode="block" />
-      <h4>Uygulama</h4>
+      <h3 class="h4">Uygulama</h3>
       <ul style="list-style: none; padding: 0">
         <li v-for="(e, i) in m.practice" :key="i">
           <label class="chk">
@@ -98,7 +98,7 @@ function saveApproval() {
       </ul>
       <p><b>"Bitirdim" kriteri:</b> {{ m.doneCriteria }}</p>
       <template v-if="m.sources?.length">
-        <h4>Kaynaklar</h4>
+        <h3 class="h4">Kaynaklar</h3>
         <ul class="srcs">
           <li v-for="u in m.sources" :key="u">
             <a :href="u" target="_blank" rel="noopener">{{ u }}</a>

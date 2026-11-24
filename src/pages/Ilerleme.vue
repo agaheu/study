@@ -142,7 +142,7 @@ const reviewText = () => buildReviewText(prompts.progressReview.text, p.audit, p
       <label class="small" for="nweek">Hafta</label>
       <input id="nweek" v-model="noteWeek" type="text" inputmode="numeric" style="width: 70px" />
     </div>
-    <label class="hidden" for="ntext">Not</label>
+    <label class="sr-only" for="ntext">Not</label>
     <textarea
       id="ntext"
       v-model="noteText"

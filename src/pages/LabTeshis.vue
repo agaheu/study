@@ -33,7 +33,7 @@ function clear() {
     <h3>Modül teşhisi</h3>
     <p class="small"><Md :src="site.intros.labDiag" /></p>
     <div class="toolbar">
-      <label class="hidden" for="dmod">Modül</label>
+      <label class="sr-only" for="dmod">Modül</label>
       <select id="dmod" v-model.number="sel" class="auto">
         <option v-for="x in diagnostics" :key="x.moduleId" :value="x.moduleId">{{ x.title }}</option>
       </select>

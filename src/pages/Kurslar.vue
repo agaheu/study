@@ -41,7 +41,7 @@ const list = computed(() =>
     >
       {{ f.label }}
     </button>
-    <label class="hidden" for="topic">Konu</label>
+    <label class="sr-only" for="topic">Konu</label>
     <select id="topic" v-model="topic" class="auto" aria-label="Konu filtresi">
       <option value="">Tüm konular</option>
       <option v-for="t in topics" :key="t">{{ t }}</option>
