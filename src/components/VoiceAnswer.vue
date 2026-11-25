@@ -142,7 +142,8 @@ function saveScore() {
     </div>
     <p class="small" style="margin: 0">
       <template v-if="mode === 'browser'">
-        İngilizce konuş; metin kutuya yazılır. Ses, tarayıcının servisinde yazıya çevrilir (Chrome'da Google, Safari'de Apple).
+        İngilizce konuş; metin kutuya yazılır. Ses, tarayıcının servisinde yazıya çevrilir (bilgisayar ve Android'de Chrome:
+        Google; Safari ve iPhone'daki tarayıcılar: Apple).
       </template>
       <template v-else>
         “Başla”ya bas, sonra telefon klavyesindeki mikrofon tuşuyla İngilizce dikte et. Klavye dili İngilizce olmalı.
