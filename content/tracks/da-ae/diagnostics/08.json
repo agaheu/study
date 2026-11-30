@@ -1,0 +1,31 @@
+{
+  "moduleId": 8,
+  "title": "Modül 8 — Veri Kalitesi, Gereksinim ve İş İletişimi",
+  "questions": [
+    {
+      "id": "d8-1",
+      "prompt": "\"Hasar maliyetleri neden arttı?\" iş sorusunu analitik soruya ve veri sorusuna çevir.",
+      "modelAnswer": "Analitik soru: artış hangi dönemde, hangi depo / müşteri / bileşende; rapor sayısı mı arttı, rapor başına tutar mı? Veri sorusu: damage_reports'ta aylık rapor sayısı ve estimate_usd toplamı, depo ve component kırılımıyla, önceki dönemle karşılaştırmalı."
+    },
+    {
+      "id": "d8-2",
+      "prompt": "\"Onay oranı\" metriğini tanımlarken netleştirmen gereken dört şey nedir?",
+      "modelAnswer": "Pay (onaylanan rapor sayısı), payda (hangi raporlar sayılıyor), zaman penceresi (hangi tarihe göre, hangi dönem) ve istisnalar (henüz karara bağlanmamış veya iptal edilmiş kayıtlar dahil mi)."
+    },
+    {
+      "id": "d8-3",
+      "prompt": "Veri kalitesinin dört boyutunu say ve sandbox verisi için birer kontrol örneği ver.",
+      "modelAnswer": "Tamlık: estimate_usd boş olan rapor var mı. Tutarlılık: arrive_date < depart_date olan sevkiyat var mı. Güncellik: en son report_date beklenen tarihte mi. Tekillik: aynı report_id birden fazla kez geçiyor mu."
+    },
+    {
+      "id": "d8-4",
+      "prompt": "Bir analiz bulgusunu sunarken izlediğin anlatı sırası nedir?",
+      "modelAnswer": "Durum → bulgu → etki → öneri → sonraki adım (\"so what\"). Her iddia bir sayı ve kaynağıyla, her bulgu bir öneriyle biter."
+    },
+    {
+      "id": "d8-5",
+      "prompt": "Varış tarihi kalkış tarihinden önce olan sevkiyatları bulan kalite kontrol sorgusunu yaz.",
+      "modelAnswer": "SELECT shipment_id, depart_date, arrive_date FROM shipments WHERE arrive_date < depart_date; Sonuç boş olmalıdır; satır dönüyorsa kayıtlar hatalıdır."
+    }
+  ]
+}

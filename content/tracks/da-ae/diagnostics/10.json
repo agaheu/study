@@ -1,0 +1,31 @@
+{
+  "moduleId": 10,
+  "title": "Modül 10 — dbt + BigQuery",
+  "questions": [
+    {
+      "id": "d10-1",
+      "prompt": "dbt'de `ref()` ne yapar? Neden tablo adını elle yazmazsın?",
+      "modelAnswer": "Başka bir modele referans verir. dbt bu sayede modeller arası bağımlılık grafiğini (DAG, lineage) kurar, modelleri doğru sırada çalıştırır ve çalışılan ortama göre doğru şema/tablo adını üretir."
+    },
+    {
+      "id": "d10-2",
+      "prompt": "`dbt run` ile `dbt build` arasındaki fark nedir?",
+      "modelAnswer": "dbt run yalnızca modelleri çalıştırır. dbt build modelleri, testleri, seed'leri ve snapshot'ları bağımlılık sırasıyla birlikte çalıştırır; bir modelin testi başarısız olursa ona bağlı modeller atlanır."
+    },
+    {
+      "id": "d10-3",
+      "prompt": "dbt'nin dört hazır (generic) testini ve neyi kontrol ettiklerini say.",
+      "modelAnswer": "unique: sütunda tekrar yok. not_null: boş değer yok. accepted_values: değerler verilen listede. relationships: sütundaki her değer başka bir modelin sütununda var (yabancı anahtar bütünlüğü)."
+    },
+    {
+      "id": "d10-4",
+      "prompt": "Incremental model nasıl çalışır?",
+      "modelAnswer": "İlk çalıştırmada tablo baştan kurulur. Sonraki çalıştırmalarda is_incremental() bloğundaki filtreyle yalnızca yeni veya değişen satırlar işlenir; unique_key tanımlıysa var olan satırlar güncellenir (merge), yoksa eklenir."
+    },
+    {
+      "id": "d10-5",
+      "prompt": "Snapshot ne işe yarar?",
+      "modelAnswer": "Kaynakta üzerine yazılan (tarihçe tutmayan) tabloların değişikliklerini yakalayıp SCD Type 2 tarihçesi üretir: her versiyon için geçerlilik başlangıç ve bitiş sütunları (dbt_valid_from, dbt_valid_to) tutulur."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "moduleId": 10,
+  "title": "Modül 10 — Sertifika kararı ve DE başvuru sprinti",
+  "questions": [
+    {
+      "id": "de-d10-1",
+      "prompt": "Hangi sertifikaya gireceğine nasıl karar verirsin?",
+      "modelAnswer": "Hedef ilanların stack'ine göre. Bu yolun varsayılanı AWS Certified Data Engineer – Associate (DEA-C01); ilanlar Databricks veya GCP ağırlıklıysa Databricks Data Engineer Associate ya da Google Professional Data Engineer değerlendirilir."
+    },
+    {
+      "id": "de-d10-2",
+      "prompt": "Sınav ücreti, süresi ve konu dağılımı için hangi kaynağa bakarsın? Neden?",
+      "modelAnswer": "Sınavın resmi sayfasına. Ücret ve içerik değişebilir; kayıt olmadan önce güncel bilgi oradan kontrol edilir."
+    },
+    {
+      "id": "de-d10-3",
+      "prompt": "DE mülakat döngüsünde hangi dört alana hazırlanırsın?",
+      "modelAnswer": "SQL derinliği, Python, system design ve modelleme."
+    },
+    {
+      "id": "de-d10-4",
+      "prompt": "DE başvurusunda CV'ye hangi beceriler yazılır?",
+      "modelAnswer": "Yalnızca kanıtlı beceriler: her satırın karşılığı bir lab kanıtı, bir repo veya bir sertifika olmalı."
+    },
+    {
+      "id": "de-d10-5",
+      "prompt": "\"Junior Data Engineer\" ilanı az. Aramayı nasıl genişletirsin? Reddedilen mülakattan sonra ne yaparsın?",
+      "modelAnswer": "Komşu rollere de bakılır: analytics engineer, data platform. Her mülakattan yazılı geri bildirim istenir ve başvurular takip tablosunda izlenir."
+    }
+  ]
+}

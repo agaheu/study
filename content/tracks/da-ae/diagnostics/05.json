@@ -1,0 +1,31 @@
+{
+  "moduleId": 5,
+  "title": "Modül 5 — Power BI + DAX",
+  "questions": [
+    {
+      "id": "d5-1",
+      "prompt": "Measure ile calculated column arasındaki fark nedir?",
+      "modelAnswer": "Calculated column satır bağlamında, veri yenilenirken hesaplanır ve modelde saklanır. Measure filtre bağlamında, görsel sorgulandığı anda hesaplanır ve saklanmaz. Toplulaştırma ve oranlar measure ile yazılır."
+    },
+    {
+      "id": "d5-2",
+      "prompt": "`CALCULATE` ne yapar? DAX'ın neden merkezindedir?",
+      "modelAnswer": "Bir ifadeyi değiştirilmiş filtre bağlamında değerlendirir: filtre ekler, değiştirir veya kaldırır (ör. ALL ile). Satır bağlamı içinde çağrıldığında bağlam geçişi (context transition) yapar. DAX ölçülerinin çoğu bu tek fikre dayanır."
+    },
+    {
+      "id": "d5-3",
+      "prompt": "Onay oranı ölçüsünü yaz. Neden `/` yerine `DIVIDE` kullanırsın?",
+      "modelAnswer": "Onay Oranı = DIVIDE([Approved Reports], [Total Reports]). DIVIDE, payda sıfır veya boş olduğunda hata yerine BLANK (ya da verilen alternatif değeri) döndürür."
+    },
+    {
+      "id": "d5-4",
+      "prompt": "Geçen yılın aynı dönemindeki toplamı veren ölçüyü yaz. Çalışması için modelde ne gerekir?",
+      "modelAnswer": "CALCULATE([Toplam], SAMEPERIODLASTYEAR('Date'[Date])). Time intelligence fonksiyonları için kesintisiz günleri içeren ayrı bir tarih tablosu (date table olarak işaretlenmiş) ve fact tablosuyla ilişki gerekir."
+    },
+    {
+      "id": "d5-5",
+      "prompt": "Import ile DirectQuery arasındaki fark nedir?",
+      "modelAnswer": "Import: veri modele (VertiPaq, bellek içi sütun bazlı motor) yüklenir; sorgular hızlıdır ama veri yenileme zamanındaki kadar günceldir. DirectQuery: veri kaynakta kalır, her görsel kaynağa sorgu gönderir; veri günceldir ama performans kaynağa bağlıdır ve bazı modelleme kısıtları vardır."
+    }
+  ]
+}

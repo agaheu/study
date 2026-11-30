@@ -1,0 +1,31 @@
+{
+  "moduleId": 12,
+  "title": "Modül 12 — Cloud, Sertifika ve İş Arama",
+  "questions": [
+    {
+      "id": "d12-1",
+      "prompt": "İlişkisel ve ilişkisel olmayan (NoSQL) veri arasındaki fark nedir? İlişkisel olmayan türlere örnek ver.",
+      "modelAnswer": "İlişkisel: sabit şemalı tablolar, anahtarlarla ilişkiler, SQL. İlişkisel olmayan: esnek şemalı yapılar — belge (JSON), anahtar-değer, sütun ailesi, graf. Seçim verinin yapısına ve erişim desenine göre yapılır."
+    },
+    {
+      "id": "d12-2",
+      "prompt": "İşlemsel (OLTP) ve analitik (OLAP) iş yükü arasındaki fark nedir?",
+      "modelAnswer": "OLTP: çok sayıda küçük, hızlı okuma-yazma işlemi (sipariş kaydı); normalize şema. OLAP: büyük veri üzerinde okuma ağırlıklı toplulaştırma ve raporlama; denormalize (star schema) ve sütun bazlı depolama."
+    },
+    {
+      "id": "d12-3",
+      "prompt": "Bir ilandaki \"required\" ve \"preferred\" maddeleri nasıl okursun?",
+      "modelAnswer": "Required: karşılanması beklenen çekirdek beceriler; CV ve portfolyo bunlarla eşleştirilir. Preferred: artı sayılan beceriler; eksik olmaları başvuruya engel değildir. İlanın stack'i kendi kanıtlı becerilerinle eşleştirilir ve özgeçmiş buna göre uyarlanır."
+    },
+    {
+      "id": "d12-4",
+      "prompt": "Bu programa göre sertifika sınavına girmeden önceki koşul nedir?",
+      "modelAnswer": "Resmi pratik sınavda iki kez en az %80 almak."
+    },
+    {
+      "id": "d12-5",
+      "prompt": "CV'ye hangi beceriler yazılır? Her mülakat turundan sonra ne yaparsın?",
+      "modelAnswer": "Yalnızca bu programda kanıtlanan beceriler: her CV satırının karşılığı bir portfolyo projesi, bir rozet/sertifika veya lab'da geçilmiş bir görev olmalı. Her turdan sonra mülakat günlüğüne üç madde öğrenim yazılır; reddedilen mülakatlardan yazılı geri bildirim istenir."
+    }
+  ]
+}

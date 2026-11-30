@@ -1,0 +1,32 @@
+{
+  "moduleId": 0,
+  "title": "Modül 0 — Üretim kalitesinde Python",
+  "questions": [
+    {
+      "id": "de-d0-1",
+      "prompt": "Sanal ortam (venv) ve bağımlılık sabitleme hangi sorunu çözer?",
+      "modelAnswer": "venv, projenin paketlerini sistemdeki ve diğer projelerdeki paketlerden yalıtır. Sürümleri sabitlemek (requirements / pyproject) aynı kodun başka makinede ve ileride aynı paket sürümleriyle kurulmasını, yani tekrar üretilebilir çalışmasını sağlar."
+    },
+    {
+      "id": "de-d0-2",
+      "prompt": "Bu fonksiyon için bir pytest testi yaz. Fixture ne işe yarar?",
+      "code": "def to_usd(amount, rate):\n    return round(amount * rate, 2)",
+      "modelAnswer": "def test_to_usd():\n    assert to_usd(10, 1.5) == 15.0\nTest fonksiyonunun adı test_ ile başlar ve assert ile beklenen sonucu doğrular. Fixture, testlerin ihtiyaç duyduğu hazır veriyi veya kaynağı (ör. örnek satırlar, geçici dosya) sağlayan ve testler arasında paylaşılan fonksiyondur."
+    },
+    {
+      "id": "de-d0-3",
+      "prompt": "Pipeline kodunda `print` yerine neden `logging` kullanılır?",
+      "modelAnswer": "Logging'de seviye (DEBUG / INFO / WARNING / ERROR) vardır; çıktıya zaman damgası ve biçim eklenir, dosyaya veya izleme sistemine yönlendirilebilir ve üretimde seviye değiştirilerek filtrelenebilir. Gözetimsiz çalışan işte sorun ancak logdan anlaşılır."
+    },
+    {
+      "id": "de-d0-4",
+      "prompt": "Üstel beklemeli (exponential backoff) retry nedir? Hangi hatalarda yeniden denersin, hangilerinde denemezsin?",
+      "modelAnswer": "Her başarısız denemeden sonra bekleme süresinin katlanarak artmasıdır (ör. 1 sn, 2 sn, 4 sn) ve deneme sayısı sınırlıdır. Geçici hatalarda denenir: zaman aşımı, bağlantı hatası, 429 (rate limit), 5xx. Kalıcı hatalarda denenmez: hatalı istek veya yetki hatası gibi 4xx yanıtları, bozuk veri."
+    },
+    {
+      "id": "de-d0-5",
+      "prompt": "Aynı dosya yanlışlıkla iki kez yüklenirse çift kayıt oluşmaması için yüklemeyi nasıl tasarlarsın?",
+      "modelAnswer": "İdempotent yükleme: ya anahtara göre upsert (kayıt varsa güncelle, yoksa ekle), ya da partition overwrite (ilgili günün/dosyanın partition'ını silip yeniden yaz). Düz INSERT / append tekrar çalıştırmada çift kayıt üretir."
+    }
+  ]
+}

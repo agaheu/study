@@ -1,0 +1,31 @@
+{
+  "moduleId": 4,
+  "title": "Modül 4 — Spark ile toplu işleme",
+  "questions": [
+    {
+      "id": "de-d4-1",
+      "prompt": "Spark'ta transformation ile action arasındaki fark nedir? \"Lazy evaluation\" ne demek?",
+      "modelAnswer": "Transformation (filter, select, join, groupBy) yeni bir DataFrame tanımlar ama hesaplama yapmaz; yalnızca planı kurar. Action (count, collect, show, write) planı çalıştırır. Lazy evaluation budur: Spark planın tamamını görüp optimize ettikten sonra çalıştırır."
+    },
+    {
+      "id": "de-d4-2",
+      "prompt": "Narrow ve wide transformation arasındaki fark nedir? Birer örnek ver.",
+      "modelAnswer": "Narrow: her girdi partition'ı tek bir çıktı partition'ına katkı verir, veri taşınmaz (filter, select). Wide: aynı anahtarlı satırların bir araya gelmesi gerekir, veri partition'lar arasında taşınır yani shuffle olur (groupBy, join, distinct). Shuffle pahalıdır."
+    },
+    {
+      "id": "de-d4-3",
+      "prompt": "Broadcast join nedir, ne zaman kullanılır?",
+      "modelAnswer": "Join'in küçük tarafı her executor'a kopyalanır; büyük tablo shuffle edilmeden join yapılır. Bir taraf belleğe sığacak kadar küçükse (ör. küçük bir dimension tablosu) kullanılır."
+    },
+    {
+      "id": "de-d4-4",
+      "prompt": "Bir stage'de tek bir task diğerlerinden 10 kat uzun sürüyor. Olası neden nedir, nerede görürsün, ne yaparsın?",
+      "modelAnswer": "Veri çarpıklığı (skew): bir anahtarda orantısız çok satır vardır ve o partition diğerlerinden çok büyüktür. Spark UI'da stage'in task süre ve veri boyutu dağılımında görülür. Çözümler: küçük tarafı broadcast etmek, çarpık anahtarı tuzlamak (salting), adaptive query execution'ın skew join desteği, sıcak anahtarı ayrı işlemek."
+    },
+    {
+      "id": "de-d4-5",
+      "prompt": "Driver ve executor ne yapar? Büyük bir DataFrame'de `collect()` neden risklidir?",
+      "modelAnswer": "Driver işi planlar ve koordine eder; executor'lar task'ları çalıştırır ve veriyi işler. collect() tüm sonucu driver'ın belleğine getirir; veri büyükse driver bellek hatasıyla düşer. Sonuç diske yazılır veya küçük bir örnek alınır."
+    }
+  ]
+}

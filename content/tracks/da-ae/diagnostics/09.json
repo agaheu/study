@@ -1,0 +1,31 @@
+{
+  "moduleId": 9,
+  "title": "Modül 9 — Git, GitHub ve Portfolyo",
+  "questions": [
+    {
+      "id": "d9-1",
+      "prompt": "Yeni bir iş için branch açıp değişikliği commit'leyen ve ana dala birleştiren komutları sırayla yaz.",
+      "modelAnswer": "git checkout -b yeni-is (veya git switch -c yeni-is) → git add <dosyalar> → git commit -m \"mesaj\" → git checkout main → git merge yeni-is."
+    },
+    {
+      "id": "d9-2",
+      "prompt": "`.gitignore` ne işe yarar? Bir veri projesinde içine neler girer?",
+      "modelAnswer": "Git'in takip etmeyeceği dosyaları tanımlar. Tipik olarak: büyük veya ham veri dosyaları, gizli bilgiler (.env, anahtarlar), sanal ortam klasörü, __pycache__ ve .ipynb_checkpoints gibi üretilen dosyalar."
+    },
+    {
+      "id": "d9-3",
+      "prompt": "Bir portfolyo README'sinin bölümleri neler olmalı? İlk ekranda ne görünmeli?",
+      "modelAnswer": "Problem (iş sorusu), veri, yöntem, bulgu, nasıl çalıştırılır, ekran görüntüsü. İlk ekranda iş sorusu ve bir görsel olmalı; işe alımcı repoya çok kısa bakar."
+    },
+    {
+      "id": "d9-4",
+      "prompt": "Kötü ve iyi birer commit mesajı örneği ver.",
+      "modelAnswer": "Kötü: \"update\", \"düzeltme\". İyi: \"Hasar raporlarında yinelenen satırları temizle\" — ne değiştiğini tek satırda, okuyan kişinin koda bakmadan anlayacağı şekilde söyler."
+    },
+    {
+      "id": "d9-5",
+      "prompt": "Bu programdaki üç portfolyo projesi hangi üç farklı yetkinliği gösterir?",
+      "modelAnswer": "① Analiz (SQL + pandas + analiz notu), ② dashboard (Power BI), ③ pipeline (dbt + Airflow)."
+    }
+  ]
+}

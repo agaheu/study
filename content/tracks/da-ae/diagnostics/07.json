@@ -1,0 +1,31 @@
+{
+  "moduleId": 7,
+  "title": "Modül 7 — İstatistik ve Deney Tasarımı",
+  "questions": [
+    {
+      "id": "d7-1",
+      "prompt": "Ortalama yerine medyanı ne zaman raporlarsın?",
+      "modelAnswer": "Dağılım çarpıksa veya uç değerler varsa (ör. birkaç çok pahalı hasar tahmini). Ortalama uç değerlerden etkilenir, medyan etkilenmez. İkisini birlikte vermek dağılımın şeklini de gösterir."
+    },
+    {
+      "id": "d7-2",
+      "prompt": "\"%95 güven aralığı [40, 52]\" ifadesi ne anlama gelir?",
+      "modelAnswer": "Aynı yöntemle çok sayıda örneklem alınsa, kurulan aralıkların yaklaşık %95'i gerçek değeri içerir. Pratikte: gerçek değer için veriyle uyumlu aralık 40–52'dir. Aralığın genişliği belirsizliği gösterir; örneklem büyüdükçe daralır."
+    },
+    {
+      "id": "d7-3",
+      "prompt": "p-değeri nedir, ne **değildir**?",
+      "modelAnswer": "Sıfır hipotezi doğruyken, gözlenen kadar veya daha uç bir sonucu görme olasılığıdır. Sıfır hipotezinin doğru olma olasılığı değildir ve etkinin büyüklüğünü göstermez. Küçük p + çok küçük etki, iş kararını değiştirmeyebilir."
+    },
+    {
+      "id": "d7-4",
+      "prompt": "A/B testinde **peeking** problemi nedir, nasıl önlenir?",
+      "modelAnswer": "Test bitmeden sonuçlara tekrar tekrar bakıp \"anlamlı\" çıktığı anda durdurmaktır; yanlış pozitif oranını artırır. Örneklem büyüklüğü ve süre testten önce (güç analiziyle) belirlenir ve o noktada karar verilir."
+    },
+    {
+      "id": "d7-5",
+      "prompt": "İki deponun onay oranları farklı görünüyor. \"Bu fark anlamlı mı?\" sorusuna hangi adımlarla cevap verirsin?",
+      "modelAnswer": "① Metrik ve birim: onay oranı, rapor başına. ② Karşılaştırma grubu: iki depo, aynı dönem. ③ Örneklem yeterli mi: her depoda kaç rapor var. ④ Test: iki-oran z-testi (ya da ki-kare). ⑤ Pratik anlamlılık: fark kaç puan, iş kararını değiştirir mi."
+    }
+  ]
+}

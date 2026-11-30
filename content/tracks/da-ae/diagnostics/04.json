@@ -1,0 +1,31 @@
+{
+  "moduleId": 4,
+  "title": "Modül 4 — Excel / Google Sheets",
+  "questions": [
+    {
+      "id": "d4-1",
+      "prompt": "Ham hasar raporu tablosundan depo × ay bazında toplam tahmini tutarı en hızlı hangi araçla çıkarırsın? Alanları nereye koyarsın?",
+      "modelAnswer": "PivotTable: satırlara depo, sütunlara ay (tarih alanı aya gruplanır), değerlere estimate_usd toplamı. Filtre için slicer eklenebilir."
+    },
+    {
+      "id": "d4-2",
+      "prompt": "XLOOKUP'ın VLOOKUP'a göre iki avantajını söyle.",
+      "modelAnswer": "Arama sütununun solundaki sütundan da değer getirebilir; sütun numarası yerine dönüş aralığı verildiği için araya sütun eklenince bozulmaz. Ayrıca varsayılanı tam eşleşmedir ve bulunamayan değer için ayrı bir argümanı vardır."
+    },
+    {
+      "id": "d4-3",
+      "prompt": "Yalnızca belirli bir deponun **onaylı** raporlarının toplam tutarını tek formülle nasıl hesaplarsın?",
+      "modelAnswer": "SUMIFS ile: =SUMIFS(tutar_aralığı; depo_aralığı; \"<depo>\"; onay_aralığı; 1). Birden fazla koşul sırayla aralık–ölçüt çiftleri olarak yazılır (ayırıcı bölge ayarına göre ; veya ,). Sayım için COUNTIFS aynı mantıkla çalışır."
+    },
+    {
+      "id": "d4-4",
+      "prompt": "Power Query'de **unpivot** ne yapar? Ne zaman gerekir?",
+      "modelAnswer": "Geniş tabloyu uzun biçime çevirir: her ayın ayrı sütun olduğu tabloyu (ay, değer) satırlarına dönüştürür. Pivot, grafik ve filtreleme uzun biçim istediği için rapor biçiminde gelen kaynaklarda gerekir."
+    },
+    {
+      "id": "d4-5",
+      "prompt": "Google Sheets'te B sütununda depo, E sütununda tutar var. Depo başına toplam tutarı QUERY() ile nasıl alırsın?",
+      "modelAnswer": "=QUERY(A:E; \"select B, sum(E) group by B\"; 1). Son argüman başlık satırı sayısıdır. QUERY, SQL benzeri bir dille aralık üzerinde seçme, filtreleme ve gruplama yapar."
+    }
+  ]
+}

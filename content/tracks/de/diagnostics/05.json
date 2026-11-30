@@ -1,0 +1,31 @@
+{
+  "moduleId": 5,
+  "title": "Modül 5 — İleri orkestrasyon",
+  "questions": [
+    {
+      "id": "de-d5-1",
+      "prompt": "Airflow DAG dosyasının en üst düzeyinde (top-level) neden veritabanı sorgusu veya API çağrısı yapılmaz?",
+      "modelAnswer": "Scheduler DAG dosyalarını sık aralıklarla yeniden ayrıştırır (parse); en üst düzeydeki kod her ayrıştırmada çalışır. Ağır iş scheduler'ı yavaşlatır. DAG dosyasında yalnızca operatör ve bağımlılık tanımları olmalı; iş görevlerin içinde yapılır."
+    },
+    {
+      "id": "de-d5-2",
+      "prompt": "Bir görev yeniden çalıştırıldığında çift kayıt üretmemesi için görevi nasıl yazarsın?",
+      "modelAnswer": "Görev bir veritabanı işlemi gibi düşünülür: her çalıştırmada aynı sonucu üretmeli. INSERT yerine UPSERT kullanılır veya belirli bir partition okunup yazılır; \"şu an\" yerine çalıştırmanın ait olduğu zaman aralığı (veri aralığı) kullanılır."
+    },
+    {
+      "id": "de-d5-3",
+      "prompt": "Sensor'a neden zaman aşımı (timeout) verilir?",
+      "modelAnswer": "Beklenen koşul hiç gerçekleşmezse sensor sonsuza kadar bekleyip kaynak tüketmesin ve sorun görünür olsun diye. Zaman aşımında görev başarısız olur ve uyarı tetiklenebilir."
+    },
+    {
+      "id": "de-d5-4",
+      "prompt": "Dynamic task mapping hangi durumu çözer?",
+      "modelAnswer": "Görev sayısının ancak çalışma anında bilindiği durumu: ör. o gün gelen her dosya için ayrı bir görev. DAG yazılırken liste bilinmez; çalışma anında bir önceki görevin çıktısındaki her öğe için bir görev örneği oluşturulur."
+    },
+    {
+      "id": "de-d5-5",
+      "prompt": "Geçmiş bir ayı güvenle backfill edebilmek için pipeline'da hangi özellik olmalı? Nasıl test edersin?",
+      "modelAnswer": "Görevler idempotent ve tarih parametreli olmalı: her çalıştırma yalnızca kendi zaman aralığının verisini okuyup kendi partition'ına yazmalı. Test: aynı geçmiş günü iki kez çalıştır; satır sayıları ve toplamlar değişmemeli."
+    }
+  ]
+}

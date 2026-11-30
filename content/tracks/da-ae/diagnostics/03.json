@@ -1,0 +1,31 @@
+{
+  "moduleId": 3,
+  "title": "Modül 3 — Veri Modelleme",
+  "questions": [
+    {
+      "id": "d3-1",
+      "prompt": "Bir fact tablosunun **grain**'i ne demektir? Sandbox'taki hasar raporu süreci için grain ne olur?",
+      "modelAnswer": "Grain, fact tablosunda bir satırın neyi temsil ettiğidir; modellemenin ilk kararıdır. Hasar raporu sürecinde grain = bir hasar raporu satırı (bir konteynerin bir depodaki bir raporu)."
+    },
+    {
+      "id": "d3-2",
+      "prompt": "Additive, semi-additive ve non-additive ölçülere birer örnek ver.",
+      "modelAnswer": "Additive: estimate_usd, freight_usd (her boyutta toplanabilir). Semi-additive: stok veya bakiye gibi anlık değerler (depo boyutunda toplanır, zaman boyunca toplanmaz). Non-additive: oran ve yüzdeler (ör. onay oranı); toplanmaz, pay ve payda ayrı tutulup yeniden hesaplanır."
+    },
+    {
+      "id": "d3-3",
+      "prompt": "SCD Type 1, Type 2 ve Type 3 arasındaki fark nedir?",
+      "modelAnswer": "Type 1: eski değerin üzerine yazılır, tarihçe tutulmaz. Type 2: değişiklikte yeni satır açılır; valid_from / valid_to / is_current ile tam tarihçe tutulur. Type 3: \"önceki değer\" için ek sütun tutulur; yalnızca sınırlı (genelde bir önceki) tarihçe vardır."
+    },
+    {
+      "id": "d3-4",
+      "prompt": "Surrogate key nedir? Neden kaynak sistemin doğal anahtarı yerine kullanılır?",
+      "modelAnswer": "Dimension satırına verilen, iş anlamı taşımayan üretilmiş anahtardır (genelde tam sayı). Kaynak sistemdeki anahtar değişse ya da farklı sistemlerde çakışsa da sabit kalır; SCD Type 2'de aynı doğal anahtarın birden fazla versiyonunu birbirinden ayırır."
+    },
+    {
+      "id": "d3-5",
+      "prompt": "Bir müşterinin `segment` değeri değişti. Eski raporların eski segmentle, yenilerin yeni segmentle görünmesi isteniyor. Hangi SCD tipini seçersin ve fact tablosu dimension'a nasıl bağlanır?",
+      "modelAnswer": "SCD Type 2. Değişiklikte dim_customer'da yeni satır açılır (yeni surrogate key, valid_from/valid_to). Fact satırı, olayın gerçekleştiği tarihte geçerli olan versiyonun surrogate key'ini taşır; böylece geçmiş raporlar eski segmentle kalır."
+    }
+  ]
+}

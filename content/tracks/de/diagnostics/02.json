@@ -1,0 +1,31 @@
+{
+  "moduleId": 2,
+  "title": "Modül 2 — AWS: depolama, yetki, sunucusuz işleme",
+  "questions": [
+    {
+      "id": "de-d2-1",
+      "prompt": "AWS hesabını açtıktan sonra güvenlik ve maliyet için ilk yapacağın şeyler nelerdir?",
+      "modelAnswer": "Root kullanıcıya MFA eklemek; günlük iş için root'u kullanmayıp IAM kullanıcısı/rolü oluşturmak ve yalnızca gereken yetkiyi vermek (en az yetki ilkesi); AWS Budgets ile bütçe alarmı kurmak."
+    },
+    {
+      "id": "de-d2-2",
+      "prompt": "IAM kullanıcısı ile IAM rolü arasındaki fark nedir?",
+      "modelAnswer": "Kullanıcı, bir kişiye veya uygulamaya ait kalıcı kimlik bilgileri olan kimliktir. Rol, kalıcı kimlik bilgisi olmayan, ihtiyaç anında üstlenilen ve geçici kimlik bilgisi veren yetki setidir; servislerin (ör. Lambda, Glue) başka kaynaklara erişmesi için kullanılır."
+    },
+    {
+      "id": "de-d2-3",
+      "prompt": "S3'te gerçek klasör var mı? \"Prefix\" nedir?",
+      "modelAnswer": "Yoktur; S3 bucket içinde nesneleri anahtar (key) ile tutan düz bir yapıdır. Prefix, anahtarın baş kısmıdır (ör. raw/2026/11/); konsol bunu klasör gibi gösterir. Listeleme ve partition düzeni prefix'e göre yapılır."
+    },
+    {
+      "id": "de-d2-4",
+      "prompt": "Athena'da sorgu maliyetini ne belirler? Nasıl düşürürsün?",
+      "modelAnswer": "Sorgunun taradığı veri miktarı. Düşürmek için: veriyi partition'lamak ve sorguda partition sütununu filtrelemek, sütun bazlı biçim (Parquet) kullanmak, sıkıştırmak, SELECT * yerine yalnızca gereken sütunları seçmek. Güncel fiyat AWS sayfasından kontrol edilir."
+    },
+    {
+      "id": "de-d2-5",
+      "prompt": "Glue Data Catalog ve crawler ne işe yarar?",
+      "modelAnswer": "Data Catalog, tabloların metadata'sını tutar: şema, veri konumu (S3 yolu), biçim, partition'lar; Athena gibi servisler tabloyu buradan tanır. Crawler, S3'teki veriyi tarayıp şemayı çıkarır ve katalogda tablo oluşturur veya günceller."
+    }
+  ]
+}

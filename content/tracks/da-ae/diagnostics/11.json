@@ -1,0 +1,31 @@
+{
+  "moduleId": 11,
+  "title": "Modül 11 — Orkestrasyon ve Pipeline",
+  "questions": [
+    {
+      "id": "d11-1",
+      "prompt": "Bir pipeline'ın **idempotent** olması ne demektir? Bunu sağlayan iki kalıp söyle.",
+      "modelAnswer": "Aynı gün (aynı girdi) için iki kez çalıştırıldığında sonuç aynıdır; çift kayıt oluşmaz. Kalıplar: partition overwrite (o günün partition'ını silip yeniden yazmak) ve MERGE / upsert (anahtara göre güncelle ya da ekle)."
+    },
+    {
+      "id": "d11-2",
+      "prompt": "Airflow'da `catchup` ve backfill ne demektir?",
+      "modelAnswer": "catchup: DAG'ın start_date'i ile bugün arasında çalışmamış zaman aralıkları için çalıştırmaların otomatik oluşturulması (catchup=False ise yalnızca en güncel aralık çalışır). Backfill: geçmiş bir tarih aralığını bilerek yeniden çalıştırmak."
+    },
+    {
+      "id": "d11-3",
+      "prompt": "Operator ile sensor arasındaki fark nedir?",
+      "modelAnswer": "Operator bir iş yapar (sorgu çalıştırır, script koşturur). Sensor bir koşul gerçekleşene kadar bekleyen özel bir operator türüdür (ör. dosya geldi mi, başka bir iş bitti mi)."
+    },
+    {
+      "id": "d11-4",
+      "prompt": "`docker compose` ne işe yarar? Airflow'u yerelde kurarken neden kullanılır?",
+      "modelAnswer": "Birden fazla konteyneri (servisi) tek bir dosyada tanımlayıp tek komutla ayağa kaldırır. Airflow birden çok bileşenden (webserver, scheduler, metadata veritabanı olarak Postgres) oluştuğu için hepsi tek dosyadan yönetilir."
+    },
+    {
+      "id": "d11-5",
+      "prompt": "Bir system design sorusunda pipeline katmanlarını sırayla say. Her katmanda kendine hangi soruları sorarsın?",
+      "modelAnswer": "Kaynak → ingestion (batch / stream) → raw (bronze) → transform (dbt / Spark) → mart → serving. Her katmanda: hata olursa ne olur, tekrar çalıştırırsam çift yazar mı, geç gelen veri ne olur?"
+    }
+  ]
+}

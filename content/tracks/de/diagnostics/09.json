@@ -1,0 +1,31 @@
+{
+  "moduleId": 9,
+  "title": "Modül 9 — Capstone: uçtan uca pipeline",
+  "questions": [
+    {
+      "id": "de-d9-1",
+      "prompt": "Capstone projesinin uçtan uca akışını sırayla say.",
+      "modelAnswer": "Veri alımı (API / dosya) → S3 (ham) → dönüşüm (Spark veya dbt) → warehouse / Athena → kalite kapısı → orkestrasyon → CI."
+    },
+    {
+      "id": "de-d9-2",
+      "prompt": "Capstone README'sinde hangi bölümler olmalı?",
+      "modelAnswer": "İş sorusu, mimari diyagram, nasıl çalıştırılır, idempotency açıklaması, maliyet notu; ayrıca kısıtlar ve sonraki adımlar."
+    },
+    {
+      "id": "de-d9-3",
+      "prompt": "Pipeline'ın yeniden çalıştırmaya dayanıklı olduğunu nasıl gösterirsin?",
+      "modelAnswer": "Aynı günü iki kez çalıştırıp satır sayılarının ve toplamların değişmediğini göstererek; geçmiş bir tarih aralığını backfill edip sonucun tutarlı olduğunu doğrulayarak. Sonuç README'ye yazılır."
+    },
+    {
+      "id": "de-d9-4",
+      "prompt": "Çalışan pipeline'da en az hangi üç şeyi izlersin?",
+      "modelAnswer": "Satır sayısı (hacim), tazelik (en son yüklenen verinin zamanı) ve başarısız görev alarmı."
+    },
+    {
+      "id": "de-d9-5",
+      "prompt": "README'de neden \"kısıtlar ve sonraki adımlar\" bölümü olur?",
+      "modelAnswer": "Projenin neyi yapmadığını ve nelerden bilerek vazgeçildiğini dürüstçe gösterir. Mülakatta ödünleşimlerin farkında olduğunu kanıtlar ve \"bunu büyütsen ne değiştirirdin?\" sorusuna hazır cevap olur."
+    }
+  ]
+}

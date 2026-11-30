@@ -1,0 +1,32 @@
+{
+  "moduleId": 6,
+  "title": "Modül 6 — Python + pandas",
+  "questions": [
+    {
+      "id": "d6-1",
+      "prompt": "`merge` sonrası satır sayısı beklenenden fazla çıktı. Olası neden nedir, bunu nasıl yakalarsın?",
+      "modelAnswer": "Fan-out: birleştirme anahtarı bir tarafta tekil değildir, satırlar çoğalır. merge öncesi ve sonrası len() karşılaştırılır; validate=\"one_to_many\" (veya \"many_to_one\") parametresi beklenen ilişki bozulursa hata verir."
+    },
+    {
+      "id": "d6-2",
+      "prompt": "Her konteynerin **en son** hasar raporunu tek satır olarak bırakan pandas kodunu yaz.",
+      "modelAnswer": "df.sort_values(\"report_date\").drop_duplicates(subset=\"container_id\", keep=\"last\"). Önce sıralanır, sonra her konteyner için son satır tutulur."
+    },
+    {
+      "id": "d6-3",
+      "prompt": "Depo başına rapor sayısını ve ortalama tahmini tutarı tek ifadeyle hesapla.",
+      "modelAnswer": "df.groupby(\"depot_id\").agg(n=(\"report_id\", \"count\"), ort=(\"estimate_usd\", \"mean\")). groupby + agg, SQL'deki GROUP BY'ın karşılığıdır."
+    },
+    {
+      "id": "d6-4",
+      "prompt": "`estimate_usd` sütununda eksik değerler var. Üç farklı stratejiyi ve seçimi neyin belirlediğini söyle.",
+      "modelAnswer": "1) Satırı çıkarmak (dropna), 2) doldurmak (fillna; ör. medyan, ya da anlamı gerçekten sıfırsa 0), 3) eksikliği ayrı bir bayrak sütunuyla işaretleyip bırakmak. Seçimi eksikliğin nedeni ve analize etkisi belirler; hangisi seçilirse seçilsin kaç satırın etkilendiği raporlanır."
+    },
+    {
+      "id": "d6-5",
+      "prompt": "Çalıştırmadan, okuyarak — bu kod ne yazdırır?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({\"depo\": [\"A\", \"A\", \"B\"], \"x\": [10, 20, 5]})\nprint(df.groupby(\"depo\")[\"x\"].transform(\"sum\").tolist())",
+      "modelAnswer": "[30, 30, 5]. transform grup sonucunu her satıra geri yazar; satır sayısı değişmez (SQL'deki SUM() OVER (PARTITION BY …) gibi). agg kullanılsaydı grup başına tek satır dönerdi."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "moduleId": 8,
+  "title": "Modül 8 — Veri sistemleri tasarımı",
+  "questions": [
+    {
+      "id": "de-d8-1",
+      "prompt": "System design sorusu geldiğinde çizime başlamadan önce ne yaparsın?",
+      "modelAnswer": "Gereksinim soruları sorarım: veri hacmi ve büyümesi, tazelik ihtiyacı (dakikalar mı, günlük mü), kaynaklar, veriyi kim nasıl tüketecek, doğruluk beklentisi, bütçe. Tasarım bu cevaplara göre şekillenir."
+    },
+    {
+      "id": "de-d8-2",
+      "prompt": "Bir veri platformunu anlatırken izlediğin çerçevenin adımlarını sırayla say.",
+      "modelAnswer": "Gereksinim → hacim / tazelik → kaynak → ingestion → depolama → dönüşüm → servis → kalite / izleme. Her katmanda \"hata olursa ne olur?\" sorusu cevaplanır."
+    },
+    {
+      "id": "de-d8-3",
+      "prompt": "Tazelik, doğruluk ve maliyet arasındaki ödünleşimi (trade-off) bir örnek cümleyle anlat.",
+      "modelAnswer": "Örnek: \"Rapor günlük kullanıldığı için streaming yerine saatlik batch seçiyorum; veri en fazla bir saat gecikir ama sistem daha basit ve ucuz olur, geç gelen veriyi de bir sonraki çalıştırmada düzeltebilirim.\" Karar, gereksinime bağlanarak ve neyden vazgeçildiği söylenerek verilir."
+    },
+    {
+      "id": "de-d8-4",
+      "prompt": "Dönüşüm mantığında bir hata bulundu; son 30 günün yeniden işlenmesi gerekiyor. Tasarımda bunu ne mümkün kılar?",
+      "modelAnswer": "Ham verinin değiştirilmeden saklanması (yeniden okunabilir), dönüşümlerin idempotent ve tarih/partition parametreli olması (aynı günü tekrar çalıştırmak çift kayıt üretmez) ve orkestratörde backfill desteği."
+    },
+    {
+      "id": "de-d8-5",
+      "prompt": "Mimari çizimde kutular ve okların yanında neyi belirtirsin?",
+      "modelAnswer": "Her okta veri biçimini ve sıklığını (ör. \"Parquet, günlük\" veya \"JSON olayları, sürekli\"). Böylece her adımda neyin, ne sıklıkla taşındığı ve gecikmenin nerede oluştuğu görünür."
+    }
+  ]
+}

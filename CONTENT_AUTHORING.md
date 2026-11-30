@@ -66,7 +66,7 @@ Klasördeki ek dosyalar (`content/tracks/da-ae/quiz/*.json` gibi) bir **dizi** (
 
 ## Örnek: yeni teşhis
 
-`content/tracks/da-ae/diagnostics/03.json`:
+`content/tracks/da-ae/diagnostics/NN.json` (biçim örneği; gerçek dosyalar aynı klasörde):
 
 ```json
 {

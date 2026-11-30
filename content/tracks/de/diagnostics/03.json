@@ -1,0 +1,31 @@
+{
+  "moduleId": 3,
+  "title": "Modül 3 — DE için modelleme ve depolama",
+  "questions": [
+    {
+      "id": "de-d3-1",
+      "prompt": "Satır bazlı ve sütun bazlı depolama arasındaki fark nedir? Parquet analitik sorgular için neden uygundur?",
+      "modelAnswer": "Satır bazlıda bir satırın tüm alanları birlikte durur (tek kaydı okuyup yazmak hızlı). Sütun bazlıda her sütun ayrı durur. Parquet sütun bazlıdır: sorgu yalnızca gereken sütunları okur, aynı tipteki değerler iyi sıkışır ve dosyadaki istatistikler (min/max) sayesinde ilgisiz bloklar atlanabilir."
+    },
+    {
+      "id": "de-d3-2",
+      "prompt": "Partition sütununu nasıl seçersin? \"Küçük dosya problemi\" nedir?",
+      "modelAnswer": "Sorgularda sık filtrelenen ve kardinalitesi düşük/orta bir sütun seçilir (çoğunlukla tarih). Çok yüksek kardinaliteli sütunla partition'lamak çok sayıda küçük dosya üretir; dosya listeleme, açma ve metadata maliyeti artar, sorgular yavaşlar."
+    },
+    {
+      "id": "de-d3-3",
+      "prompt": "Delta Lake ve Apache Iceberg gibi tablo biçimleri düz Parquet dosyalarına ne ekler?",
+      "modelAnswer": "Dosyaların üzerine bir metadata / işlem günlüğü katmanı ekler: ACID işlemler, güncelleme-silme-merge, şema evrimi ve geçmiş sürümlere erişim (time travel). Lakehouse kavramı bu katmana dayanır."
+    },
+    {
+      "id": "de-d3-4",
+      "prompt": "Bir varlığın durum değişikliklerini içeren olay tablosundan SCD Type 2 tarihçesini SQL'de nasıl üretirsin?",
+      "modelAnswer": "Her olay bir versiyonun başlangıcıdır (valid_from = olay tarihi). valid_to, aynı varlığın bir sonraki olayının tarihidir: LEAD(event_date) OVER (PARTITION BY varlık ORDER BY event_date). Son versiyonda LEAD NULL döner; o satır geçerli (current) kayıttır."
+    },
+    {
+      "id": "de-d3-5",
+      "prompt": "Gaps & islands problemi nedir? Çözmek için bir kalıp söyle.",
+      "modelAnswer": "Ardışık kayıtları kesintisiz dönemlere (ada) ayırma problemidir. Kalıp 1: tarih − ROW_NUMBER() farkı aynı olan satırlar aynı adadadır; bu farka göre gruplanır. Kalıp 2: LAG ile önceki satıra bakıp \"yeni ada başladı\" bayrağı üretilir, bayrağın kümülatif toplamı ada numarası olur."
+    }
+  ]
+}

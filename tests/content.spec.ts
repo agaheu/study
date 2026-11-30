@@ -40,7 +40,16 @@ describe('sayılar (legacy ile eşit)', () => {
     expect(p.weeks).toHaveLength(20);
     expect(p.weeks.reduce((a: number, w: { items: string[] }) => a + w.items.length, 0)).toBe(80);
   });
-  it('diagnostics: Modül 0, 1, 2', () => expect(da.diagnostics.map((d) => d.moduleId)).toEqual([0, 1, 2]));
+  it('diagnostics: her modül için bir dosya', () => {
+    const ids = (t: typeof da) => t.diagnostics.map((d) => d.moduleId).sort((a, b) => a - b);
+    expect(ids(da)).toEqual(da.modules.map((m) => m.id));
+    expect(ids(C.getTrack('de'))).toEqual(C.getTrack('de').modules.map((m) => m.id));
+  });
+  it('DE quiz ve flashcard dolu', () => {
+    const de = C.getTrack('de');
+    expect(de.quiz).toHaveLength(24);
+    expect(de.flashcards).toHaveLength(33);
+  });
   it('sources.json 49 link', () => expect(readJson('sources.json')).toHaveLength(49));
 });
 

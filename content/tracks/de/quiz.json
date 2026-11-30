@@ -1,0 +1,338 @@
+[
+  {
+    "id": "q-de-01",
+    "category": "Python",
+    "question": "Bir yükleme işi aynı dosyayla iki kez çalıştırıldı. Hangi tasarım çift kayıt oluşmasını önler?",
+    "options": [
+      "Her çalıştırmada tabloya INSERT (append) yapmak",
+      "Anahtara göre upsert veya ilgili partition'ı overwrite etmek",
+      "Çalıştırmalar arasında 5 dakika beklemek",
+      "Dosya adını loglamak"
+    ],
+    "answerIndex": 1,
+    "explanation": "İdempotent yükleme: aynı girdiyle tekrar çalıştırınca sonuç aynı kalır. Upsert ve partition overwrite bunun iki temel kalıbıdır; düz append çift kayıt üretir.",
+    "moduleId": 0
+  },
+  {
+    "id": "q-de-02",
+    "category": "Python",
+    "question": "Bir API çağrısında hangi durumda üstel beklemeyle yeniden denemek doğrudur?",
+    "options": [
+      "429 Too Many Requests veya 503",
+      "400 Bad Request",
+      "401 Unauthorized",
+      "Yanıt şeması beklenenden farklı"
+    ],
+    "answerIndex": 0,
+    "explanation": "Yeniden deneme geçici hatalar içindir (rate limit, sunucu hatası, zaman aşımı). Hatalı istek, yetki hatası veya bozuk veri tekrar denemekle düzelmez.",
+    "moduleId": 0
+  },
+  {
+    "id": "q-de-03",
+    "category": "Python",
+    "question": "pytest'te fixture ne işe yarar?",
+    "options": [
+      "Testleri paralel çalıştırır",
+      "Başarısız testleri otomatik düzeltir",
+      "Kod kapsamını ölçer",
+      "Testlerin ihtiyaç duyduğu hazır veriyi/kaynağı sağlar ve paylaştırır"
+    ],
+    "answerIndex": 3,
+    "explanation": "Fixture, test fonksiyonuna parametre olarak verilen hazırlık kodudur: örnek veri, geçici dosya, bağlantı gibi.",
+    "moduleId": 0
+  },
+  {
+    "id": "q-de-04",
+    "category": "Docker / CI",
+    "question": "Docker image ile container ilişkisi hangisidir?",
+    "options": [
+      "Image, container'ın çalışan örneğidir",
+      "İkisi aynı şeydir",
+      "Container, image'ın çalışan örneğidir",
+      "Image yalnızca veritabanları içindir"
+    ],
+    "answerIndex": 2,
+    "explanation": "Image salt okunur şablondur; container o şablondan başlatılan çalışan örnektir. Aynı image'dan çok sayıda container başlatılabilir.",
+    "moduleId": 1
+  },
+  {
+    "id": "q-de-05",
+    "category": "Docker / CI",
+    "question": "Dockerfile'da bağımlılık kurulumunun kod kopyalamadan önce yapılmasının nedeni nedir?",
+    "options": [
+      "Image boyutunu küçültmek",
+      "Katman önbelleği: kod değişince bağımlılıklar yeniden kurulmaz",
+      "Güvenlik taraması için zorunlu olması",
+      "Container'ın daha hızlı başlaması"
+    ],
+    "answerIndex": 1,
+    "explanation": "Her talimat bir katmandır; girdisi değişmeyen katman önbellekten gelir. Sık değişen kod sona konur.",
+    "moduleId": 1
+  },
+  {
+    "id": "q-de-06",
+    "category": "Docker / CI",
+    "question": "API anahtarını pipeline'a vermenin doğru yolu hangisidir?",
+    "options": [
+      "Ortam değişkeni / CI secret deposu üzerinden vermek",
+      "Kod içinde sabit olarak yazmak",
+      "README'ye yazmak",
+      "Commit mesajına eklemek"
+    ],
+    "answerIndex": 0,
+    "explanation": "Gizli bilgi repoya girmez; girerse geçmişte kalır. Ortam değişkeniyle, CI'da secret deposundan verilir.",
+    "moduleId": 1
+  },
+  {
+    "id": "q-de-07",
+    "category": "AWS",
+    "question": "Bir Lambda fonksiyonunun S3 bucket'ını okuyabilmesi için en uygun yöntem hangisidir?",
+    "options": [
+      "Root kullanıcının anahtarlarını koda koymak",
+      "Bucket'ı herkese açık yapmak",
+      "Bir IAM kullanıcısının parolasını paylaşmak",
+      "Fonksiyona yalnızca gereken S3 yetkisini içeren bir IAM rolü vermek"
+    ],
+    "answerIndex": 3,
+    "explanation": "Servisler IAM rolü üstlenir ve geçici kimlik bilgisi alır. En az yetki ilkesi: yalnızca gereken izin verilir.",
+    "moduleId": 2
+  },
+  {
+    "id": "q-de-08",
+    "category": "AWS",
+    "question": "Athena'da sorgu maliyetini doğrudan belirleyen şey nedir?",
+    "options": [
+      "Sorgunun döndürdüğü satır sayısı",
+      "Tablodaki sütun sayısı",
+      "Sorgunun taradığı veri miktarı",
+      "Sorgu metninin uzunluğu"
+    ],
+    "answerIndex": 2,
+    "explanation": "Athena taranan veri üzerinden ücretlendirilir. Partition filtresi, Parquet ve yalnızca gereken sütunları seçmek taranan veriyi azaltır.",
+    "moduleId": 2
+  },
+  {
+    "id": "q-de-09",
+    "category": "AWS",
+    "question": "Glue crawler ne yapar?",
+    "options": [
+      "S3'teki veriyi siler",
+      "S3'teki veriyi tarayıp şemayı çıkarır ve Data Catalog'da tablo oluşturur/günceller",
+      "SQL sorgularını optimize eder",
+      "IAM yetkilerini denetler"
+    ],
+    "answerIndex": 1,
+    "explanation": "Crawler metadata üretir; Athena gibi servisler tabloyu Data Catalog üzerinden tanır.",
+    "moduleId": 2
+  },
+  {
+    "id": "q-de-10",
+    "category": "Depolama",
+    "question": "Parquet analitik sorgularda neden CSV'den hızlıdır?",
+    "options": [
+      "Sütun bazlı olduğu için: yalnızca gereken sütunlar okunur ve veri iyi sıkışır",
+      "Satır bazlı olduğu için",
+      "Şema tutmadığı için",
+      "Yalnızca bellekte çalıştığı için"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sütun bazlı biçimde sorgu ilgisiz sütunları okumaz; dosyadaki istatistikler bazı blokların atlanmasını da sağlar.",
+    "moduleId": 3
+  },
+  {
+    "id": "q-de-11",
+    "category": "Depolama",
+    "question": "Tabloyu çok yüksek kardinaliteli bir sütuna (ör. shipment_id) göre partition'lamanın sonucu ne olur?",
+    "options": [
+      "Sorgular her zaman hızlanır",
+      "Depolama maliyeti sıfırlanır",
+      "ACID garantisi gelir",
+      "Çok sayıda küçük dosya oluşur; listeleme ve metadata maliyeti artar"
+    ],
+    "answerIndex": 3,
+    "explanation": "Küçük dosya problemi. Partition sütunu sık filtrelenen ve düşük/orta kardinaliteli olmalıdır (çoğunlukla tarih).",
+    "moduleId": 3
+  },
+  {
+    "id": "q-de-12",
+    "category": "Depolama",
+    "question": "Delta Lake / Apache Iceberg düz Parquet dosyalarına ne kazandırır?",
+    "options": [
+      "Dosyaları CSV'ye çevirir",
+      "Veriyi otomatik olarak görselleştirir",
+      "İşlem günlüğü/metadata katmanıyla ACID, merge ve time travel",
+      "Streaming'i imkânsız kılar"
+    ],
+    "answerIndex": 2,
+    "explanation": "Tablo biçimleri dosyaların üstünde bir metadata katmanıdır; lakehouse kavramı buna dayanır.",
+    "moduleId": 3
+  },
+  {
+    "id": "q-de-13",
+    "category": "Spark",
+    "question": "Aşağıdakilerden hangisi bir action'dır?",
+    "options": [
+      "filter",
+      "count",
+      "select",
+      "groupBy"
+    ],
+    "answerIndex": 1,
+    "explanation": "Transformation'lar planı kurar (lazy); count, collect, show, write gibi action'lar planı çalıştırır.",
+    "moduleId": 4
+  },
+  {
+    "id": "q-de-14",
+    "category": "Spark",
+    "question": "Hangi işlem shuffle gerektirir?",
+    "options": [
+      "groupBy ile toplulaştırma",
+      "filter",
+      "select",
+      "Sütun yeniden adlandırma"
+    ],
+    "answerIndex": 0,
+    "explanation": "Wide transformation'larda aynı anahtarlı satırların bir araya gelmesi gerekir; veri partition'lar arasında taşınır.",
+    "moduleId": 4
+  },
+  {
+    "id": "q-de-15",
+    "category": "Spark",
+    "question": "Bir stage'de tek bir task diğerlerinden çok uzun sürüyor. En olası neden nedir?",
+    "options": [
+      "Driver belleği fazla",
+      "Dosya biçimi Parquet",
+      "Lazy evaluation",
+      "Veri çarpıklığı (skew): bir anahtarda orantısız çok satır"
+    ],
+    "answerIndex": 3,
+    "explanation": "Skew'de bir partition diğerlerinden çok büyüktür. Spark UI'da task süre dağılımında görülür; broadcast, salting veya AQE ile giderilir.",
+    "moduleId": 4
+  },
+  {
+    "id": "q-de-16",
+    "category": "Orkestrasyon",
+    "question": "Airflow DAG dosyasının en üst düzeyinde ağır kod (sorgu, API çağrısı) neden yazılmaz?",
+    "options": [
+      "Python buna izin vermez",
+      "Görevler paralel çalışamaz",
+      "Scheduler dosyayı sık sık ayrıştırır; kod her seferinde çalışır ve scheduler'ı yavaşlatır",
+      "Log tutulamaz"
+    ],
+    "answerIndex": 2,
+    "explanation": "DAG dosyasında yalnızca operatör ve bağımlılık tanımları olmalı; iş görevlerin içinde yapılır.",
+    "moduleId": 5
+  },
+  {
+    "id": "q-de-17",
+    "category": "Orkestrasyon",
+    "question": "Yeniden çalıştırıldığında aynı sonucu veren görev için hangisi doğrudur?",
+    "options": [
+      "INSERT kullanır ve datetime.now() ile filtreler",
+      "UPSERT kullanır veya çalıştırmanın zaman aralığına ait partition'a yazar",
+      "Her çalıştırmada yeni tablo adı üretir",
+      "Retry sayısı 0'dır"
+    ],
+    "answerIndex": 1,
+    "explanation": "Görev bir veritabanı işlemi gibi düşünülür. \"Şu an\"a bağlı filtre, backfill ve retry'da farklı sonuç üretir.",
+    "moduleId": 5
+  },
+  {
+    "id": "q-de-18",
+    "category": "Kalite",
+    "question": "Kalite testi başarısız olduğunda doğru davranış hangisidir?",
+    "options": [
+      "Downstream güncellenmez, alarm gider",
+      "Downstream tabloları yine de güncellemek",
+      "Testi devre dışı bırakmak",
+      "Başarısız satırları sessizce silmek"
+    ],
+    "answerIndex": 0,
+    "explanation": "Kalite kapısı yayından önce durur: kötü veri tüketicilere ulaşmaz ve sorun görünür olur.",
+    "moduleId": 6
+  },
+  {
+    "id": "q-de-19",
+    "category": "Kalite",
+    "question": "Fact tablosundaki her depot_id'nin dim_depot'ta bulunduğunu hangi dbt testi kontrol eder?",
+    "options": [
+      "unique",
+      "not_null",
+      "accepted_values",
+      "relationships"
+    ],
+    "answerIndex": 3,
+    "explanation": "relationships yabancı anahtar bütünlüğünü test eder; yetim satırları yakalar.",
+    "moduleId": 6
+  },
+  {
+    "id": "q-de-20",
+    "category": "Streaming",
+    "question": "Kafka'da aynı consumer group'taki iki tüketici ve dört partition varsa ne olur?",
+    "options": [
+      "Her tüketici dört partition'ı da okur",
+      "Yalnızca bir tüketici çalışır",
+      "Partition'lar tüketiciler arasında paylaştırılır; bir partition grupta tek tüketiciye atanır",
+      "Olaylar rastgele kaybolur"
+    ],
+    "answerIndex": 2,
+    "explanation": "Grup içinde partition'lar bölüşülür, iş paralelleşir. Farklı gruplar aynı topic'i bağımsız okur.",
+    "moduleId": 7
+  },
+  {
+    "id": "q-de-21",
+    "category": "Streaming",
+    "question": "At-least-once teslim garantisinde tüketici nasıl olmalıdır?",
+    "options": [
+      "Durumsuz",
+      "İdempotent (tekrar gelen olay sonucu bozmaz)",
+      "Tek iş parçacıklı",
+      "Yalnızca batch"
+    ],
+    "answerIndex": 1,
+    "explanation": "At-least-once'ta olay tekrar gelebilir. Olay kimliğiyle tekilleştirme veya upsert ile sonuç korunur.",
+    "moduleId": 7
+  },
+  {
+    "id": "q-de-22",
+    "category": "Streaming",
+    "question": "Watermark ne işe yarar?",
+    "options": [
+      "Bir pencerenin ne zaman kapanacağına ve hangi olayın geç sayılacağına karar verir",
+      "Olayları şifreler",
+      "Partition sayısını belirler",
+      "Offset'leri sıfırlar"
+    ],
+    "answerIndex": 0,
+    "explanation": "Watermark, \"bu zamana kadarki olaylar geldi\" varsayımıdır; pencere sonunu geçince pencere kapanır, sonrası geç veridir.",
+    "moduleId": 7
+  },
+  {
+    "id": "q-de-23",
+    "category": "Tasarım",
+    "question": "System design sorusunda ilk adım hangisidir?",
+    "options": [
+      "Araçları saymak",
+      "Hemen mimariyi çizmek",
+      "Maliyeti hesaplamak",
+      "Gereksinimleri sormak: hacim, tazelik, tüketiciler"
+    ],
+    "answerIndex": 3,
+    "explanation": "Tasarım gereksinime göre şekillenir. Puanı araç adı değil, soru sorarak başlamak ve her katmanda hata durumunu konuşmak getirir.",
+    "moduleId": 8
+  },
+  {
+    "id": "q-de-24",
+    "category": "Tasarım",
+    "question": "Geçmiş verinin yeniden işlenebilmesi (reprocessing) için hangisi gereklidir?",
+    "options": [
+      "Ham verinin dönüşümden sonra silinmesi",
+      "Yalnızca streaming kullanılması",
+      "Ham verinin saklanması ve dönüşümlerin idempotent, partition bazlı olması",
+      "Tüm tabloların tek dosyada tutulması"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ham veri değiştirilmeden durursa ve işler tarih parametreli idempotent ise herhangi bir dönem güvenle yeniden çalıştırılır.",
+    "moduleId": 8
+  }
+]

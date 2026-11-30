@@ -2,6 +2,18 @@
 
 Bu dosya `legacy/index.html`'den taşınan içeriğe yapılan **eklemeleri** ve **önerileri** kaydeder. Taşınan metinler birebirdir.
 
+## 2026-11-30 — Teşhis soruları, DE quiz ve flashcard
+
+### Eklendi (YENİ içerik — onay PR incelemesiyle)
+- `tracks/da-ae/diagnostics/03.json` … `12.json`: Modül 3–12 için 5'er teşhis sorusu ve model cevabı (50 soru). Sorular ilgili modülün `topics` / `notes` alanlarındaki konulardan türetildi; sandbox şemasındaki gerçek sütun adları kullanıldı.
+- `tracks/de/diagnostics/00.json` … `10.json`: DE Modül 0–10 için 5'er teşhis sorusu (55 soru).
+- `tracks/de/quiz.json`: 24 çoktan seçmeli soru (Modül 0–8).
+- `tracks/de/flashcards.json`: 33 kart (Modül 0–8).
+- Yeni rakam, yüzde veya fiyat eklenmedi. Model cevapları genel kabul görmüş teknik tanımlardır; her biri ayrı bir kaynağa karşı doğrulanmadı. Yanlış bulduğun cevabı düzeltmek için ilgili JSON'u değiştirmen yeterli.
+
+### Doğrulandı
+- Google Professional Data Engineer sınav ücreti: resmi sayfada "Registration fee: $200", süre 2 saat (2026-11-30). `tracks/de/modules/10-sertifika-basvuru.json` notu ve `sources` güncellendi.
+
 ## 2026-11-20 — Data Engineer yolu: seviye tespiti
 
 ### Eklendi (YENİ içerik — onay PR incelemesiyle)

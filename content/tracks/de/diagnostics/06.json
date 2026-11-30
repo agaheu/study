@@ -1,0 +1,31 @@
+{
+  "moduleId": 6,
+  "title": "Modül 6 — Veri kalitesi ve gözlemlenebilirlik",
+  "questions": [
+    {
+      "id": "de-d6-1",
+      "prompt": "Beş veri kalitesi boyutunu say ve her birine bir kontrol örneği ver.",
+      "modelAnswer": "Tamlık: zorunlu sütunda boş değer var mı. Tekillik: anahtar tekrar ediyor mu. Geçerlilik: değer izin verilen kümede/aralıkta mı (ör. status listesi, negatif olmayan tutar). Tutarlılık: ilişkili alanlar çelişiyor mu (varış < kalkış). Güncellik: en son kayıt beklenen zamanda mı."
+    },
+    {
+      "id": "de-d6-2",
+      "prompt": "dbt'deki `relationships` testi neyi kontrol eder?",
+      "modelAnswer": "Bir modeldeki sütunun her değerinin başka bir modelin sütununda var olduğunu (yabancı anahtar bütünlüğü). Örnek: fact tablosundaki her depot_id, dim_depot'ta bulunmalı; bulunmayan (yetim) satırlar testi başarısız kılar."
+    },
+    {
+      "id": "de-d6-3",
+      "prompt": "Kalite kontrolü neden pipeline'ın sonunda değil, yayından **önce** yapılır?",
+      "modelAnswer": "Test başarısız olduğunda downstream tablolar güncellenmez; kötü veri raporlara ve tüketicilere ulaşmadan durdurulur. Kontrol yayından sonra yapılırsa hata fark edildiğinde yanlış rakamlar çoktan kullanılmış olur."
+    },
+    {
+      "id": "de-d6-4",
+      "prompt": "Veri sözleşmesi (data contract) nedir?",
+      "modelAnswer": "Veriyi üreten ve tüketen taraflar arasında şema ve beklentiler üzerine yapılan açık anlaşmadır: sütunlar, tipler, anlamları, kalite ve tazelik beklentileri. Üretici tarafındaki şema değişikliğinin tüketiciyi habersizce bozmasını önler."
+    },
+    {
+      "id": "de-d6-5",
+      "prompt": "Bir tablonun sağlığını izlemek için hangi temel sinyallere bakarsın?",
+      "modelAnswer": "Tazelik (freshness): en son yüklenen kaydın zamanı beklenen aralıkta mı. Hacim: satır sayısı normal aralıkta mı (ani düşüş veya artış). Dağılım: boş oranı ve değer dağılımı değişti mi. Eşik aşıldığında alarm gider; lineage ile hangi raporların etkilendiği bulunur."
+    }
+  ]
+}

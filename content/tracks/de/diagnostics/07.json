@@ -1,0 +1,31 @@
+{
+  "moduleId": 7,
+  "title": "Modül 7 — Streaming temelleri",
+  "questions": [
+    {
+      "id": "de-d7-1",
+      "prompt": "Kafka'da topic, partition ve offset nedir?",
+      "modelAnswer": "Topic, olayların yazıldığı adlandırılmış akıştır. Her topic bir veya daha fazla partition'a bölünür; partition sıralı, yalnızca sona eklenen bir kayıt dizisidir ve sıralama garantisi partition içindedir. Offset, bir kaydın partition içindeki sıra numarasıdır; tüketici nerede kaldığını offset ile tutar."
+    },
+    {
+      "id": "de-d7-2",
+      "prompt": "Consumer group ne işe yarar?",
+      "modelAnswer": "Aynı gruptaki tüketiciler topic'in partition'larını paylaşır: bir partition aynı grupta tek bir tüketiciye atanır, böylece iş paralelleşir. Farklı gruplar aynı topic'i birbirinden bağımsız, kendi offset'leriyle okur."
+    },
+    {
+      "id": "de-d7-3",
+      "prompt": "At-least-once teslimde ne olabilir? Tüketiciyi buna göre nasıl tasarlarsın?",
+      "modelAnswer": "Bir olay birden fazla kez teslim edilebilir (ör. işlendikten sonra offset kaydedilemeden hata olursa). Tüketici idempotent olmalı: olay kimliğiyle tekilleştirme veya anahtara göre upsert. At-most-once'ta tekrar olmaz ama olay kaybolabilir."
+    },
+    {
+      "id": "de-d7-4",
+      "prompt": "Olay zamanı (event time) ile işlem zamanı (processing time) arasındaki fark nedir? Tumbling, sliding ve session pencerelerini tanımla.",
+      "modelAnswer": "Olay zamanı olayın gerçekleştiği andır; işlem zamanı sistemin onu işlediği andır. Olaylar gecikebilir ve sırasız gelebilir. Tumbling: sabit uzunlukta, örtüşmeyen pencereler. Sliding: sabit uzunlukta, belirli aralıkla kayan ve örtüşen pencereler. Session: etkinliğe göre açılan, belirli bir sessizlik süresinden sonra kapanan pencereler."
+    },
+    {
+      "id": "de-d7-5",
+      "prompt": "Watermark nedir? Watermark'tan sonra gelen olaya ne yapılır?",
+      "modelAnswer": "\"Bu zamana kadarki olayların geldiği varsayılıyor\" diyen eşiktir; genelde görülen en büyük olay zamanından izin verilen gecikme çıkarılarak hesaplanır. Bir pencere, watermark pencerenin sonunu geçince kapanır. Sonradan gelen olay geç veridir: atılır, ayrı bir yere yazılır veya sonuç sonradan düzeltilir. Seçim doğruluk ve gecikme dengesine bağlıdır."
+    }
+  ]
+}

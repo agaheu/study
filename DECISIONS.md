@@ -6,8 +6,8 @@ Görev tanımındaki değişmez kararlar (K1–K10) uygulandı. Aşağıdakiler,
 
 | # | Konu | Karar | Neden |
 |---|---|---|---|
-| D-01 | Kurs sayısı | `courses.json` **41** kurs. Görev tanımı 42 diyor. | `legacy/index.html` içindeki `COURSES` dizisinde 41 kayıt var. İçerik uydurmak yasak. Test (`content.spec.ts`) legacy sayısını doğrular. |
-| D-02 | Seviye tespiti test senaryosu "sql=2 diğerleri 0 → Modül 2/Hafta 5" | Legacy kuralı **birebir** korundu. Bu girdide sonuç **Modül 0 / Hafta 1**. "Modül 2 / Hafta 5" sonucu `temel=2, py=2, sql=2` girdisinde çıkar; test bu iki durumu ayrı ayrı doğrular. | Legacy `calc()`: Modül 0 atlanmak için `temel ≥ 2` **ve** `py ≥ 2` ister; sıra korunduğu için Modül 0 atlanmadan Modül 2'ye geçilemez. "Legacy'deki mantık birebir" kuralı ile senaryo metni çelişiyor; K1 (sıfır varsayımı) legacy kuralıyla uyumlu. **Öneri:** Senaryo kasıtlıysa kural değişikliği kullanıcı onayıyla yapılmalı. |
+| D-01 | Kurs sayısı | `courses.json` **41** kurs. Görev tanımı 42 diyor. | `legacy/index.html` içindeki `COURSES` dizisinde 41 kayıt var. İçerik uydurmak yasak. Test (`content.spec.ts`) legacy sayısını doğrular. **Kullanıcı kararı (2026-11-30):** 41 olarak kalır. |
+| D-02 | Seviye tespiti test senaryosu "sql=2 diğerleri 0 → Modül 2/Hafta 5" | Legacy kuralı **birebir** korundu. Bu girdide sonuç **Modül 0 / Hafta 1**. "Modül 2 / Hafta 5" sonucu `temel=2, py=2, sql=2` girdisinde çıkar; test bu iki durumu ayrı ayrı doğrular. | Legacy `calc()`: Modül 0 atlanmak için `temel ≥ 2` **ve** `py ≥ 2` ister; sıra korunduğu için Modül 0 atlanmadan Modül 2'ye geçilemez. "Legacy'deki mantık birebir" kuralı ile senaryo metni çelişiyor; K1 (sıfır varsayımı) legacy kuralıyla uyumlu. **Kullanıcı kararı (2026-11-30):** legacy kuralı kalır; atlama zaten kanıt gerektirdiği (K2) için beyan tek başına modül atlatmaz. |
 | D-03 | `sql.js` wasm dosyası | `public/` yerine Vite `?url` importu ile `dist/assets/` altına kopyalanıyor. | Sürüm `node_modules` ile otomatik eşleşir, elle kopyalama gerekmez. CDN bağımlılığı yine yok; dosya sitenin kendi origin'inden gelir ve yalnızca SQL/Python lab sayfasında yüklenir (lazy). |
 | D-04 | Dışa aktarma dosya adı | Tarayıcı `YYYY-MM-DD.json` indirir; kullanıcı `progress/` klasörüne koyar. | Tarayıcı dosyayı bir klasör yoluyla indiremez. |
 
@@ -94,12 +94,12 @@ Kullanıcı kararları (2026-11-19): Pyodide boyutu kabul; portfolyo repoları g
 
 ## Bilinen sınırlamalar
 
-- **Lighthouse (2026-11-24, Lighthouse 12.8.2, mobil varsayılan ayarlar: yavaşlatılmış 4G + CPU, canlı site)**: Ana sayfa performans 95, SQL Sandbox 96, Python 99, Müfredat 99 (hedef ≥ 85). En iyi uygulamalar ve SEO 100. SQL sayfası sql.js wasm dahil 518 KB, ana sayfa 157 KB. Pyodide (~21 MB) yalnızca "Python'u başlat" ile indiği için ölçüme girmez. Erişilebilirlik ölçümünde bulunan sorunlar düzeltildi (form etiketleri `display:none` ile gizliydi → `sr-only`; metin içi linkler altı çizili; başlık sırası; flashcard erişilebilir adı; kaynak linklerinde dokunma alanı); düzeltme sonrası 17 sayfanın hepsi 100 (yerel build).
+- **Lighthouse (2026-11-24, Lighthouse 12.8.2, mobil varsayılan ayarlar: yavaşlatılmış 4G + CPU, canlı site)**: Ana sayfa performans 95, SQL Sandbox 96, Python 99, Müfredat 99 (hedef ≥ 85). En iyi uygulamalar ve SEO 100. SQL sayfası sql.js wasm dahil 518 KB, ana sayfa 157 KB. Pyodide (~21 MB) yalnızca "Python'u başlat" ile indiği için ölçüme girmez. Erişilebilirlik ölçümünde bulunan sorunlar düzeltildi (form etiketleri `display:none` ile gizliydi → `sr-only`; metin içi linkler altı çizili; başlık sırası; flashcard erişilebilir adı; kaynak linklerinde dokunma alanı); düzeltme sonrası 17 sayfanın hepsi 100 (yerel build). Canlı sitede tekrar ölçüm (2026-11-30, aynı ayarlar, 17 sayfa): erişilebilirlik, en iyi uygulamalar ve SEO hepsinde 100; performans 95–100 (en düşük SQL Sandbox 95, ana sayfa 96).
 - GitHub Pages'in açık olması gerekir (Settings → Pages → Source: **GitHub Actions**). Özel (private) repoda Pages ücretli plan ister (K7 ile çelişir); repo public olmalı.
 
 ## Öneriler (uygulanmadı)
 
-- Modül 3–12 için teşhis dosyaları ve otomatik kontrol edilebilir kanıt (ör. modül bazlı quiz seti → `evidence.kind: "quiz"`).
+- Modül 3–12 için otomatik kontrol edilebilir kanıt (ör. modül bazlı quiz seti → `evidence.kind: "quiz"`). Teşhis dosyaları 2026-11-30'da eklendi (da-ae Modül 3–12, DE Modül 0–10).
 
 ## v2 adayları (yapılmadı)
 

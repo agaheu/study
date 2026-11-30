@@ -1,0 +1,200 @@
+[
+  {
+    "id": "fc-de-01",
+    "term": "İdempotent yükleme",
+    "definition": "Aynı girdiyle tekrar çalıştırıldığında aynı sonucu veren yükleme; çift kayıt üretmez (upsert, partition overwrite).",
+    "moduleId": 0
+  },
+  {
+    "id": "fc-de-02",
+    "term": "Upsert",
+    "definition": "Anahtara göre: kayıt varsa güncelle, yoksa ekle (SQL'de MERGE).",
+    "moduleId": 0
+  },
+  {
+    "id": "fc-de-03",
+    "term": "Exponential backoff",
+    "definition": "Başarısız denemeler arasında bekleme süresini katlayarak artıran, sınırlı sayıda yeniden deneme stratejisi.",
+    "moduleId": 0
+  },
+  {
+    "id": "fc-de-04",
+    "term": "Fixture (pytest)",
+    "definition": "Testlerin ihtiyaç duyduğu hazır veriyi veya kaynağı sağlayan, testler arasında paylaşılan fonksiyon.",
+    "moduleId": 0
+  },
+  {
+    "id": "fc-de-05",
+    "term": "Image / container",
+    "definition": "Image: uygulama ve bağımlılıklarının salt okunur şablonu. Container: image'ın çalışan örneği.",
+    "moduleId": 1
+  },
+  {
+    "id": "fc-de-06",
+    "term": "Katman önbelleği",
+    "definition": "Dockerfile'da girdisi değişmeyen talimatın yeniden çalıştırılmayıp önbellekten alınması.",
+    "moduleId": 1
+  },
+  {
+    "id": "fc-de-07",
+    "term": "CI",
+    "definition": "Her push'ta kodun temiz ortamda kurulup lint ve testlerden geçirilmesi; başarısızsa merge yok.",
+    "moduleId": 1
+  },
+  {
+    "id": "fc-de-08",
+    "term": "IAM rolü",
+    "definition": "Kalıcı kimlik bilgisi olmayan, üstlenildiğinde geçici kimlik bilgisi veren yetki seti; servisler için kullanılır.",
+    "moduleId": 2
+  },
+  {
+    "id": "fc-de-09",
+    "term": "En az yetki ilkesi",
+    "definition": "Bir kimliğe yalnızca işini yapması için gereken izinlerin verilmesi.",
+    "moduleId": 2
+  },
+  {
+    "id": "fc-de-10",
+    "term": "S3 prefix",
+    "definition": "Nesne anahtarının baş kısmı; S3'te gerçek klasör yoktur, prefix klasör gibi kullanılır.",
+    "moduleId": 2
+  },
+  {
+    "id": "fc-de-11",
+    "term": "Glue Data Catalog",
+    "definition": "Tabloların şema, konum ve partition metadata'sını tutan katalog; Athena tabloları buradan tanır.",
+    "moduleId": 2
+  },
+  {
+    "id": "fc-de-12",
+    "term": "Sütun bazlı depolama",
+    "definition": "Her sütunun ayrı saklandığı düzen; sorgu yalnızca gereken sütunları okur, veri iyi sıkışır (Parquet).",
+    "moduleId": 3
+  },
+  {
+    "id": "fc-de-13",
+    "term": "Küçük dosya problemi",
+    "definition": "Aşırı partition'lama sonucu çok sayıda küçük dosya oluşması; listeleme ve metadata maliyeti artar.",
+    "moduleId": 3
+  },
+  {
+    "id": "fc-de-14",
+    "term": "Lakehouse tablo biçimi",
+    "definition": "Dosyaların üzerine işlem günlüğü ekleyen katman (Delta Lake, Apache Iceberg): ACID, merge, time travel.",
+    "moduleId": 3
+  },
+  {
+    "id": "fc-de-15",
+    "term": "Gaps & islands",
+    "definition": "Ardışık kayıtları kesintisiz dönemlere (ada) ayırma kalıbı; tarih − ROW_NUMBER farkı veya LAG bayrağı ile çözülür.",
+    "moduleId": 3
+  },
+  {
+    "id": "fc-de-16",
+    "term": "Lazy evaluation",
+    "definition": "Spark'ın transformation'ları hemen çalıştırmayıp plan olarak biriktirmesi; plan bir action ile çalışır.",
+    "moduleId": 4
+  },
+  {
+    "id": "fc-de-17",
+    "term": "Shuffle",
+    "definition": "Aynı anahtarlı satırları bir araya getirmek için verinin partition'lar arasında taşınması; pahalıdır.",
+    "moduleId": 4
+  },
+  {
+    "id": "fc-de-18",
+    "term": "Broadcast join",
+    "definition": "Küçük tablonun her executor'a kopyalanıp büyük tablonun shuffle edilmeden join'lenmesi.",
+    "moduleId": 4
+  },
+  {
+    "id": "fc-de-19",
+    "term": "Skew",
+    "definition": "Bir anahtarda orantısız çok satır olması; ilgili task diğerlerinden çok uzun sürer.",
+    "moduleId": 4
+  },
+  {
+    "id": "fc-de-20",
+    "term": "Backfill",
+    "definition": "Geçmiş bir tarih aralığının bilerek yeniden çalıştırılması; idempotent görev gerektirir.",
+    "moduleId": 5
+  },
+  {
+    "id": "fc-de-21",
+    "term": "Sensor",
+    "definition": "Bir koşul gerçekleşene kadar bekleyen görev türü (dosya geldi mi, başka iş bitti mi); zaman aşımı verilir.",
+    "moduleId": 5
+  },
+  {
+    "id": "fc-de-22",
+    "term": "Dynamic task mapping",
+    "definition": "Görev sayısının çalışma anında, bir önceki görevin çıktısındaki öğe sayısına göre belirlenmesi.",
+    "moduleId": 5
+  },
+  {
+    "id": "fc-de-23",
+    "term": "Kalite kapısı",
+    "definition": "Test başarısızsa downstream tabloların güncellenmediği, yayından önceki kontrol noktası.",
+    "moduleId": 6
+  },
+  {
+    "id": "fc-de-24",
+    "term": "Data contract",
+    "definition": "Veri üreticisi ile tüketicisi arasında şema ve beklentiler üzerine açık anlaşma.",
+    "moduleId": 6
+  },
+  {
+    "id": "fc-de-25",
+    "term": "Freshness",
+    "definition": "Verinin tazeliği: en son yüklenen kaydın zamanı beklenen aralıkta mı.",
+    "moduleId": 6
+  },
+  {
+    "id": "fc-de-26",
+    "term": "Lineage",
+    "definition": "Verinin kaynaktan rapora izlediği yol; bir hatanın hangi tabloları ve raporları etkilediğini gösterir.",
+    "moduleId": 6
+  },
+  {
+    "id": "fc-de-27",
+    "term": "Offset",
+    "definition": "Bir kaydın Kafka partition'ı içindeki sıra numarası; tüketici kaldığı yeri offset ile tutar.",
+    "moduleId": 7
+  },
+  {
+    "id": "fc-de-28",
+    "term": "Consumer group",
+    "definition": "Bir topic'in partition'larını aralarında paylaşan tüketiciler kümesi; her grup kendi offset'ini tutar.",
+    "moduleId": 7
+  },
+  {
+    "id": "fc-de-29",
+    "term": "At-least-once",
+    "definition": "Olayın kaybolmadığı ama birden fazla kez teslim edilebildiği garanti; idempotent tüketici gerektirir.",
+    "moduleId": 7
+  },
+  {
+    "id": "fc-de-30",
+    "term": "Event time",
+    "definition": "Olayın gerçekleştiği an (sistemin işlediği an değil); pencereler buna göre doldurulur.",
+    "moduleId": 7
+  },
+  {
+    "id": "fc-de-31",
+    "term": "Watermark",
+    "definition": "\"Bu zamana kadarki olaylar geldi\" varsayımı; pencerenin kapanmasını ve geç veriyi belirler.",
+    "moduleId": 7
+  },
+  {
+    "id": "fc-de-32",
+    "term": "Reprocessing",
+    "definition": "Geçmiş verinin yeniden işlenmesi; ham verinin saklanmasını ve idempotent dönüşümleri gerektirir.",
+    "moduleId": 8
+  },
+  {
+    "id": "fc-de-33",
+    "term": "Trade-off cümlesi",
+    "definition": "Bir tasarım kararını gereksinime bağlayıp neyden vazgeçildiğini söyleyen cümle (tazelik – doğruluk – maliyet).",
+    "moduleId": 8
+  }
+]

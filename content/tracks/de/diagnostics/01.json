@@ -1,0 +1,31 @@
+{
+  "moduleId": 1,
+  "title": "Modül 1 — Docker, Git akışı ve CI",
+  "questions": [
+    {
+      "id": "de-d1-1",
+      "prompt": "Docker image ile container arasındaki fark nedir?",
+      "modelAnswer": "Image, uygulamanın ve bağımlılıklarının salt okunur şablonudur (Dockerfile'dan üretilir). Container, o image'ın çalışan bir örneğidir; aynı image'dan birden fazla container başlatılabilir."
+    },
+    {
+      "id": "de-d1-2",
+      "prompt": "Dockerfile'da neden önce bağımlılık dosyası kopyalanıp kurulum yapılır, kodun geri kalanı sonra kopyalanır?",
+      "modelAnswer": "Katman önbelleği için. Her talimat bir katmandır ve girdisi değişmediyse önbellekten gelir. Kod sık değişir, bağımlılıklar seyrek; bağımlılık katmanı önce gelirse kod değişikliğinde paketler yeniden kurulmaz, build kısalır."
+    },
+    {
+      "id": "de-d1-3",
+      "prompt": "Parola ve API anahtarı neden koda yazılmaz? Uygulamaya nasıl verilir?",
+      "modelAnswer": "Koda yazılan gizli bilgi repo geçmişinde kalır ve repoya erişen herkes görür. Ortam değişkeni olarak verilir: yerelde .gitignore'daki bir .env dosyasından, CI'da platformun secret deposundan (ör. GitHub Actions secrets)."
+    },
+    {
+      "id": "de-d1-4",
+      "prompt": "CI her push'ta ne yapar? Test başarısız olursa ne olur?",
+      "modelAnswer": "Kodu temiz bir ortamda kurar, lint ve testleri çalıştırır. Test başarısızsa değişiklik ana dala birleştirilmez; bozuk kodun ana dala girmesi engellenir."
+    },
+    {
+      "id": "de-d1-5",
+      "prompt": "`docker compose` ile Postgres ve uygulama iki ayrı servis olarak çalışıyor. Uygulama veritabanına hangi host adıyla bağlanır?",
+      "modelAnswer": "Compose dosyasındaki servis adıyla (ör. db). Compose servisleri ortak bir ağa koyar ve servis adlarını çözer. Konteyner içinde localhost konteynerin kendisidir, veritabanı değildir."
+    }
+  ]
+}
